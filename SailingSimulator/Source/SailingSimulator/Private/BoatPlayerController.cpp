@@ -1,723 +1,1156 @@
+// Player controller of the sailing simulator: pointer, grabbing the rig, radial menu and operator keys.
 #include "BoatPlayerController.h"
+
+#include "BoatSphereController.h"
 #include "SailingBoat_v2.h"
-#include "GameFramework/Character.h"
-#include "GameFramework/CharacterMovementComponent.h"
-#include "Kismet/GameplayStatics.h"
-#include "Components/BoxComponent.h"
-#include "Engine/World.h"
-#include "Blueprint/UserWidget.h"
-#include "Components/Image.h"
-#include "Engine/Texture2D.h"
+#include "SailingRadialMenu.h"
+#include "SailingSimulationManager.h"
+
+#include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/InputComponent.h"
+#include "Components/SceneComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
-#include "Engine/GameViewportClient.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/World.h"
+#include "EnhancedInputComponent.h"
+#include "GameFramework/Character.h"
+#include "HeadMountedDisplayTypes.h"
+#include "IXRTrackingSystem.h"
+#include "InputAction.h"
+#include "InputActionValue.h"
+#include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "MotionControllerComponent.h"
 
-ABoatPlayerController::ABoatPlayerController(){
+DEFINE_LOG_CATEGORY_STATIC(LogSailingController, Log, All);
+
+namespace SailingControllerConstants
+{
+	const FLinearColor CursorWhite(1.0f, 1.0f, 1.0f);
+	const FLinearColor CursorGreen(0.0f, 1.0f, 0.1f);
+
+	/** The trigger counts as pulled above the first value and as released below the second one. */
+	const float TriggerPressThreshold = 0.6f;
+	const float TriggerReleaseThreshold = 0.35f;
+
+	/** Size of the cursor dot as a fraction of its distance from the eyes. */
+	const float CursorSizePerDistance = 0.012f;
+
+	const int32 HudKeyBase = 9100;
+}
+
+ABoatPlayerController::ABoatPlayerController()
+{
 	bShowMouseCursor = false;
-    PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = true;
+
+	// The pointer, the menu and the operator keys have to work while the scenario is paused.
+	PrimaryActorTick.bTickEvenWhenPaused = true;
+	bShouldPerformFullTickWhenPaused = true;
 }
 
-void ABoatPlayerController::BeginPlay(){
+void ABoatPlayerController::BeginPlay()
+{
 	Super::BeginPlay();
-    bShowMouseCursor = false;
+	bShowMouseCursor = false;
 
-	if (GEngine) {
-		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Blue,
-			TEXT("BoatPlayerController: BeginPlay")
-		);
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
 	}
 
+	FActorSpawnParameters SpawnParameters;
+	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	SpawnParameters.Owner = this;
+
+	RadialMenu = World->SpawnActor<ASailingRadialMenu>(ASailingRadialMenu::StaticClass(), FTransform::Identity, SpawnParameters);
+
+	// The cursor: one small dot in the world, white by default and green on things that can be used.
+	CursorDot = World->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform::Identity, SpawnParameters);
+	if (CursorDot)
 	{
-		APawn* MyPawn = GetPawn();
+		CursorDot->SetMobility(EComponentMobility::Movable);
+		CursorDot->SetActorEnableCollision(false);
 
-		if (MyPawn){
-			TArray<USceneComponent*> SceneComponents;
-			MyPawn->GetComponents<USceneComponent>(SceneComponents);
-
-			for (USceneComponent* Component : SceneComponents)
-			{
-				if (!Component)
-				{
-					continue;
-				}
-
-				if (Component->GetName().StartsWith(TEXT("CameraPivot")))
-				{
-					CameraPivot = Component;
-					break;
-				}
-			}
-
-			if (CameraPivot)
-			{
-				if (GEngine)
-				{
-					GEngine->AddOnScreenDebugMessage(
-						-1,
-						5.0f,
-						FColor::Green,
-						TEXT("BoatPlayerController: CameraPivot FOUND")
-					);
-				}
-			}
-			else
-			{
-				if (GEngine)
-				{
-					GEngine->AddOnScreenDebugMessage(
-						-1,
-						5.0f,
-						FColor::Red,
-						TEXT("BoatPlayerController: CameraPivot NOT FOUND")
-					);
-				}
-			}
+		if (UStaticMeshComponent* DotMesh = CursorDot->GetStaticMeshComponent())
+		{
+			DotMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")));
+			DotMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			DotMesh->SetGenerateOverlapEvents(false);
+			DotMesh->SetCastShadow(false);
+			DotMesh->SetCanEverAffectNavigation(false);
+			CursorMaterial = DotMesh->CreateAndSetMaterialInstanceDynamic(0);
 		}
+
+		CursorDot->SetActorHiddenInGame(true);
 	}
 
-
-	FTimerHandle TimerHandle;
-	GetWorldTimerManager().SetTimer(TimerHandle, [this]()
-	{
-		AActor* found = UGameplayStatics::GetActorOfClass(
-			GetWorld(),
-			ASailingBoat_v2::StaticClass()
-		);
-
-		if(found){
-			BoatRef = Cast<ASailingBoat_v2>(found);
-			if (GEngine) {
-				GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Green, TEXT("BOAT FOUNDED"));
-			}
-
-			APawn* MyPawn = GetPawn();
-		}
-		else{
-			if (GEngine) {
-				GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Red, TEXT("ERROR: BOAT NOT FOUNDED"));
-			}
-		}
-	}, 0.5f, false);
-
-    if (!HandCursorWidgetClass)
-    {
-        if (GEngine) {
-            GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Red, TEXT("HandCursorWidgetClass is not assigned!"));
-        }
-        return;
-    }
-
-    HandCursorWidget = CreateWidget<UUserWidget>(this, HandCursorWidgetClass);
-
-    if (!HandCursorWidget)
-    {
-        if (GEngine) {
-            GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Red, TEXT("Failed to create HandCursorWidget!"));
-        }
-        return;
-    }
-
-    
-    HandCursorWidget->AddToViewport(200);
-
-    HandCursorWidget->SetPositionInViewport(
-        FVector2D(0.0f, 0.0f)
-    );
-
-    HandCursorWidget->SetDesiredSizeInViewport(
-        FVector2D(1920.0f, 1080.0f)
-    );
-
-    if (GEngine && GEngine->GameViewport)
-    {
-        FVector2D ViewportSize;
-
-        GEngine->GameViewport->GetViewportSize(ViewportSize);
-
-        HandCursorWidget->SetDesiredSizeInViewport(ViewportSize);
-    }
-
-    HandIconImage = Cast<UImage>(HandCursorWidget->GetWidgetFromName(TEXT("HandImage")));
-
-    if (!HandIconImage)
-    {
-        if (GEngine) {
-            GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Red, TEXT("Could not find Image named HandImage!"));
-        }
-        return;
-    }
-
-    SetHandCursorState(EHandCursorState::Neutral);
+	ResolveReferences();
 }
+
+void ABoatPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	SetSceneBlur(false);
+
+	if (RadialMenu)
+	{
+		RadialMenu->Destroy();
+		RadialMenu = nullptr;
+	}
+	if (CursorDot)
+	{
+		CursorDot->Destroy();
+		CursorDot = nullptr;
+	}
+	CursorMaterial = nullptr;
+
+	Super::EndPlay(EndPlayReason);
+}
+
+void ABoatPlayerController::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+
+	if (!InputComponent)
+	{
+		return;
+	}
+
+	// Axes come from Config/DefaultInput.ini (mouse look, WASD, arrow keys).
+	InputComponent->BindAxis("MoveForward", this, &ABoatPlayerController::MoveForward);
+	InputComponent->BindAxis("MoveRight", this, &ABoatPlayerController::MoveRight);
+	InputComponent->BindAxis("LookYaw", this, &ABoatPlayerController::LookYaw).bExecuteWhenPaused = true;
+	InputComponent->BindAxis("LookPitch", this, &ABoatPlayerController::LookPitch).bExecuteWhenPaused = true;
+	InputComponent->BindAxis("BoatForward", this, &ABoatPlayerController::BoatForward);
+	InputComponent->BindAxis("BoatTurn", this, &ABoatPlayerController::BoatTurn);
+
+	auto BindKeyAlways = [this](const FKey& Key, EInputEvent KeyEvent, void (ABoatPlayerController::*Handler)())
+	{
+		FInputKeyBinding& Binding = InputComponent->BindKey(Key, KeyEvent, this, Handler);
+		Binding.bExecuteWhenPaused = true;
+		Binding.bConsumeInput = false;
+	};
+
+	// Mouse and keyboard stand-ins for the controller (desktop test mode).
+	BindKeyAlways(EKeys::LeftMouseButton, IE_Pressed, &ABoatPlayerController::OnMouseTriggerPressed);
+	BindKeyAlways(EKeys::LeftMouseButton, IE_Released, &ABoatPlayerController::OnMouseTriggerReleased);
+	BindKeyAlways(EKeys::Q, IE_Pressed, &ABoatPlayerController::OnMenuButton);
+	BindKeyAlways(EKeys::M, IE_Pressed, &ABoatPlayerController::OnMenuButton);
+
+	// Operator's keyboard.
+	BindKeyAlways(EKeys::One, IE_Pressed, &ABoatPlayerController::OnScenario1);
+	BindKeyAlways(EKeys::Two, IE_Pressed, &ABoatPlayerController::OnScenario2);
+	BindKeyAlways(EKeys::Three, IE_Pressed, &ABoatPlayerController::OnScenario3);
+	BindKeyAlways(EKeys::Enter, IE_Pressed, &ABoatPlayerController::OnStartOrResume);
+	BindKeyAlways(EKeys::P, IE_Pressed, &ABoatPlayerController::OnOperatorPause);
+	BindKeyAlways(EKeys::BackSpace, IE_Pressed, &ABoatPlayerController::OnEmergencyStop);
+	BindKeyAlways(EKeys::Equals, IE_Pressed, &ABoatPlayerController::OnWindUp);
+	BindKeyAlways(EKeys::Add, IE_Pressed, &ABoatPlayerController::OnWindUp);
+	BindKeyAlways(EKeys::Hyphen, IE_Pressed, &ABoatPlayerController::OnWindDown);
+	BindKeyAlways(EKeys::Subtract, IE_Pressed, &ABoatPlayerController::OnWindDown);
+	BindKeyAlways(EKeys::PageUp, IE_Pressed, &ABoatPlayerController::OnVolumeUp);
+	BindKeyAlways(EKeys::PageDown, IE_Pressed, &ABoatPlayerController::OnVolumeDown);
+	BindKeyAlways(EKeys::H, IE_Pressed, &ABoatPlayerController::OnToggleHud);
+	BindKeyAlways(EKeys::C, IE_Pressed, &ABoatPlayerController::OnReconnectSphere);
+	BindKeyAlways(EKeys::F3, IE_Pressed, &ABoatPlayerController::OnToggleDebug);
+
+	// Controller buttons as plain keys. They arrive this way when OpenXR runs without Enhanced Input mapping contexts.
+	const FKey TriggerKeys[] =
+	{
+		EKeys::Vive_Right_Trigger_Click, EKeys::Vive_Left_Trigger_Click,
+		EKeys::ValveIndex_Right_Trigger_Click, EKeys::ValveIndex_Left_Trigger_Click,
+		EKeys::OculusTouch_Right_Trigger_Click, EKeys::OculusTouch_Left_Trigger_Click
+	};
+	for (const FKey& Key : TriggerKeys)
+	{
+		BindKeyAlways(Key, IE_Pressed, &ABoatPlayerController::OnXRTriggerPressed);
+		BindKeyAlways(Key, IE_Released, &ABoatPlayerController::OnXRTriggerReleased);
+	}
+
+	const FKey MenuKeys[] =
+	{
+		EKeys::Vive_Right_Menu_Click, EKeys::Vive_Left_Menu_Click,
+		EKeys::ValveIndex_Right_B_Click, EKeys::ValveIndex_Left_B_Click,
+		EKeys::OculusTouch_Right_B_Click, EKeys::OculusTouch_Left_Menu_Click
+	};
+	for (const FKey& Key : MenuKeys)
+	{
+		BindKeyAlways(Key, IE_Pressed, &ABoatPlayerController::OnMenuButton);
+	}
+
+	// Controller buttons as Enhanced Input actions. This project lists the mapping contexts of the VR template as
+	// default contexts (Config/DefaultInput.ini), so OpenXR delivers the trigger and the menu button through them.
+	if (UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(InputComponent))
+	{
+		TriggerActionRight = LoadObject<UInputAction>(nullptr, TEXT("/Game/XRFramework/Input/Actions/Hands/IA_Hand_IndexCurl_Right.IA_Hand_IndexCurl_Right"));
+		TriggerActionLeft = LoadObject<UInputAction>(nullptr, TEXT("/Game/XRFramework/Input/Actions/Hands/IA_Hand_IndexCurl_Left.IA_Hand_IndexCurl_Left"));
+		MenuActionRight = LoadObject<UInputAction>(nullptr, TEXT("/Game/XRFramework/Input/Actions/IA_Menu_Toggle_Right.IA_Menu_Toggle_Right"));
+		MenuActionLeft = LoadObject<UInputAction>(nullptr, TEXT("/Game/XRFramework/Input/Actions/IA_Menu_Toggle_Left.IA_Menu_Toggle_Left"));
+
+		UInputAction* const Actions[] = { TriggerActionRight.Get(), TriggerActionLeft.Get(), MenuActionRight.Get(), MenuActionLeft.Get() };
+		for (UInputAction* Action : Actions)
+		{
+			if (Action)
+			{
+				// The menu is used while the game is paused.
+				Action->bTriggerWhenPaused = true;
+			}
+		}
+
+		if (TriggerActionRight)
+		{
+			EnhancedInput->BindActionValue(TriggerActionRight.Get());
+		}
+		if (TriggerActionLeft)
+		{
+			EnhancedInput->BindActionValue(TriggerActionLeft.Get());
+		}
+		if (MenuActionRight)
+		{
+			EnhancedInput->BindAction(MenuActionRight.Get(), ETriggerEvent::Triggered, this, &ABoatPlayerController::OnMenuAction);
+		}
+		if (MenuActionLeft)
+		{
+			EnhancedInput->BindAction(MenuActionLeft.Get(), ETriggerEvent::Triggered, this, &ABoatPlayerController::OnMenuAction);
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------------------------- tick
 
 void ABoatPlayerController::Tick(float DeltaTime)
 {
-    Super::Tick(DeltaTime);
-    if(bIsPaused) return;
+	Super::Tick(DeltaTime);
 
-    UpdateBoatCameraMotion(DeltaTime);
-    UpdateSteeringWheelDrag();
-    UpdateHandCursor();
+	ResolveReferences();
+	UpdateVRState();
+	UpdateXRTriggerAxis();
+
+	// The operator can resume or restart the scenario from the keyboard while the menu is open.
+	if (IsMenuOpen() && Manager && Manager->IsRunning())
+	{
+		CloseMenu(false);
+	}
+
+	if (!bVRActive)
+	{
+		UpdateDesktopCamera(UGameplayStatics::IsGamePaused(this) ? 0.0f : DeltaTime);
+	}
+
+	FVector RayOrigin = FVector::ZeroVector;
+	FVector RayDirection = FVector::ForwardVector;
+	const bool bHasRay = GetPointerRay(RayOrigin, RayDirection);
+
+	if (bHasRay)
+	{
+		UpdateHover(RayOrigin, RayDirection);
+	}
+	else
+	{
+		HoveredControl = EBoatControl::None;
+		HoveredSector = INDEX_NONE;
+	}
+
+	// Trigger edges, after the pointer knows what it is on.
+	const bool bTriggerNow = bMouseTriggerDown || bXRKeyTriggerDown || bXRAxisTriggerDown;
+	if (bTriggerNow != bTriggerHeld)
+	{
+		bTriggerHeld = bTriggerNow;
+		if (bTriggerHeld)
+		{
+			if (bHasRay)
+			{
+				HandleTriggerPressed();
+				if (GrabbedControl != EBoatControl::None)
+				{
+					BeginGrab(GrabbedControl, RayOrigin);
+				}
+			}
+		}
+		else
+		{
+			HandleTriggerReleased();
+		}
+	}
+
+	if (GrabbedControl != EBoatControl::None)
+	{
+		if (bHasRay && BoatRef && !IsMenuOpen())
+		{
+			UpdateGrab(RayOrigin, RayDirection);
+		}
+		else
+		{
+			EndGrab();
+		}
+	}
+
+	UpdateCursorDot(bHasRay, RayOrigin, RayDirection);
+	UpdateOperatorHud();
 }
 
-void ABoatPlayerController::SetupInputComponent(){
-	Super::SetupInputComponent();
+void ABoatPlayerController::ResolveReferences()
+{
+	if (!Manager)
+	{
+		Manager = ASailingSimulationManager::Get(this);
+	}
 
-	InputComponent->BindAxis("MoveForward", this, &ABoatPlayerController::MoveForward);
-	InputComponent->BindAxis("MoveRight", this, &ABoatPlayerController::MoveRight);
+	if (!BoatRef)
+	{
+		BoatRef = Cast<ASailingBoat_v2>(UGameplayStatics::GetActorOfClass(this, ASailingBoat_v2::StaticClass()));
+	}
 
-	InputComponent->BindAxis("LookYaw", this, &ABoatPlayerController::LookYaw);
-	InputComponent->BindAxis("LookPitch", this, &ABoatPlayerController::LookPitch);
-
-	InputComponent->BindAxis("BoatForward", this, &ABoatPlayerController::BoatForward);
-    InputComponent->BindAxis("BoatTurn", this, &ABoatPlayerController::BoatTurn);
-
-    InputComponent->BindAction("GrabSteeringWheel", IE_Pressed, this, &ABoatPlayerController::BeginSteeringWheelDrag);
-    InputComponent->BindAction("GrabSteeringWheel", IE_Released, this, &ABoatPlayerController::EndSteeringWheelDrag);
-
-    InputComponent->BindKey(EKeys::E, IE_Pressed, this, &ABoatPlayerController::ToggleSteeringInteractionMode);
-
-    FInputKeyBinding& PauseBinding = InputComponent->BindKey(EKeys::Q, IE_Pressed, this, &ABoatPlayerController::TogglePause);
-
-    PauseBinding.bExecuteWhenPaused = true;
+	APawn* CurrentPawn = GetPawn();
+	if (CurrentPawn != PreparedPawn)
+	{
+		PreparePawn(CurrentPawn);
+	}
 }
 
-void ABoatPlayerController::MoveForward(float value){
-	if(FMath::IsNearlyZero(value)) return;
-	ACharacter* character = Cast<ACharacter>(GetPawn());
-	if(!character) return;
+void ABoatPlayerController::PreparePawn(APawn* InPawn)
+{
+	// A new pawn: forget everything that belonged to the old one.
+	SetSceneBlur(false);
+	PreparedPawn = InPawn;
+	CameraPivot = nullptr;
+	ViewCamera = nullptr;
+	RightHand = nullptr;
+	LeftHand = nullptr;
+	bVRPrepared = false;
 
-	character->AddMovementInput(character->GetActorForwardVector(), value);
+	if (!InPawn)
+	{
+		return;
+	}
+
+	TArray<USceneComponent*> SceneComponents;
+	InPawn->GetComponents<USceneComponent>(SceneComponents);
+	for (USceneComponent* Component : SceneComponents)
+	{
+		if (Component && Component->GetName().StartsWith(TEXT("CameraPivot")))
+		{
+			CameraPivot = Component;
+			break;
+		}
+	}
+
+	ViewCamera = InPawn->FindComponentByClass<UCameraComponent>();
+
+	if (!CameraPivot)
+	{
+		UE_LOG(LogSailingController, Warning, TEXT("No component named CameraPivot on %s: the camera will not lean with the boat."), *InPawn->GetName());
+	}
+	if (!ViewCamera)
+	{
+		UE_LOG(LogSailingController, Warning, TEXT("No camera component on %s."), *InPawn->GetName());
+	}
 }
 
-void ABoatPlayerController::MoveRight(float value){
-	if(FMath::IsNearlyZero(value)) return;
-	ACharacter* character = Cast<ACharacter>(GetPawn());
-	if(!character) return;
+// ---------------------------------------------------------------------------------------------- VR
 
-	character->AddMovementInput(character->GetActorRightVector(), value);
+void ABoatPlayerController::UpdateVRState()
+{
+	const bool bNowActive = GEngine && GEngine->XRSystem.IsValid() && GEngine->XRSystem->IsHeadTrackingAllowed();
+
+	if (bNowActive != bVRActive)
+	{
+		bVRActive = bNowActive;
+		UE_LOG(LogSailingController, Log, TEXT("Running in %s mode."), bVRActive ? TEXT("VR") : TEXT("desktop (mouse and keyboard)"));
+
+		if (bVRActive && Manager)
+		{
+			// Text on screen would float in front of the participant. The operator can switch it on with H.
+			Manager->SetOperatorHudVisible(false);
+		}
+	}
+
+	if (bVRActive && !bVRPrepared)
+	{
+		PrepareVR();
+	}
+}
+
+void ABoatPlayerController::PrepareVR()
+{
+	APawn* MyPawn = GetPawn();
+	if (!MyPawn || !ViewCamera || !GEngine || !GEngine->XRSystem.IsValid())
+	{
+		return;
+	}
+
+	// The participant stands on the floor of the sphere: the origin of the tracking space is the floor.
+	GEngine->XRSystem->SetTrackingOrigin(EHMDTrackingOrigin::LocalFloor);
+
+	// Put the tracking origin at the feet of the pawn. It stays upright and turns with the pawn (and so with the boat).
+	USceneComponent* TrackingOrigin = CameraPivot ? CameraPivot.Get() : ViewCamera->GetAttachParent();
+	if (!TrackingOrigin)
+	{
+		TrackingOrigin = MyPawn->GetRootComponent();
+	}
+	if (!TrackingOrigin)
+	{
+		return;
+	}
+
+	const ACharacter* MyCharacter = Cast<ACharacter>(MyPawn);
+	const UCapsuleComponent* Capsule = MyCharacter ? MyCharacter->GetCapsuleComponent() : nullptr;
+	if (Capsule && TrackingOrigin != MyPawn->GetRootComponent() && TrackingOrigin->GetAttachParent() == Capsule)
+	{
+		TrackingOrigin->SetRelativeLocationAndRotation(FVector(0.0f, 0.0f, -Capsule->GetUnscaledCapsuleHalfHeight()), FRotator::ZeroRotator);
+	}
+
+	// The headset drives the camera.
+	ViewCamera->bUsePawnControlRotation = false;
+	ViewCamera->bLockToHmd = true;
+	if (ViewCamera->GetAttachParent() == TrackingOrigin)
+	{
+		ViewCamera->SetRelativeLocationAndRotation(FVector::ZeroVector, FRotator::ZeroRotator);
+	}
+
+	// One controller is used (the other hand holds the rail). Whichever is tracked points; the right one wins.
+	auto MakeHand = [MyPawn, TrackingOrigin](const FName MotionSource) -> UMotionControllerComponent*
+	{
+		UMotionControllerComponent* Hand = NewObject<UMotionControllerComponent>(MyPawn);
+		if (Hand)
+		{
+			Hand->SetupAttachment(TrackingOrigin);
+			Hand->SetTrackingMotionSource(MotionSource);
+			Hand->RegisterComponent();
+		}
+		return Hand;
+	};
+
+	RightHand = MakeHand(FName(TEXT("RightAim")));
+	LeftHand = MakeHand(FName(TEXT("LeftAim")));
+
+	bVRPrepared = true;
+	UE_LOG(LogSailingController, Log, TEXT("VR prepared: tracking origin on %s."), *TrackingOrigin->GetName());
+}
+
+UMotionControllerComponent* ABoatPlayerController::GetActiveHand() const
+{
+	if (RightHand && RightHand->IsTracked())
+	{
+		return RightHand.Get();
+	}
+	if (LeftHand && LeftHand->IsTracked())
+	{
+		return LeftHand.Get();
+	}
+	return nullptr;
+}
+
+void ABoatPlayerController::UpdateXRTriggerAxis()
+{
+	float Value = 0.0f;
+
+	if (const UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(InputComponent))
+	{
+		if (TriggerActionRight)
+		{
+			Value = FMath::Max(Value, EnhancedInput->GetBoundActionValue(TriggerActionRight.Get()).Get<FInputActionValue::Axis1D>());
+		}
+		if (TriggerActionLeft)
+		{
+			Value = FMath::Max(Value, EnhancedInput->GetBoundActionValue(TriggerActionLeft.Get()).Get<FInputActionValue::Axis1D>());
+		}
+	}
+
+	const float Threshold = bXRAxisTriggerDown ? SailingControllerConstants::TriggerReleaseThreshold : SailingControllerConstants::TriggerPressThreshold;
+	bXRAxisTriggerDown = Value > Threshold;
+}
+
+bool ABoatPlayerController::GetPointerRay(FVector& OutOrigin, FVector& OutDirection) const
+{
+	if (bVRActive)
+	{
+		if (const UMotionControllerComponent* Hand = GetActiveHand())
+		{
+			OutOrigin = Hand->GetComponentLocation();
+			OutDirection = Hand->GetForwardVector();
+			return true;
+		}
+	}
+
+	// Desktop: the middle of the screen. VR without a tracked controller: where the participant looks.
+	if (PlayerCameraManager)
+	{
+		OutOrigin = PlayerCameraManager->GetCameraLocation();
+		OutDirection = PlayerCameraManager->GetCameraRotation().Vector();
+		return true;
+	}
+
+	return false;
+}
+
+// ---------------------------------------------------------------------------------------------- pointer
+
+void ABoatPlayerController::UpdateHover(const FVector& RayOrigin, const FVector& RayDirection)
+{
+	HoveredControl = EBoatControl::None;
+	HoveredSector = INDEX_NONE;
+
+	if (IsMenuOpen())
+	{
+		bool bOnPlane = false;
+		FVector PlaneHit = FVector::ZeroVector;
+		HoveredSector = RadialMenu->UpdatePointer(RayOrigin, RayDirection, PlaneHit, bOnPlane);
+		HoverLocation = bOnPlane ? PlaneHit : RayOrigin + RayDirection * MenuDistanceCm;
+		return;
+	}
+
+	if (GrabbedControl != EBoatControl::None)
+	{
+		// While something is held the dot stays on the pointer at the distance of the grab.
+		HoverLocation = RayOrigin + RayDirection * GrabDistanceCm;
+		return;
+	}
+
+	if (BoatRef)
+	{
+		FVector HitLocation = FVector::ZeroVector;
+		HoveredControl = BoatRef->TraceControls(RayOrigin, RayOrigin + RayDirection * MaxInteractDistanceCm, HitLocation);
+		if (HoveredControl != EBoatControl::None)
+		{
+			HoverLocation = HitLocation;
+			return;
+		}
+	}
+
+	// Nothing to use under the pointer: rest the dot on whatever the pointer hits.
+	FHitResult Hit;
+	FCollisionQueryParams QueryParams(FName(TEXT("SailingPointer")), false);
+	QueryParams.AddIgnoredActor(static_cast<const AActor*>(GetPawn()));
+	QueryParams.AddIgnoredActor(static_cast<const AActor*>(CursorDot.Get()));
+	QueryParams.AddIgnoredActor(static_cast<const AActor*>(RadialMenu.Get()));
+
+	const UWorld* World = GetWorld();
+	if (World && World->LineTraceSingleByChannel(Hit, RayOrigin, RayOrigin + RayDirection * 3000.0f, ECC_Visibility, QueryParams))
+	{
+		HoverLocation = Hit.ImpactPoint;
+	}
+	else
+	{
+		HoverLocation = RayOrigin + RayDirection * 300.0f;
+	}
+}
+
+void ABoatPlayerController::UpdateCursorDot(bool bHasRay, const FVector& RayOrigin, const FVector& RayDirection)
+{
+	if (!CursorDot)
+	{
+		return;
+	}
+
+	if (!bHasRay || !PlayerCameraManager)
+	{
+		CursorDot->SetActorHiddenInGame(true);
+		return;
+	}
+
+	const bool bGreen = IsMenuOpen() ? (HoveredSector != INDEX_NONE) : (HoveredControl != EBoatControl::None || GrabbedControl != EBoatControl::None);
+	if (CursorMaterial && (!bCursorColorSet || bGreen != bCursorGreen))
+	{
+		bCursorColorSet = true;
+		bCursorGreen = bGreen;
+		CursorMaterial->SetVectorParameterValue(TEXT("Color"), bGreen ? SailingControllerConstants::CursorGreen : SailingControllerConstants::CursorWhite);
+	}
+
+	// A little towards the pointer, so that the dot does not sink into the surface it lies on.
+	const FVector DotLocation = HoverLocation - RayDirection * 1.5f;
+
+	// The same apparent size at every distance. The basic sphere is 100 cm wide.
+	const float Distance = static_cast<float>(FVector::Dist(PlayerCameraManager->GetCameraLocation(), DotLocation));
+	const float Diameter = FMath::Clamp(Distance * SailingControllerConstants::CursorSizePerDistance, 0.4f, 40.0f);
+
+	CursorDot->SetActorLocation(DotLocation);
+	CursorDot->SetActorScale3D(FVector(Diameter / 100.0f));
+	CursorDot->SetActorHiddenInGame(false);
+}
+
+// ---------------------------------------------------------------------------------------------- grabbing
+
+void ABoatPlayerController::HandleTriggerPressed()
+{
+	if (IsMenuOpen())
+	{
+		if (HoveredSector != INDEX_NONE)
+		{
+			ExecuteMenuSector(HoveredSector);
+		}
+		return;
+	}
+
+	if (HoveredControl != EBoatControl::None && BoatRef)
+	{
+		GrabbedControl = HoveredControl;
+	}
+}
+
+void ABoatPlayerController::HandleTriggerReleased()
+{
+	EndGrab();
+}
+
+void ABoatPlayerController::BeginGrab(EBoatControl Control, const FVector& RayOrigin)
+{
+	GrabbedControl = Control;
+	GrabDistanceCm = FMath::Clamp(static_cast<float>(FVector::Dist(RayOrigin, HoverLocation)), 10.0f, MaxInteractDistanceCm);
+	bWheelPointerAngleValid = false;
+	bHandLocationValid = false;
+}
+
+void ABoatPlayerController::EndGrab()
+{
+	GrabbedControl = EBoatControl::None;
+	bWheelPointerAngleValid = false;
+	bHandLocationValid = false;
+}
+
+void ABoatPlayerController::UpdateGrab(const FVector& RayOrigin, const FVector& RayDirection)
+{
+	if (!BoatRef || GrabbedControl == EBoatControl::None)
+	{
+		return;
+	}
+
+	const UMotionControllerComponent* Hand = bVRActive ? GetActiveHand() : nullptr;
+
+	if (!bVRActive)
+	{
+		// Desktop test mode: the mouse stands in for the hand. Looking around is frozen while something is held.
+		float MouseX = 0.0f;
+		float MouseY = 0.0f;
+		GetInputMouseDelta(MouseX, MouseY);
+
+		if (GrabbedControl == EBoatControl::SteeringWheel)
+		{
+			if (!FMath::IsNearlyZero(MouseX))
+			{
+				BoatRef->SetSteeringWheelAngle(BoatRef->GetSteeringWheelAngle() + MouseX * MouseSteeringSensitivity);
+			}
+		}
+		else if (!FMath::IsNearlyZero(MouseY))
+		{
+			// Pulling the mouse towards yourself hauls the sheet in.
+			BoatRef->AddSheet(GrabbedControl, -MouseY * MouseSheetSensitivity);
+		}
+		return;
+	}
+
+	if (GrabbedControl == EBoatControl::SteeringWheel)
+	{
+		// The pointer drags the rim: follow the angle of the point where the pointer meets the plane of the wheel.
+		FVector Center, Axis, RefX, RefZ;
+		if (!BoatRef->GetSteeringWheelFrame(Center, Axis, RefX, RefZ))
+		{
+			return;
+		}
+
+		const double Denominator = FVector::DotProduct(RayDirection, Axis);
+		if (FMath::Abs(Denominator) < 1.e-3)
+		{
+			bWheelPointerAngleValid = false;
+			return;
+		}
+
+		const double Distance = FVector::DotProduct(Center - RayOrigin, Axis) / Denominator;
+		if (Distance <= 0.0)
+		{
+			bWheelPointerAngleValid = false;
+			return;
+		}
+
+		const FVector FromCenter = RayOrigin + RayDirection * Distance - Center;
+		if (FromCenter.SizeSquared() < FMath::Square(3.0))
+		{
+			// Too close to the hub to tell an angle.
+			bWheelPointerAngleValid = false;
+			return;
+		}
+
+		const float PointerAngleDeg = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(FVector::DotProduct(FromCenter, RefZ), FVector::DotProduct(FromCenter, RefX))));
+		if (bWheelPointerAngleValid)
+		{
+			const float DeltaDeg = FMath::FindDeltaAngleDegrees(LastWheelPointerAngleDeg, PointerAngleDeg);
+			BoatRef->SetSteeringWheelAngle(BoatRef->GetSteeringWheelAngle() + DeltaDeg);
+		}
+		LastWheelPointerAngleDeg = PointerAngleDeg;
+		bWheelPointerAngleValid = true;
+		return;
+	}
+
+	// Sheets: pulling the hand towards the body hauls in, pushing it away eases. Needs a tracked controller.
+	if (!Hand || !BoatRef->BoatMesh || !PlayerCameraManager)
+	{
+		bHandLocationValid = false;
+		return;
+	}
+
+	// The boat moves all the time, so the hand is measured in the space of the boat.
+	const FTransform& BoatTransform = BoatRef->BoatMesh->GetComponentTransform();
+	const FVector HandInBoat = BoatTransform.InverseTransformPositionNoScale(Hand->GetComponentLocation());
+
+	if (bHandLocationValid)
+	{
+		const FVector HandMove = BoatTransform.TransformVectorNoScale(HandInBoat - LastHandLocationInBoat);
+
+		FVector TowardsBody = PlayerCameraManager->GetCameraLocation() - BoatRef->GetControlLocation(GrabbedControl);
+		TowardsBody.Z = 0.0;
+		if (TowardsBody.Normalize())
+		{
+			const float Pull = static_cast<float>(FVector::DotProduct(HandMove, TowardsBody));
+			BoatRef->AddSheet(GrabbedControl, Pull / FMath::Max(SheetPullLengthCm, 10.0f));
+		}
+	}
+
+	LastHandLocationInBoat = HandInBoat;
+	bHandLocationValid = true;
+}
+
+// ---------------------------------------------------------------------------------------------- menu
+
+bool ABoatPlayerController::IsMenuOpen() const
+{
+	return RadialMenu && RadialMenu->IsMenuVisible();
+}
+
+void ABoatPlayerController::ToggleMenu()
+{
+	if (IsMenuOpen())
+	{
+		CloseMenu(true);
+	}
+	else
+	{
+		OpenMenu();
+	}
+}
+
+void ABoatPlayerController::OpenMenu()
+{
+	if (!RadialMenu || !PlayerCameraManager)
+	{
+		return;
+	}
+
+	const bool bWasRunning = Manager && Manager->IsRunning();
+	if (Manager)
+	{
+		Manager->Pause();
+	}
+
+	// The menu hangs still in the world, so it is only shown while time is stopped
+	// (not during the first seconds, in which the boat settles on the water).
+	if (!UGameplayStatics::IsGamePaused(this))
+	{
+		return;
+	}
+
+	EndGrab();
+	bResumeOnMenuClose = bWasRunning;
+
+	const FVector ViewLocation = PlayerCameraManager->GetCameraLocation();
+	FVector Forward = PlayerCameraManager->GetCameraRotation().Vector();
+	Forward.Z = 0.0;
+	if (!Forward.Normalize())
+	{
+		Forward = FRotator(0.0, PlayerCameraManager->GetCameraRotation().Yaw, 0.0).Vector();
+	}
+
+	RadialMenu->ShowAt(ViewLocation + Forward * MenuDistanceCm - FVector(0.0, 0.0, 5.0), ViewLocation);
+	SetSceneBlur(true);
+}
+
+void ABoatPlayerController::CloseMenu(bool bResume)
+{
+	if (RadialMenu)
+	{
+		RadialMenu->HideMenu();
+	}
+	HoveredSector = INDEX_NONE;
+	SetSceneBlur(false);
+
+	const bool bShouldResume = bResume && bResumeOnMenuClose;
+	bResumeOnMenuClose = false;
+
+	if (bShouldResume && Manager)
+	{
+		Manager->StartOrResume();
+	}
+}
+
+void ABoatPlayerController::ExecuteMenuSector(int32 Sector)
+{
+	switch (static_cast<ESailingMenuSector>(Sector))
+	{
+	case ESailingMenuSector::Resume:
+		CloseMenu(true);
+		break;
+
+	case ESailingMenuSector::VolumeUp:
+		if (Manager)
+		{
+			Manager->AdjustVolume(0.1f);
+		}
+		CloseMenu(true);
+		break;
+
+	case ESailingMenuSector::VolumeDown:
+		if (Manager)
+		{
+			Manager->AdjustVolume(-0.1f);
+		}
+		CloseMenu(true);
+		break;
+
+	case ESailingMenuSector::EndSimulation:
+		UE_LOG(LogSailingController, Log, TEXT("Simulation ended from the menu."));
+		if (Manager)
+		{
+			Manager->Abort();
+		}
+		CloseMenu(false);
+		if (bQuitApplicationOnEnd)
+		{
+			UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, false);
+		}
+		break;
+
+	default:
+		break;
+	}
+}
+
+void ABoatPlayerController::SetSceneBlur(bool bEnable)
+{
+	if (bEnable == bBlurApplied)
+	{
+		return;
+	}
+
+	UCameraComponent* Camera = ViewCamera.Get();
+	if (!Camera)
+	{
+		bBlurApplied = false;
+		return;
+	}
+
+	FPostProcessSettings& Settings = Camera->PostProcessSettings;
+
+	if (bEnable)
+	{
+		bSavedOverrideFocalDistance = Settings.bOverride_DepthOfFieldFocalDistance;
+		bSavedOverrideFstop = Settings.bOverride_DepthOfFieldFstop;
+		bSavedOverrideSensorWidth = Settings.bOverride_DepthOfFieldSensorWidth;
+		bSavedOverrideColorGain = Settings.bOverride_ColorGain;
+		SavedFocalDistance = Settings.DepthOfFieldFocalDistance;
+		SavedFstop = Settings.DepthOfFieldFstop;
+		SavedSensorWidth = Settings.DepthOfFieldSensorWidth;
+		SavedColorGain = Settings.ColorGain;
+
+		// Focus on the menu with a wide open lens: everything behind it goes out of focus. The scene is also dimmed,
+		// which still marks the menu view where the renderer has no depth of field.
+		Settings.bOverride_DepthOfFieldFocalDistance = true;
+		Settings.DepthOfFieldFocalDistance = MenuDistanceCm;
+		Settings.bOverride_DepthOfFieldFstop = true;
+		Settings.DepthOfFieldFstop = 1.0f;
+		Settings.bOverride_DepthOfFieldSensorWidth = true;
+		Settings.DepthOfFieldSensorWidth = 144.0f;
+		Settings.bOverride_ColorGain = true;
+		Settings.ColorGain = FVector4(0.55, 0.55, 0.55, 1.0);
+	}
+	else
+	{
+		Settings.bOverride_DepthOfFieldFocalDistance = bSavedOverrideFocalDistance;
+		Settings.bOverride_DepthOfFieldFstop = bSavedOverrideFstop;
+		Settings.bOverride_DepthOfFieldSensorWidth = bSavedOverrideSensorWidth;
+		Settings.bOverride_ColorGain = bSavedOverrideColorGain;
+		Settings.DepthOfFieldFocalDistance = SavedFocalDistance;
+		Settings.DepthOfFieldFstop = SavedFstop;
+		Settings.DepthOfFieldSensorWidth = SavedSensorWidth;
+		Settings.ColorGain = SavedColorGain;
+	}
+
+	bBlurApplied = bEnable;
+}
+
+// ---------------------------------------------------------------------------------------------- desktop camera
+
+void ABoatPlayerController::UpdateDesktopCamera(float DeltaTime)
+{
+	if (!CameraPivot)
+	{
+		return;
+	}
+
+	const FRotator ControlRotationNow = GetControlRotation();
+
+	float TargetRoll = 0.0f;
+	float TargetPitch = 0.0f;
+
+	if (bEnableDesktopCameraMotion && BoatRef && BoatRef->BoatMesh)
+	{
+		// How the up direction of the boat looks from the camera: its sideways part rolls the view, its
+		// forward part pitches it. Small on purpose, it only hints at the movement of the deck.
+		const FVector BoatUp = BoatRef->BoatMesh->GetComponentTransform().GetUnitAxis(EAxis::Z);
+		const FRotationMatrix ViewMatrix(ControlRotationNow);
+		const double UpForward = FVector::DotProduct(BoatUp, ViewMatrix.GetUnitAxis(EAxis::X));
+		const double UpRight = FVector::DotProduct(BoatUp, ViewMatrix.GetUnitAxis(EAxis::Y));
+		const double UpUp = FVector::DotProduct(BoatUp, ViewMatrix.GetUnitAxis(EAxis::Z));
+
+		const float MaxCameraRoll = 8.0f;
+		const float MaxCameraPitch = 5.0f;
+		TargetRoll = FMath::Clamp(static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(UpRight, UpUp))) * 0.5f, -MaxCameraRoll, MaxCameraRoll);
+		TargetPitch = FMath::Clamp(static_cast<float>(-FMath::RadiansToDegrees(FMath::Atan2(UpForward, UpUp))) * 0.5f, -MaxCameraPitch, MaxCameraPitch);
+	}
+
+	if (DeltaTime > 0.0f)
+	{
+		CameraBoatRoll = FMath::FInterpTo(CameraBoatRoll, TargetRoll, DeltaTime, 5.0f);
+		CameraBoatPitch = FMath::FInterpTo(CameraBoatPitch, TargetPitch, DeltaTime, 5.0f);
+	}
+
+	FRotator FinalRotation = ControlRotationNow;
+	FinalRotation.Pitch += CameraBoatPitch;
+	FinalRotation.Roll += CameraBoatRoll;
+	CameraPivot->SetWorldRotation(FinalRotation);
+}
+
+// ---------------------------------------------------------------------------------------------- operator screen
+
+void ABoatPlayerController::UpdateOperatorHud()
+{
+	if (!GEngine || !Manager || !Manager->IsOperatorHudVisible())
+	{
+		return;
+	}
+
+	const int32 Key = SailingControllerConstants::HudKeyBase;
+	GEngine->AddOnScreenDebugMessage(Key + 0, 0.0f, FColor::Cyan, Manager->GetStatusText());
+	if (BoatRef)
+	{
+		GEngine->AddOnScreenDebugMessage(Key + 1, 0.0f, FColor::White, BoatRef->GetStatusText());
+	}
+	GEngine->AddOnScreenDebugMessage(Key + 2, 0.0f, FColor::Silver,
+		TEXT("Operator: 1/2/3 scenario | Enter start or resume | P pause | Backspace emergency stop | +/- wind | PgUp/PgDn volume | C connect sphere | H hide this | F3 debug lines"));
+	GEngine->AddOnScreenDebugMessage(Key + 3, 0.0f, FColor::Silver,
+		bVRActive
+			? TEXT("Participant: trigger = grab wheel / sheets and pick in the menu | menu button = menu")
+			: TEXT("Desktop test: aim with the mouse, hold LMB to grab (wheel: mouse left/right, sheets: mouse up/down) | Q menu | arrows: rudder and sheets | WASD walk"));
+}
+
+// ---------------------------------------------------------------------------------------------- input handlers
+
+void ABoatPlayerController::MoveForward(float Value)
+{
+	if (FMath::IsNearlyZero(Value))
+	{
+		return;
+	}
+	if (ACharacter* MyCharacter = Cast<ACharacter>(GetPawn()))
+	{
+		MyCharacter->AddMovementInput(MyCharacter->GetActorForwardVector(), Value);
+	}
+}
+
+void ABoatPlayerController::MoveRight(float Value)
+{
+	if (FMath::IsNearlyZero(Value))
+	{
+		return;
+	}
+	if (ACharacter* MyCharacter = Cast<ACharacter>(GetPawn()))
+	{
+		MyCharacter->AddMovementInput(MyCharacter->GetActorRightVector(), Value);
+	}
 }
 
 void ABoatPlayerController::LookYaw(float Value)
 {
-    if (bSteeringInteractionMode)
-    {
-        return;
-    }
-
-    AddYawInput(Value);
+	// In VR the headset looks around. On the desktop the mouse moves the grabbed element instead of the view.
+	if (bVRActive || GrabbedControl != EBoatControl::None)
+	{
+		return;
+	}
+	AddYawInput(Value);
 }
 
 void ABoatPlayerController::LookPitch(float Value)
 {
-    if (bSteeringInteractionMode)
-    {
-        return;
-    }
-
-    AddPitchInput(Value);
+	if (bVRActive || GrabbedControl != EBoatControl::None)
+	{
+		return;
+	}
+	AddPitchInput(Value);
 }
 
-void ABoatPlayerController::BoatForward(float value){
-	if(!BoatRef) return;
-	BoatRef->SetThrottle(value);
-}
-
-void ABoatPlayerController::BoatTurn(float value){
-	if(!BoatRef) return;
-	BoatRef->SetSteering(value);
-}
-
-
-void ABoatPlayerController::BeginSteeringWheelDrag()
+void ABoatPlayerController::BoatForward(float Value)
 {
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            -1, 3.0f, FColor::Yellow,
-            TEXT("LMB pressed - BeginSteeringWheelDrag")
-        );
-    }
-
-    FHitResult Hit;
-
-    if (!GetHitResultUnderCursor(ECC_Visibility, true, Hit))
-    {
-        if (GEngine)
-        {
-            GEngine->AddOnScreenDebugMessage(
-                -1, 3.0f, FColor::Red,
-                TEXT("No hit under cursor")
-            );
-        }
-        return;
-    }
-
-    UPrimitiveComponent* HitComponent = Hit.GetComponent();
-    AActor* HitActor = Hit.GetActor();
-
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            -1, 5.0f, FColor::Cyan,
-            FString::Printf(
-                TEXT("Hit actor: %s | Component: %s"),
-                *GetNameSafe(HitActor),
-                *GetNameSafe(HitComponent)
-            )
-        );
-    }
-
-    ASailingBoat_v2* HitBoat = Cast<ASailingBoat_v2>(HitActor);
-
-    if (!HitBoat)
-    {
-        if (GEngine)
-        {
-            GEngine->AddOnScreenDebugMessage(
-                -1, 3.0f, FColor::Red,
-                TEXT("Hit actor is not ASailingBoat_v2")
-            );
-        }
-        return;
-    }
-
-    if (!HitComponent || HitComponent != HitBoat->SteeringWheelHitbox)
-    {
-        if (GEngine)
-        {
-            GEngine->AddOnScreenDebugMessage(
-                -1, 3.0f, FColor::Red,
-                FString::Printf(
-                    TEXT("Wrong component. Expected: %s"),
-                    *GetNameSafe(HitBoat->SteeringWheelHitbox)
-                )
-            );
-        }
-        return;
-    }
-
-    SteeringBoatRef = HitBoat;
-    bIsSteeringWheelDragging = true;
-    SetHandCursorState(EHandCursorState::Grabbing);
-
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            -1, 3.0f, FColor::Green,
-            TEXT("SUCCESS: Steering wheel grabbed!")
-        );
-    }
+	if (BoatRef)
+	{
+		BoatRef->SetThrottle(Value);
+	}
 }
 
-void ABoatPlayerController::EndSteeringWheelDrag()
+void ABoatPlayerController::BoatTurn(float Value)
 {
-    bIsSteeringWheelDragging = false;
-    SteeringBoatRef = nullptr;
-    SetHandCursorState(EHandCursorState::Neutral);
+	if (BoatRef)
+	{
+		BoatRef->SetSteering(Value);
+	}
 }
 
-void ABoatPlayerController::UpdateSteeringWheelDrag()
+void ABoatPlayerController::OnMouseTriggerPressed()
 {
-    if (!bIsSteeringWheelDragging || !SteeringBoatRef)
-    {
-        return;
-    }
-
-    float MouseX = 0.0f;
-    float MouseY = 0.0f;
-
-    GetInputMouseDelta(MouseX, MouseY);
-
-    if (FMath::IsNearlyZero(MouseX))
-    {
-        return;
-    }
-
-    const float NewAngle = SteeringBoatRef->GetSteeringWheelAngle() + MouseX * MouseSteeringSensitivity;
-
-    SteeringBoatRef->SetSteeringWheelAngle(NewAngle);
+	bMouseTriggerDown = true;
 }
 
-void ABoatPlayerController::SetHandCursorState(EHandCursorState NewState)
+void ABoatPlayerController::OnMouseTriggerReleased()
 {
-    if (HandCursorState == NewState && HandIconImage)
-    {
-        return;
-    }
-
-    HandCursorState = NewState;
-
-    if (!HandIconImage)
-    {
-        return;
-    }
-
-    UTexture2D* TextureToUse = CursorDotTexture;
-
-    switch (HandCursorState)
-    {
-        case EHandCursorState::Hover:
-            TextureToUse = CursorOpenHandTexture;
-            break;
-
-        case EHandCursorState::Grabbing:
-            TextureToUse = CursorClosedHandTexture;
-            break;
-
-        case EHandCursorState::Neutral:
-        default:
-            TextureToUse = CursorDotTexture;
-            break;
-    }
-
-    if (TextureToUse)
-    {
-        HandIconImage->SetBrushFromTexture(TextureToUse);
-    }
+	bMouseTriggerDown = false;
 }
 
-void ABoatPlayerController::UpdateHandCursor()
+void ABoatPlayerController::OnXRTriggerPressed()
 {
-    if (!HandCursorWidget || !HandIconImage)
-    {
-        return;
-    }
-
-    if (!bSteeringInteractionMode && !bIsPaused)
-    {
-        HandCursorWidget->SetVisibility(ESlateVisibility::Collapsed);
-        return;
-    }
-
-    HandCursorWidget->SetVisibility(ESlateVisibility::HitTestInvisible);
-
-    if (bIsSteeringWheelDragging && SteeringBoatRef)
-    {
-        SetHandCursorState(EHandCursorState::Grabbing);
-    }
-
-    else if (bIsPaused)
-    {
-        SetHandCursorState(EHandCursorState::Neutral);
-    }
-    else
-    {
-        FHitResult Hit;
-        bool bIsHoveringSteeringWheel = false;
-
-        if (GetHitResultUnderCursor(ECC_Visibility, true, Hit))
-        {
-            ASailingBoat_v2* HitBoat = Cast<ASailingBoat_v2>(Hit.GetActor());
-
-            if (HitBoat &&
-                Hit.GetComponent() == HitBoat->SteeringWheelHitbox)
-            {
-                bIsHoveringSteeringWheel = true;
-            }
-        }
-
-        SetHandCursorState(bIsHoveringSteeringWheel ? EHandCursorState::Hover : EHandCursorState::Neutral);
-    }
-
-    float MouseX = 0.0f;
-    float MouseY = 0.0f;
-
-    if (GetMousePosition(MouseX, MouseY))
-    {
-        HandCursorWidget->SetPositionInViewport(FVector2D(MouseX, MouseY), false);
-    }
+	bXRKeyTriggerDown = true;
 }
 
-
-void ABoatPlayerController::ToggleSteeringInteractionMode()
+void ABoatPlayerController::OnXRTriggerReleased()
 {
-    bSteeringInteractionMode = !bSteeringInteractionMode;
-
-    if (bSteeringInteractionMode)
-    {
-        bShowMouseCursor = true;
-
-        FInputModeGameAndUI InputMode;
-        InputMode.SetHideCursorDuringCapture(false);
-        InputMode.SetLockMouseToViewportBehavior(
-            EMouseLockMode::DoNotLock
-        );
-
-        SetInputMode(InputMode);
-    }
-    else
-    {
-        EndSteeringWheelDrag();
-
-        bShowMouseCursor = false;
-
-        FInputModeGameOnly InputMode;
-        SetInputMode(InputMode);
-    }
+	bXRKeyTriggerDown = false;
 }
 
-void ABoatPlayerController::TogglePause()
+void ABoatPlayerController::OnMenuButton()
 {
-    if (!bIsPaused)
-    {
-        // Stop simulation
-        bIsPaused = true;
-        EndSteeringWheelDrag();
-
-        if (!PauseWidget && PauseWidgetClass)
-        {
-            PauseWidget = CreateWidget<UUserWidget>(
-                this,
-                PauseWidgetClass
-            );
-        }
-
-        if (PauseWidget)
-        {
-            if (GEngine)
-            {
-                GEngine->AddOnScreenDebugMessage(
-                    -1, 3.0f, FColor::Green,
-                    TEXT("FAIL: PauseWidgetClass is assigned!")
-                );
-            }
-            PauseWidget->AddToViewport(100);
-        }
-        else
-        {
-            if (GEngine)
-            {
-                GEngine->AddOnScreenDebugMessage(
-                    -1, 3.0f, FColor::Red,
-                    TEXT("FAIL: PauseWidgetClass is not assigned!")
-                );
-            }
-        }
-
-        bShowMouseCursor = true;
-
-        FInputModeGameAndUI InputMode;
-        InputMode.SetHideCursorDuringCapture(false);
-        InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-        SetInputMode(InputMode);
-
-        UGameplayStatics::SetGamePaused(GetWorld(), true);
-    }
-    else
-    {
-        UGameplayStatics::SetGamePaused(GetWorld(), false);
-        bIsPaused = false;
-
-        if (PauseWidget)
-        {
-            PauseWidget->RemoveFromParent();
-        }
-
-        if (bSteeringInteractionMode)
-        {
-            bShowMouseCursor = true;
-
-            FInputModeGameAndUI InputMode;
-            InputMode.SetHideCursorDuringCapture(false);
-            InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-            SetInputMode(InputMode);
-        }
-        else
-        {
-            bShowMouseCursor = false;
-
-            FInputModeGameOnly InputMode;
-            SetInputMode(InputMode);
-        }
-    }
+	ToggleMenu();
 }
 
-
-void ABoatPlayerController::UpdateBoatCameraMotion(float DeltaTime)
+void ABoatPlayerController::OnMenuAction(const FInputActionValue& Value)
 {
-    if (!BoatRef || !BoatRef->BuoyancyComponent || !CameraPivot)
-    {
-        return;
-    }
+	ToggleMenu();
+}
 
-    const FTransform BoatTransform = BoatRef->GetActorTransform();
-    const FVector BoatForward = BoatTransform.GetUnitAxis(EAxis::X);
-    const FVector BoatRight = BoatTransform.GetUnitAxis(EAxis::Y);
-    const FVector BoatUp = BoatTransform.GetUnitAxis(EAxis::Z);
+void ABoatPlayerController::SelectScenario(int32 Index)
+{
+	if (!Manager)
+	{
+		return;
+	}
 
-    // Boat boarders
-    float MinPontoonX = TNumericLimits<float>::Max();
-    float MaxPontoonX = TNumericLimits<float>::Lowest();
-    float MinPontoonY = TNumericLimits<float>::Max();
-    float MaxPontoonY = TNumericLimits<float>::Lowest();
+	// A new scenario starts from the paused intro; an open menu must not resume the old one.
+	bResumeOnMenuClose = false;
+	EndGrab();
+	Manager->SelectScenario(Index);
+	UE_LOG(LogSailingController, Log, TEXT("Operator: scenario %d selected."), Index + 1);
+}
 
-    bool bFoundPontoons = false;
+void ABoatPlayerController::OnScenario1()
+{
+	SelectScenario(0);
+}
 
-    for (const FSphericalPontoon& Pontoon :
-         BoatRef->BuoyancyComponent->BuoyancyData.Pontoons)
-    {
-        const FVector LocalPosition = Pontoon.RelativeLocation;
+void ABoatPlayerController::OnScenario2()
+{
+	SelectScenario(1);
+}
 
-        MinPontoonX = FMath::Min(MinPontoonX, LocalPosition.X);
-        MaxPontoonX = FMath::Max(MaxPontoonX, LocalPosition.X);
-        MinPontoonY = FMath::Min(MinPontoonY, LocalPosition.Y);
-        MaxPontoonY = FMath::Max(MaxPontoonY, LocalPosition.Y);
+void ABoatPlayerController::OnScenario3()
+{
+	SelectScenario(2);
+}
 
-        bFoundPontoons = true;
-    }
+void ABoatPlayerController::OnStartOrResume()
+{
+	if (Manager)
+	{
+		bResumeOnMenuClose = false;
+		Manager->StartOrResume();
+		UE_LOG(LogSailingController, Log, TEXT("Operator: start / resume."));
+	}
+}
 
-    if (!bFoundPontoons) return;
+void ABoatPlayerController::OnOperatorPause()
+{
+	if (Manager)
+	{
+		bResumeOnMenuClose = false;
+		EndGrab();
+		Manager->Pause();
+		UE_LOG(LogSailingController, Log, TEXT("Operator: pause."));
+	}
+}
 
+void ABoatPlayerController::OnEmergencyStop()
+{
+	if (Manager)
+	{
+		bResumeOnMenuClose = false;
+		EndGrab();
+		Manager->Abort();
+		UE_LOG(LogSailingController, Warning, TEXT("Operator: emergency stop."));
+	}
+}
 
-    // =========================================================
-    // 3. POZYCJA CAMERA PIVOT W PRZESTRZENI £ODZI
-    //
-    // Dziêki temu wiemy:
-    //
-    // X < 0  = rufa
-    // X = 0  = œrodek
-    // X > 0  = dziób
-    //
-    // Y < 0  = lewa burta
-    // Y = 0  = œrodek
-    // Y > 0  = prawa burta
-    // =========================================================
+void ABoatPlayerController::OnWindUp()
+{
+	if (Manager)
+	{
+		Manager->AdjustWindOverride(0.5f);
+	}
+}
 
-    const FVector CameraWorldLocation = CameraPivot->GetComponentLocation();
-    const FVector CameraLocalLocation = BoatTransform.InverseTransformPosition(CameraWorldLocation);
+void ABoatPlayerController::OnWindDown()
+{
+	if (Manager)
+	{
+		Manager->AdjustWindOverride(-0.5f);
+	}
+}
 
-    const float PontoonCenterX = (MinPontoonX + MaxPontoonX) * 0.5f;
-    const float PontoonCenterY = (MinPontoonY + MaxPontoonY) * 0.5f;
+void ABoatPlayerController::OnVolumeUp()
+{
+	if (Manager)
+	{
+		Manager->AdjustVolume(0.1f);
+	}
+}
 
+void ABoatPlayerController::OnVolumeDown()
+{
+	if (Manager)
+	{
+		Manager->AdjustVolume(-0.1f);
+	}
+}
 
-    
-    // =========================================================
-    // 5. PO£O¯ENIE KAMERY WZGLÊDEM ŒRODKA £ODZI
-    //
-    // Zakres:
-    //
-    // X:
-    // -1 = rufa
-    //  0 = œrodek
-    // +1 = dziób
-    //
-    // Y:
-    // -1 = lewa burta
-    //  0 = œrodek
-    // +1 = prawa burta
-    // =========================================================
+void ABoatPlayerController::OnToggleHud()
+{
+	if (Manager)
+	{
+		Manager->SetOperatorHudVisible(!Manager->IsOperatorHudVisible());
+	}
+}
 
-    const float HalfBoatLength = (MaxPontoonX - MinPontoonX) * 0.5f;
-    const float HalfBoatWidth = (MaxPontoonY - MinPontoonY) * 0.5f;
+void ABoatPlayerController::OnReconnectSphere()
+{
+	if (ABoatSphereController* Sphere = Cast<ABoatSphereController>(UGameplayStatics::GetActorOfClass(this, ABoatSphereController::StaticClass())))
+	{
+		Sphere->RequestConnect();
+	}
+}
 
-    float CameraLongitudinalFactor = 0.0f;
-    float CameraLateralFactor = 0.0f;
-
-    if (!FMath::IsNearlyZero(HalfBoatLength))
-    {
-        CameraLongitudinalFactor = (CameraLocalLocation.X - PontoonCenterX) / HalfBoatLength;
-    }
-
-    if (!FMath::IsNearlyZero(HalfBoatWidth))
-    {
-        CameraLateralFactor = (CameraLocalLocation.Y - PontoonCenterY) / HalfBoatWidth;
-    }
-
-    CameraLongitudinalFactor = FMath::Clamp(CameraLongitudinalFactor, -1.0f, 1.0f);
-    CameraLateralFactor = FMath::Clamp(CameraLateralFactor, -1.0f, 1.0f);
-
-
-    // =========================================================
-    // 6. SI£A EFEKTU ZALE¯NA OD POZYCJI KAMERY
-    //
-    // Œrodek -> prawie zero
-    // Brzeg -> pe³ny efekt
-    //
-    // Power 1.5 powoduje, ¿e przy œrodku efekt jest bardzo
-    // delikatny, a mocniej zaczyna dzia³aæ bli¿ej krawêdzi.
-    // =========================================================
-
-    const float CameraLateralStrength =FMath::Pow(FMath::Abs(CameraLateralFactor), 0.5f);
-    const float CameraLongitudinalStrength = FMath::Pow(FMath::Abs(CameraLongitudinalFactor), 0.5f);
-
-    const FRotator CurrentControlRotation = GetControlRotation();
-    const FRotationMatrix CameraRotationMatrix(CurrentControlRotation);
-
-    const FVector CameraForward = CameraRotationMatrix.GetUnitAxis(EAxis::X);
-    const FVector CameraRight = CameraRotationMatrix.GetUnitAxis(EAxis::Y);
-    const FVector CameraUp = CameraRotationMatrix.GetUnitAxis(EAxis::Z);
-
-
-    const FVector BoatUpInCameraSpace(
-        FVector::DotProduct(BoatUp, CameraForward),
-        FVector::DotProduct(BoatUp, CameraRight),
-        FVector::DotProduct(BoatUp, CameraUp)
-    );
-
-    const float BaseCameraRoll =FMath::RadiansToDegrees(FMath::Atan2(BoatUpInCameraSpace.Y, BoatUpInCameraSpace.Z));
-    const float BaseCameraPitch =-FMath::RadiansToDegrees(FMath::Atan2(BoatUpInCameraSpace.X, BoatUpInCameraSpace.Z));
-
-
-    const float PositionDependentRoll = BaseCameraRoll * CameraLateralStrength;
-    const float PositionDependentPitch = BaseCameraPitch * CameraLongitudinalStrength;
-
-    const float MaxCameraRoll = 8.0f;
-    const float MaxCameraPitch = 5.0f;
-
-    const float TargetCameraRoll = FMath::Clamp(PositionDependentRoll,-MaxCameraRoll,MaxCameraRoll);
-    const float TargetCameraPitch = FMath::Clamp(PositionDependentPitch, -MaxCameraPitch, MaxCameraPitch);
-
-    const float CameraInterpSpeed = 5.0f;
-
-    CameraBoatRoll =
-        FMath::FInterpTo(
-            CameraBoatRoll,
-            TargetCameraRoll,
-            DeltaTime,
-            CameraInterpSpeed
-        );
-
-    CameraBoatPitch =
-        FMath::FInterpTo(
-            CameraBoatPitch,
-            TargetCameraPitch,
-            DeltaTime,
-            CameraInterpSpeed
-        );
-
-    FRotator FinalRotation = CurrentControlRotation;
-
-    FinalRotation.Pitch += CameraBoatPitch;
-
-    FinalRotation.Roll += CameraBoatRoll;
-
-    CameraPivot->SetWorldRotation(FinalRotation);
-
-    if (GEngine)
-    {
-        GEngine->AddOnScreenDebugMessage(
-            100,
-            0.0f,
-            FColor::Yellow,
-            FString::Printf(
-                TEXT(
-                    "CamLocal X: %.1f Y: %.1f | "
-                    "LongFactor: %.2f LatFactor: %.2f | "
-                    "LongStrength: %.2f LatStrength: %.2f | "
-                    "Target P: %.2f R: %.2f | "
-                    "Final P: %.2f R: %.2f"
-                ),
-                CameraLocalLocation.X,
-                CameraLocalLocation.Y,
-                CameraLongitudinalFactor,
-                CameraLateralFactor,
-                CameraLongitudinalStrength,
-                CameraLateralStrength,
-                TargetCameraPitch,
-                TargetCameraRoll,
-                CameraBoatPitch,
-                CameraBoatRoll
-            )
-        );
-    }
+void ABoatPlayerController::OnToggleDebug()
+{
+	if (BoatRef)
+	{
+		BoatRef->bShowDebug = !BoatRef->bShowDebug;
+	}
 }

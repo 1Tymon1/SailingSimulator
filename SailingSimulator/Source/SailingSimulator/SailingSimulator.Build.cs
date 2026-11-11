@@ -15,7 +15,11 @@ public class SailingSimulator : ModuleRules
 			"InputCore",
 			"EnhancedInput",
 			"Water",
-			"UMG"
+			"UMG",
+			"EngineCameras",
+			"VirtuSphereClient",
+			"HeadMountedDisplay",
+			"Sockets"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
