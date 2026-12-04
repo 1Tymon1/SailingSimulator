@@ -39,7 +39,7 @@ namespace SailingControllerConstants
 	const float TriggerReleaseThreshold = 0.35f;
 
 	/** Size of the cursor dot as a fraction of its distance from the eyes. */
-	const float CursorSizePerDistance = 0.012f;
+	const float CursorSizePerDistance = 0.045f;
 
 	const int32 HudKeyBase = 9100;
 }
@@ -71,6 +71,10 @@ void ABoatPlayerController::BeginPlay()
 
 	RadialMenu = World->SpawnActor<ASailingRadialMenu>(ASailingRadialMenu::StaticClass(), FTransform::Identity, SpawnParameters);
 
+	LoadedDefaultTexture = CursorDotTexture ? CursorDotTexture.Get() : LoadObject<UTexture2D>(nullptr, TEXT("/Game/UI/Interaction/Textures/default.default"));
+	LoadedHandTexture = CursorOpenHandTexture ? CursorOpenHandTexture.Get() : LoadObject<UTexture2D>(nullptr, TEXT("/Game/UI/Interaction/Textures/hand.hand"));
+	LoadedHoldHandTexture = CursorClosedHandTexture ? CursorClosedHandTexture.Get() : LoadObject<UTexture2D>(nullptr, TEXT("/Game/UI/Interaction/Textures/hold-hand.hold-hand"));
+
 	// The cursor: one small dot in the world, white by default and green on things that can be used.
 	CursorDot = World->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform::Identity, SpawnParameters);
 	if (CursorDot)
@@ -78,14 +82,21 @@ void ABoatPlayerController::BeginPlay()
 		CursorDot->SetMobility(EComponentMobility::Movable);
 		CursorDot->SetActorEnableCollision(false);
 
-		if (UStaticMeshComponent* DotMesh = CursorDot->GetStaticMeshComponent())
+		if (UStaticMeshComponent* PlaneMesh = CursorDot->GetStaticMeshComponent())
 		{
-			DotMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")));
-			DotMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-			DotMesh->SetGenerateOverlapEvents(false);
-			DotMesh->SetCastShadow(false);
-			DotMesh->SetCanEverAffectNavigation(false);
-			CursorMaterial = DotMesh->CreateAndSetMaterialInstanceDynamic(0);
+			PlaneMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane")));
+			PlaneMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			PlaneMesh->SetGenerateOverlapEvents(false);
+			PlaneMesh->SetCastShadow(false);
+			PlaneMesh->SetCanEverAffectNavigation(false);
+			PlaneMesh->SetTranslucentSortPriority(100); // Render after other translucent objects (e.g. water/glass)
+
+			UMaterialInterface* BaseMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/UI/Interaction/M_HandCursor.M_HandCursor"));
+			if (BaseMat)
+			{
+				CursorMaterial = UMaterialInstanceDynamic::Create(BaseMat, this);
+				PlaneMesh->SetMaterial(0, CursorMaterial);
+			}
 		}
 
 		CursorDot->SetActorHiddenInGame(true);
@@ -291,7 +302,7 @@ void ABoatPlayerController::Tick(float DeltaTime)
 		}
 	}
 
-	UpdateCursorDot(bHasRay, RayOrigin, RayDirection);
+	UpdateCursor(bHasRay, RayOrigin, RayDirection);
 	UpdateOperatorHud();
 }
 
@@ -310,7 +321,14 @@ void ABoatPlayerController::ResolveReferences()
 	APawn* CurrentPawn = GetPawn();
 	if (CurrentPawn != PreparedPawn)
 	{
-		PreparePawn(CurrentPawn);
+		if (!CurrentPawn->PrimaryActorTick.bTickEvenWhenPaused)
+		{
+			CurrentPawn->PrimaryActorTick.bTickEvenWhenPaused = true;
+		}
+		if (CurrentPawn != PreparedPawn)
+		{
+			PreparePawn(CurrentPawn);
+		}
 	}
 }
 
@@ -479,7 +497,15 @@ bool ABoatPlayerController::GetPointerRay(FVector& OutOrigin, FVector& OutDirect
 		}
 	}
 
-	// Desktop: the middle of the screen. VR without a tracked controller: where the participant looks.
+	// Desktop (w grze i w menu): bierzemy pozycjê i kierunek bezpoœrednio z ViewCamera
+	// (PlayerCameraManager bywa zamro¿ony podczas pauzy, przez co promieñ sta³ w miejscu na opcji "Resume")
+	if (ViewCamera)
+	{
+		OutOrigin = ViewCamera->GetComponentLocation();
+		OutDirection = ViewCamera->GetForwardVector();
+		return true;
+	}
+
 	if (PlayerCameraManager)
 	{
 		OutOrigin = PlayerCameraManager->GetCameraLocation();
@@ -542,37 +568,83 @@ void ABoatPlayerController::UpdateHover(const FVector& RayOrigin, const FVector&
 	}
 }
 
-void ABoatPlayerController::UpdateCursorDot(bool bHasRay, const FVector& RayOrigin, const FVector& RayDirection)
+void ABoatPlayerController::UpdateCursor(bool bHasRay, const FVector& RayOrigin, const FVector& RayDirection)
 {
 	if (!CursorDot)
 	{
 		return;
 	}
 
-	if (!bHasRay || !PlayerCameraManager)
+	if (!bHasRay)
 	{
 		CursorDot->SetActorHiddenInGame(true);
 		return;
 	}
 
-	const bool bGreen = IsMenuOpen() ? (HoveredSector != INDEX_NONE) : (HoveredControl != EBoatControl::None || GrabbedControl != EBoatControl::None);
-	if (CursorMaterial && (!bCursorColorSet || bGreen != bCursorGreen))
+	// 1. Wybór stanu ikony (default / hand / hold-hand)
+	EHandCursorState DesiredState = EHandCursorState::Neutral;
+	if (GrabbedControl != EBoatControl::None || (IsMenuOpen() && bTriggerHeld))
 	{
-		bCursorColorSet = true;
-		bCursorGreen = bGreen;
-		CursorMaterial->SetVectorParameterValue(TEXT("Color"), bGreen ? SailingControllerConstants::CursorGreen : SailingControllerConstants::CursorWhite);
+		DesiredState = EHandCursorState::Grabbing;
+	}
+	else if (HoveredControl != EBoatControl::None || (IsMenuOpen() && HoveredSector != INDEX_NONE))
+	{
+		DesiredState = EHandCursorState::Hover;
 	}
 
-	// A little towards the pointer, so that the dot does not sink into the surface it lies on.
-	const FVector DotLocation = HoverLocation - RayDirection * 1.5f;
+	// 2. Podmiana tekstury PNG
+	if (CursorMaterial && (!bCursorTextureInitialized || DesiredState != CurrentCursorState))
+	{
+		bCursorTextureInitialized = true;
+		CurrentCursorState = DesiredState;
 
-	// The same apparent size at every distance. The basic sphere is 100 cm wide.
-	const float Distance = static_cast<float>(FVector::Dist(PlayerCameraManager->GetCameraLocation(), DotLocation));
-	const float Diameter = FMath::Clamp(Distance * SailingControllerConstants::CursorSizePerDistance, 0.4f, 40.0f);
+		UTexture2D* TargetTex = LoadedDefaultTexture;
+		if (DesiredState == EHandCursorState::Grabbing && LoadedHoldHandTexture)
+		{
+			TargetTex = LoadedHoldHandTexture;
+		}
+		else if (DesiredState == EHandCursorState::Hover && LoadedHandTexture)
+		{
+			TargetTex = LoadedHandTexture;
+		}
 
-	CursorDot->SetActorLocation(DotLocation);
-	CursorDot->SetActorScale3D(FVector(Diameter / 100.0f));
-	CursorDot->SetActorHiddenInGame(false);
+		if (TargetTex)
+		{
+			CursorMaterial->SetTextureParameterValue(TEXT("IconTexture"), TargetTex);
+		}
+	}
+
+	// 3. Kursor zawsze podpiêty do rêki VR lub kamery (sta³y rozmiar i zero skakania)
+	USceneComponent* TargetParent = nullptr;
+	if (bVRActive)
+	{
+		if (UMotionControllerComponent* Hand = GetActiveHand())
+		{
+			TargetParent = Hand;
+		}
+	}
+	if (!TargetParent)
+	{
+		TargetParent = ViewCamera ? ViewCamera.Get() : (PlayerCameraManager ? PlayerCameraManager->GetTransformComponent() : nullptr);
+	}
+
+	if (TargetParent && CursorDot->GetRootComponent())
+	{
+		if (CursorDot->GetRootComponent()->GetAttachParent() != TargetParent)
+		{
+			CursorDot->AttachToComponent(TargetParent, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		}
+
+		const float NearDistanceCm = 35.0f;
+		const float SizeCm = NearDistanceCm * SailingControllerConstants::CursorSizePerDistance;
+
+		CursorDot->SetActorRelativeLocation(FVector(NearDistanceCm, 0.0f, 0.0f));
+		const FQuat FaceCameraQuat = FRotator(90.0f, 0.0f, 0.0f).Quaternion();
+		const FQuat SpinInPlaneQuat(FVector::ForwardVector, FMath::DegreesToRadians(-90.0f));
+		CursorDot->SetActorRelativeRotation(SpinInPlaneQuat * FaceCameraQuat);
+		CursorDot->SetActorRelativeScale3D(FVector(SizeCm / 100.0f));
+		CursorDot->SetActorHiddenInGame(false);
+	}
 }
 
 // ---------------------------------------------------------------------------------------------- grabbing
@@ -747,8 +819,6 @@ void ABoatPlayerController::OpenMenu()
 		Manager->Pause();
 	}
 
-	// The menu hangs still in the world, so it is only shown while time is stopped
-	// (not during the first seconds, in which the boat settles on the water).
 	if (!UGameplayStatics::IsGamePaused(this))
 	{
 		return;
@@ -757,16 +827,27 @@ void ABoatPlayerController::OpenMenu()
 	EndGrab();
 	bResumeOnMenuClose = bWasRunning;
 
-	const FVector ViewLocation = PlayerCameraManager->GetCameraLocation();
-	FVector Forward = PlayerCameraManager->GetCameraRotation().Vector();
+	const FVector ViewLocation = ViewCamera ? ViewCamera->GetComponentLocation() : PlayerCameraManager->GetCameraLocation();
+	FVector Forward = ViewCamera ? ViewCamera->GetForwardVector() : PlayerCameraManager->GetCameraRotation().Vector();
 	Forward.Z = 0.0;
 	if (!Forward.Normalize())
 	{
-		Forward = FRotator(0.0, PlayerCameraManager->GetCameraRotation().Yaw, 0.0).Vector();
+		Forward = FRotator(0.0, GetControlRotation().Yaw, 0.0).Vector();
 	}
 
 	RadialMenu->ShowAt(ViewLocation + Forward * MenuDistanceCm - FVector(0.0, 0.0, 5.0), ViewLocation);
 	SetSceneBlur(true);
+
+	if (!bVRActive)
+	{
+		FInputModeGameOnly InputMode;
+		SetInputMode(InputMode);
+		bShowMouseCursor = false;
+
+		int32 SizeX = 0, SizeY = 0;
+		GetViewportSize(SizeX, SizeY);
+		SetMouseLocation(SizeX / 2, SizeY / 2);
+	}
 }
 
 void ABoatPlayerController::CloseMenu(bool bResume)
@@ -891,6 +972,29 @@ void ABoatPlayerController::UpdateDesktopCamera(float DeltaTime)
 		return;
 	}
 
+	// Podczas pauzy na desktopie: trzymamy systemow¹ mysz na œrodku ekranu i obracamy kamer¹
+	if (UGameplayStatics::IsGamePaused(this) && GrabbedControl == EBoatControl::None)
+	{
+		float MouseX = 0.0f;
+		float MouseY = 0.0f;
+		GetInputMouseDelta(MouseX, MouseY);
+
+		if (!FMath::IsNearlyZero(MouseX) || !FMath::IsNearlyZero(MouseY))
+		{
+			FRotator Rot = GetControlRotation();
+			Rot.Yaw += MouseX * 2.5f;
+			Rot.Pitch = FMath::Clamp(Rot.Pitch + MouseY * 2.5f, -89.0f, 89.0f);
+			SetControlRotation(Rot);
+		}
+
+		int32 SizeX = 0, SizeY = 0;
+		GetViewportSize(SizeX, SizeY);
+		if (SizeX > 0 && SizeY > 0)
+		{
+			SetMouseLocation(SizeX / 2, SizeY / 2);
+		}
+	}
+
 	const FRotator ControlRotationNow = GetControlRotation();
 
 	float TargetRoll = 0.0f;
@@ -898,8 +1002,6 @@ void ABoatPlayerController::UpdateDesktopCamera(float DeltaTime)
 
 	if (bEnableDesktopCameraMotion && BoatRef && BoatRef->BoatMesh)
 	{
-		// How the up direction of the boat looks from the camera: its sideways part rolls the view, its
-		// forward part pitches it. Small on purpose, it only hints at the movement of the deck.
 		const FVector BoatUp = BoatRef->BoatMesh->GetComponentTransform().GetUnitAxis(EAxis::Z);
 		const FRotationMatrix ViewMatrix(ControlRotationNow);
 		const double UpForward = FVector::DotProduct(BoatUp, ViewMatrix.GetUnitAxis(EAxis::X));
@@ -975,8 +1077,7 @@ void ABoatPlayerController::MoveRight(float Value)
 
 void ABoatPlayerController::LookYaw(float Value)
 {
-	// In VR the headset looks around. On the desktop the mouse moves the grabbed element instead of the view.
-	if (bVRActive || GrabbedControl != EBoatControl::None)
+	if (bVRActive || GrabbedControl != EBoatControl::None || UGameplayStatics::IsGamePaused(this))
 	{
 		return;
 	}
@@ -985,7 +1086,7 @@ void ABoatPlayerController::LookYaw(float Value)
 
 void ABoatPlayerController::LookPitch(float Value)
 {
-	if (bVRActive || GrabbedControl != EBoatControl::None)
+	if (bVRActive || GrabbedControl != EBoatControl::None || UGameplayStatics::IsGamePaused(this))
 	{
 		return;
 	}

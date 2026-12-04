@@ -88,11 +88,22 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<ASailingRadialMenu> RadialMenu = nullptr;
 
+	// cursor
 	UPROPERTY(Transient)
 	TObjectPtr<AStaticMeshActor> CursorDot = nullptr;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInstanceDynamic> CursorMaterial = nullptr;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UTexture2D> LoadedDefaultTexture = nullptr;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UTexture2D> LoadedHandTexture = nullptr;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UTexture2D> LoadedHoldHandTexture = nullptr;
+	// end cursor
 
 	/** Component of the pawn the camera hangs on (named "CameraPivot" in BP_Character). */
 	UPROPERTY(Transient)
@@ -159,8 +170,9 @@ private:
 	int32 HoveredSector = INDEX_NONE;
 	bool bResumeOnMenuClose = false;
 
-	bool bCursorGreen = false;
-	bool bCursorColorSet = false;
+	EHandCursorState CurrentCursorState = EHandCursorState::Neutral;
+	bool bCursorTextureInitialized = false;
+	FVector2D MenuMouseOffset = FVector2D::ZeroVector;
 
 	// Scene blur while the menu is open: values of the camera that were replaced.
 	bool bBlurApplied = false;
@@ -187,7 +199,7 @@ private:
 	UMotionControllerComponent* GetActiveHand() const;
 	void UpdateHover(const FVector& RayOrigin, const FVector& RayDirection);
 	void UpdateGrab(const FVector& RayOrigin, const FVector& RayDirection);
-	void UpdateCursorDot(bool bHasRay, const FVector& RayOrigin, const FVector& RayDirection);
+	void UpdateCursor(bool bHasRay, const FVector& RayOrigin, const FVector& RayDirection);
 	void UpdateDesktopCamera(float DeltaTime);
 	void UpdateOperatorHud();
 
