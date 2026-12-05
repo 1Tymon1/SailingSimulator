@@ -188,6 +188,17 @@ void ASailingSimulationManager::AdjustWindOverride(float DeltaBeaufort)
 {
 	// Keeps the resulting wind inside the 0..5 Beaufort range of the project.
 	WindOverrideBeaufort = FMath::Clamp(WindOverrideBeaufort + DeltaBeaufort, -5.0f, 5.0f);
+
+	const FSailingScenario* Scenario = GetScenario();
+	float BaseBeaufort = 0.0f;
+	if (Scenario && (State == ESailingSimState::Running || State == ESailingSimState::Paused))
+	{
+		const float RampAlpha = FMath::Clamp(ElapsedSeconds / FMath::Max(Scenario->RampSeconds, 1.0f), 0.0f, 1.0f);
+		BaseBeaufort = Scenario->MaxBeaufort * FMath::SmoothStep(0.0f, 1.0f, RampAlpha);
+	}
+
+	CurrentBeaufort = FMath::Clamp(BaseBeaufort + WindOverrideBeaufort, 0.0f, 5.0f);
+	UpdateWaves(true);
 }
 
 void ASailingSimulationManager::AdjustVolume(float Delta)

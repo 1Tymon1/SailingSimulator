@@ -26,9 +26,15 @@ namespace SailingRadialMenuConstants
 		{
 			return;
 		}
-		if (UMaterialInstanceDynamic* Material = Component->CreateAndSetMaterialInstanceDynamic(0))
+		static UMaterialInterface* UnlitBase = LoadObject<UMaterialInterface>(
+			nullptr, TEXT("/Engine/EngineMaterials/Widget3DPassThrough.Widget3DPassThrough"));
+		if (UnlitBase)
 		{
-			Material->SetVectorParameterValue(TEXT("Color"), Color);
+			if (UMaterialInstanceDynamic* Material = UMaterialInstanceDynamic::Create(UnlitBase, Component))
+			{
+				Material->SetVectorParameterValue(TEXT("TintColorAndOpacity"), Color);
+				Component->SetMaterial(0, Material);
+			}
 		}
 	}
 }
@@ -135,15 +141,82 @@ void ASailingRadialMenu::BeginPlay()
 void ASailingRadialMenu::ShowAt(const FVector& Location, const FVector& ViewerLocation)
 {
 	FVector ToViewer = ViewerLocation - Location;
+	ToViewer.Z = 0.0;
 	if (!ToViewer.Normalize())
 	{
 		ToViewer = FVector::ForwardVector;
 	}
 
+	SetMenuPage(ESailingMenuPage::Main);
 	SetActorLocationAndRotation(Location, ToViewer.Rotation());
 	SetHighlightedSector(INDEX_NONE);
 	bMenuVisible = true;
 	SetActorHiddenInGame(false);
+}
+
+void ASailingRadialMenu::SetMenuPage(ESailingMenuPage NewPage)
+{
+	CurrentPage = NewPage;
+	SetHighlightedSector(INDEX_NONE);
+
+	// 0: Góra, 1: Prawo, 2: Dó³, 3: Lewo
+	const TCHAR* Labels[SailingRadialMenuConstants::NumSectors] = { TEXT(""), TEXT(""), TEXT(""), TEXT("") };
+
+	switch (CurrentPage)
+	{
+	case ESailingMenuPage::Main:
+		Labels[0] = TEXT("WZNOW");
+		Labels[1] = TEXT("GLOSNOSC");
+		Labels[2] = TEXT("ZAKONCZ");
+		Labels[3] = TEXT("USTAWIENIA");
+		break;
+
+	case ESailingMenuPage::Settings:
+		Labels[0] = TEXT("");
+		Labels[1] = TEXT("WIATR");
+		Labels[2] = TEXT("COFNIJ");
+		Labels[3] = TEXT("SCENARIUSZE");
+		break;
+
+	case ESailingMenuPage::Wind:
+		Labels[0] = TEXT("WIATR: --");
+		Labels[1] = TEXT("WIATR +");
+		Labels[2] = TEXT("COFNIJ");
+		Labels[3] = TEXT("WIATR -");
+		break;
+
+	case ESailingMenuPage::Scenarios:
+		Labels[0] = TEXT("SCENARIUSZ 1");
+		Labels[1] = TEXT("SCENARIUSZ 2");
+		Labels[2] = TEXT("COFNIJ");
+		Labels[3] = TEXT("SCENARIUSZ 3");
+		break;
+
+	case ESailingMenuPage::Volume:
+		Labels[0] = TEXT("GLOSNOSC: --");
+		Labels[1] = TEXT("GLOSNOSC +");
+		Labels[2] = TEXT("COFNIJ");
+		Labels[3] = TEXT("GLOSNOSC -");
+		break;
+	}
+
+	for (int32 Index = 0; Index < SectorLabels.Num() && Index < SailingRadialMenuConstants::NumSectors; ++Index)
+	{
+		if (SectorLabels[Index])
+		{
+			SectorLabels[Index]->SetText(FText::FromString(Labels[Index]));
+			SectorLabels[Index]->SetVisibility(Labels[Index][0] != TEXT('\0'));
+		}
+	}
+}
+
+void ASailingRadialMenu::SetStatusText(const FString& NewStatusText)
+{
+	if (SectorLabels.IsValidIndex(0) && SectorLabels[0])
+	{
+		SectorLabels[0]->SetText(FText::FromString(NewStatusText));
+		SectorLabels[0]->SetVisibility(true);
+	}
 }
 
 void ASailingRadialMenu::HideMenu()
@@ -178,24 +251,29 @@ int32 ASailingRadialMenu::UpdatePointer(const FVector& RayOrigin, const FVector&
 				const double Upward = Local.Z;
 				const double Radius = FMath::Sqrt(Right * Right + Upward * Upward);
 
-				if (Radius >= InnerRadiusCm && Radius <= RadiusCm)
+				if (Radius >= InnerRadiusCm && Radius <= RadiusCm * 3.0f)
 				{
 					const double AngleDeg = FMath::RadiansToDegrees(FMath::Atan2(Upward, Right));
 					if (AngleDeg >= 45.0 && AngleDeg < 135.0)
 					{
-						Sector = static_cast<int32>(ESailingMenuSector::Resume);
+						Sector = 0;
 					}
 					else if (AngleDeg >= -45.0 && AngleDeg < 45.0)
 					{
-						Sector = static_cast<int32>(ESailingMenuSector::VolumeUp);
+						Sector = 1;
 					}
 					else if (AngleDeg >= -135.0 && AngleDeg < -45.0)
 					{
-						Sector = static_cast<int32>(ESailingMenuSector::EndSimulation);
+						Sector = 2;
 					}
 					else
 					{
-						Sector = static_cast<int32>(ESailingMenuSector::VolumeDown);
+						Sector = 3;
+					}
+
+					if (Sector == 0 && CurrentPage != ESailingMenuPage::Main && CurrentPage != ESailingMenuPage::Scenarios)
+					{
+						Sector = INDEX_NONE;
 					}
 				}
 			}

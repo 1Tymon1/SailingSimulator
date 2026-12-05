@@ -216,6 +216,7 @@ private:
 	void CloseMenu(bool bResume);
 	void ExecuteMenuSector(int32 Sector);
 	void SetSceneBlur(bool bEnable);
+	void RefreshMenuStatusText();
 
 	// ---------------------------------------------------------------- input handlers
 

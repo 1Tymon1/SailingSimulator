@@ -10,6 +10,16 @@ class UStaticMeshComponent;
 class UTextRenderComponent;
 class USceneComponent;
 
+UENUM(BlueprintType)
+enum class ESailingMenuPage : uint8
+{
+	Main,
+	Settings,
+	Wind,
+	Scenarios,
+	Volume
+};
+
 /** Sectors of the menu, clockwise from the top (see "Projekt interfejsu uzytkownika", Rys. 4.1b). */
 UENUM(BlueprintType)
 enum class ESailingMenuSector : uint8
@@ -49,6 +59,9 @@ public:
 	 */
 	int32 UpdatePointer(const FVector& RayOrigin, const FVector& RayDirection, FVector& OutPlaneHit, bool& bOutOnPlane);
 
+	void SetMenuPage(ESailingMenuPage NewPage);
+	ESailingMenuPage GetMenuPage() const { return CurrentPage; }
+	void SetStatusText(const FString& NewStatusText);
 protected:
 	virtual void BeginPlay() override;
 
@@ -75,4 +88,6 @@ private:
 
 	bool bMenuVisible = false;
 	int32 HighlightedSector = INDEX_NONE;
+
+	ESailingMenuPage CurrentPage = ESailingMenuPage::Main;
 };

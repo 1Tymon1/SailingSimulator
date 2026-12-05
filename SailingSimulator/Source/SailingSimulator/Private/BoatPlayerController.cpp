@@ -17,11 +17,13 @@
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
 #include "GameFramework/Character.h"
 #include "HeadMountedDisplayTypes.h"
 #include "IXRTrackingSystem.h"
 #include "InputAction.h"
 #include "InputActionValue.h"
+#include "InputMappingContext.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -102,6 +104,20 @@ void ABoatPlayerController::BeginPlay()
 		CursorDot->SetActorHiddenInGame(true);
 	}
 
+	if (ULocalPlayer* LocalPlayer = GetLocalPlayer())
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = LocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
+		{
+			if (UInputMappingContext* DefaultIMC = LoadObject<UInputMappingContext>(nullptr, TEXT("/Game/XRFramework/Input/IMC_Default.IMC_Default")))
+			{
+				Subsystem->AddMappingContext(DefaultIMC, 0);
+			}
+			if (UInputMappingContext* HandsIMC = LoadObject<UInputMappingContext>(nullptr, TEXT("/Game/XRFramework/Input/IMC_Hands.IMC_Hands")))
+			{
+				Subsystem->AddMappingContext(HandsIMC, 1);
+			}
+		}
+	}
 	ResolveReferences();
 }
 
@@ -242,11 +258,11 @@ void ABoatPlayerController::Tick(float DeltaTime)
 	UpdateVRState();
 	UpdateXRTriggerAxis();
 
-	// The operator can resume or restart the scenario from the keyboard while the menu is open.
-	if (IsMenuOpen() && Manager && Manager->IsRunning())
-	{
-		CloseMenu(false);
-	}
+	//// The operator can resume or restart the scenario from the keyboard while the menu is open.
+	//if (IsMenuOpen() && Manager && Manager->IsRunning())
+	//{
+	//	CloseMenu(false);
+	//}
 
 	if (!bVRActive)
 	{
@@ -415,10 +431,9 @@ void ABoatPlayerController::PrepareVR()
 		return;
 	}
 
-	// Ustawiamy bazow¹ wysokoœæ oczu (160 cm) na TrackingOrigin, jeœli symulator raportuje HMD na wysokoœci 0
 	if (TrackingOrigin != MyPawn->GetRootComponent())
 	{
-		TrackingOrigin->SetRelativeLocationAndRotation(FVector(0.0f, 0.0f, 70.0f), FRotator::ZeroRotator);
+		TrackingOrigin->SetRelativeLocationAndRotation(FVector::ZeroVector, FRotator::ZeroRotator);
 	}
 
 	ViewCamera->bUsePawnControlRotation = false;
@@ -489,6 +504,21 @@ void ABoatPlayerController::UpdateXRTriggerAxis()
 		if (TriggerActionLeft)
 		{
 			Value = FMath::Max(Value, EnhancedInput->GetBoundActionValue(TriggerActionLeft.Get()).Get<FInputActionValue::Axis1D>());
+		}
+	}
+
+	const FKey DirectTriggerKeys[] =
+	{
+		EKeys::OculusTouch_Right_Trigger_Click, EKeys::OculusTouch_Left_Trigger_Click,
+		EKeys::Vive_Right_Trigger_Click, EKeys::Vive_Left_Trigger_Click,
+		EKeys::ValveIndex_Right_Trigger_Click, EKeys::ValveIndex_Left_Trigger_Click
+	};
+	for (const FKey& Key : DirectTriggerKeys)
+	{
+		if (IsInputKeyDown(Key))
+		{
+			Value = 1.0f;
+			break;
 		}
 	}
 
@@ -619,19 +649,39 @@ void ABoatPlayerController::UpdateCursor(bool bHasRay, const FVector& RayOrigin,
 		}
 	}
 
-	USceneComponent* TargetParent = nullptr;
 	if (bVRActive)
 	{
-		if (UMotionControllerComponent* Hand = GetActiveHand())
+		if (CursorDot->GetRootComponent() && CursorDot->GetRootComponent()->GetAttachParent() != nullptr)
 		{
-			TargetParent = Hand;
+			CursorDot->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
 		}
-	}
-	if (!TargetParent)
-	{
-		TargetParent = ViewCamera ? ViewCamera.Get() : (PlayerCameraManager ? PlayerCameraManager->GetTransformComponent() : nullptr);
+
+		const FVector EyeLocation = ViewCamera ? ViewCamera->GetComponentLocation()
+			: (PlayerCameraManager ? PlayerCameraManager->GetCameraLocation() : RayOrigin);
+
+		const FVector ToEyeDir = (EyeLocation - HoverLocation).GetSafeNormal();
+		const FVector TargetWorldLoc = HoverLocation + ToEyeDir * 2.0f;
+		const float DistToEye = FMath::Max(static_cast<float>(FVector::Dist(EyeLocation, TargetWorldLoc)), 20.0f);
+		const float SizeCm = DistToEye * SailingControllerConstants::CursorSizePerDistance;
+
+		const FQuat LookAtEyeQuat = (EyeLocation - TargetWorldLoc).ToOrientationQuat();
+		const FQuat FacePlaneQuat = FRotator(90.0f, 0.0f, 0.0f).Quaternion();
+		const FQuat SpinInPlaneQuat(FVector::ForwardVector, FMath::DegreesToRadians(-90.0f));
+
+		CursorDot->SetActorLocationAndRotation(TargetWorldLoc, LookAtEyeQuat * SpinInPlaneQuat * FacePlaneQuat);
+		CursorDot->SetActorScale3D(FVector(SizeCm / 100.0f));
+		CursorDot->SetActorHiddenInGame(false);
+
+		if (BoatRef && BoatRef->bShowDebug)
+		{
+			DrawDebugLine(GetWorld(), RayOrigin, HoverLocation,
+				(HoveredControl != EBoatControl::None || GrabbedControl != EBoatControl::None) ? FColor::Green : FColor::White,
+				false, -1.0f, 0, 0.5f);
+		}
+		return;
 	}
 
+	USceneComponent* TargetParent = ViewCamera ? ViewCamera.Get() : (PlayerCameraManager ? PlayerCameraManager->GetTransformComponent() : nullptr);
 	if (TargetParent && CursorDot->GetRootComponent())
 	{
 		if (CursorDot->GetRootComponent()->GetAttachParent() != TargetParent)
@@ -644,7 +694,6 @@ void ABoatPlayerController::UpdateCursor(bool bHasRay, const FVector& RayOrigin,
 
 		CursorDot->SetActorRelativeLocation(FVector(NearDistanceCm, 0.0f, 0.0f));
 
-		// Quaternion composition avoids Gimbal Lock when facing the plane toward the camera/controller (+X)
 		const FQuat FaceCameraQuat = FRotator(90.0f, 0.0f, 0.0f).Quaternion();
 		const FQuat SpinInPlaneQuat(FVector::ForwardVector, FMath::DegreesToRadians(-90.0f));
 		CursorDot->SetActorRelativeRotation(SpinInPlaneQuat * FaceCameraQuat);
@@ -829,14 +878,19 @@ void ABoatPlayerController::OpenMenu()
 	bResumeOnMenuClose = bWasRunning;
 
 	const FVector ViewLocation = ViewCamera ? ViewCamera->GetComponentLocation() : PlayerCameraManager->GetCameraLocation();
-	FVector Forward = ViewCamera ? ViewCamera->GetForwardVector() : PlayerCameraManager->GetCameraRotation().Vector();
-	Forward.Z = 0.0;
-	if (!Forward.Normalize())
+	const FTransform ViewTransform = ViewCamera ? ViewCamera->GetComponentTransform() : FTransform(PlayerCameraManager->GetCameraRotation(), ViewLocation);
+
+	FVector HorizontalRight = ViewTransform.GetUnitAxis(EAxis::Y);
+	HorizontalRight.Z = 0.0;
+	if (!HorizontalRight.Normalize())
 	{
-		Forward = FRotator(0.0, GetControlRotation().Yaw, 0.0).Vector();
+		HorizontalRight = FVector::RightVector;
 	}
 
-	RadialMenu->ShowAt(ViewLocation + Forward * MenuDistanceCm - FVector(0.0, 0.0, 5.0), ViewLocation);
+	const FVector HorizontalForward = FVector::CrossProduct(HorizontalRight, FVector::UpVector).GetSafeNormal();
+
+	const FVector MenuWorldLocation = ViewLocation + HorizontalForward * MenuDistanceCm;
+	RadialMenu->ShowAt(MenuWorldLocation, ViewLocation);
 	SetSceneBlur(true);
 }
 
@@ -860,43 +914,167 @@ void ABoatPlayerController::CloseMenu(bool bResume)
 
 void ABoatPlayerController::ExecuteMenuSector(int32 Sector)
 {
-	switch (static_cast<ESailingMenuSector>(Sector))
+	if (!IsValid(RadialMenu))
 	{
-	case ESailingMenuSector::Resume:
-		CloseMenu(true);
-		break;
+		return;
+	}
 
-	case ESailingMenuSector::VolumeUp:
-		if (Manager)
-		{
-			Manager->AdjustVolume(0.1f);
-		}
-		CloseMenu(true);
-		break;
+	const ESailingMenuPage Page = RadialMenu->GetMenuPage();
 
-	case ESailingMenuSector::VolumeDown:
-		if (Manager)
+	// 1. MENU GLOWNE
+	if (Page == ESailingMenuPage::Main)
+	{
+		switch (Sector)
 		{
-			Manager->AdjustVolume(-0.1f);
-		}
-		CloseMenu(true);
-		break;
+		case 0: // WZNOW
+			CloseMenu(true);
+			break;
 
-	case ESailingMenuSector::EndSimulation:
-		UE_LOG(LogSailingController, Log, TEXT("Simulation ended from the menu."));
-		if (Manager)
-		{
-			Manager->Abort();
-		}
-		CloseMenu(false);
-		if (bQuitApplicationOnEnd)
-		{
+		case 1: // GLOSNOSC
+			RadialMenu->SetMenuPage(ESailingMenuPage::Volume);
+			RefreshMenuStatusText();
+			break;
+
+		case 2: // ZAKONCZ
+			if (Manager)
+			{
+				Manager->Abort();
+			}
+			CloseMenu(false);
 			UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, false);
-		}
-		break;
+			break;
 
-	default:
-		break;
+		case 3: // USTAWIENIA
+			RadialMenu->SetMenuPage(ESailingMenuPage::Settings);
+			break;
+		}
+		return;
+	}
+
+	// 2. PODMENU: USTAWIENIA (WIATR / SCENARIUSZE / COFNIJ)
+	if (Page == ESailingMenuPage::Settings)
+	{
+		switch (Sector)
+		{
+		case 1: // WIATR
+			RadialMenu->SetMenuPage(ESailingMenuPage::Wind);
+			RefreshMenuStatusText();
+			break;
+
+		case 2: // COFNIJ -> powrót do menu g³ównego
+			RadialMenu->SetMenuPage(ESailingMenuPage::Main);
+			break;
+
+		case 3: // SCENARIUSZE
+			RadialMenu->SetMenuPage(ESailingMenuPage::Scenarios);
+			break;
+		}
+		return;
+	}
+
+	// 3. PODMENU: WIATR
+	if (Page == ESailingMenuPage::Wind)
+	{
+		switch (Sector)
+		{
+		case 1: // WIATR +
+			if (Manager)
+			{
+				Manager->AdjustWindOverride(0.5f);
+				RefreshMenuStatusText();
+			}
+			break;
+
+		case 2: // COFNIJ -> powrót do Ustawieñ
+			RadialMenu->SetMenuPage(ESailingMenuPage::Settings);
+			break;
+
+		case 3: // WIATR -
+			if (Manager)
+			{
+				Manager->AdjustWindOverride(-0.5f);
+				RefreshMenuStatusText();
+			}
+			break;
+		}
+		return;
+	}
+
+	// 4. PODMENU: SCENARIUSZE (3 gotowe scenariusze + COFNIJ)
+	if (Page == ESailingMenuPage::Scenarios)
+	{
+		switch (Sector)
+		{
+		case 0: // SCENARIUSZ 1
+			SelectScenario(0);
+			RadialMenu->SetMenuPage(ESailingMenuPage::Main);
+			break;
+
+		case 1: // SCENARIUSZ 2
+			SelectScenario(1);
+			RadialMenu->SetMenuPage(ESailingMenuPage::Main);
+			break;
+
+		case 2: // COFNIJ -> powrót do Ustawieñ
+			RadialMenu->SetMenuPage(ESailingMenuPage::Settings);
+			break;
+
+		case 3: // SCENARIUSZ 3
+			SelectScenario(2);
+			RadialMenu->SetMenuPage(ESailingMenuPage::Main);
+			break;
+		}
+		return;
+	}
+
+	if (Page == ESailingMenuPage::Volume)
+	{
+		switch (Sector)
+		{
+		case 1: // GLOSNOSC +
+			if (Manager)
+			{
+				Manager->AdjustVolume(0.1f);
+				RefreshMenuStatusText();
+			}
+			break;
+
+		case 2: // COFNIJ -> powrót do menu g³ównego
+			RadialMenu->SetMenuPage(ESailingMenuPage::Main);
+			break;
+
+		case 3: // GLOSNOSC -
+			if (Manager)
+			{
+				Manager->AdjustVolume(-0.1f);
+				RefreshMenuStatusText();
+			}
+			break;
+		}
+		return;
+	}
+}
+
+void ABoatPlayerController::RefreshMenuStatusText()
+{
+	if (!Manager)
+	{
+		Manager = ASailingSimulationManager::Get(this);
+	}
+
+	if (!IsValid(RadialMenu) || !Manager)
+	{
+		return;
+	}
+
+	const ESailingMenuPage Page = RadialMenu->GetMenuPage();
+	if (Page == ESailingMenuPage::Wind)
+	{
+		RadialMenu->SetStatusText(FString::Printf(TEXT("%.1f B (%.1f m/s)"), Manager->GetBeaufort(), Manager->GetWindSpeedMS()));
+	}
+	else if (Page == ESailingMenuPage::Volume)
+	{
+		RadialMenu->SetStatusText(FString::Printf(TEXT("GLOSNOSC: %d%%"), FMath::RoundToInt(Manager->GetVolume() * 100.0f)));
 	}
 }
 
@@ -918,33 +1096,15 @@ void ABoatPlayerController::SetSceneBlur(bool bEnable)
 
 	if (bEnable)
 	{
-		bSavedOverrideFocalDistance = Settings.bOverride_DepthOfFieldFocalDistance;
-		bSavedOverrideFstop = Settings.bOverride_DepthOfFieldFstop;
-		bSavedOverrideSensorWidth = Settings.bOverride_DepthOfFieldSensorWidth;
 		bSavedOverrideColorGain = Settings.bOverride_ColorGain;
-		SavedFocalDistance = Settings.DepthOfFieldFocalDistance;
-		SavedFstop = Settings.DepthOfFieldFstop;
-		SavedSensorWidth = Settings.DepthOfFieldSensorWidth;
 		SavedColorGain = Settings.ColorGain;
 
-		Settings.bOverride_DepthOfFieldFocalDistance = true;
-		Settings.DepthOfFieldFocalDistance = MenuDistanceCm;
-		Settings.bOverride_DepthOfFieldFstop = true;
-		Settings.DepthOfFieldFstop = 1.0f;
-		Settings.bOverride_DepthOfFieldSensorWidth = true;
-		Settings.DepthOfFieldSensorWidth = 144.0f;
 		Settings.bOverride_ColorGain = true;
 		Settings.ColorGain = FVector4(0.55, 0.55, 0.55, 1.0);
 	}
 	else
 	{
-		Settings.bOverride_DepthOfFieldFocalDistance = bSavedOverrideFocalDistance;
-		Settings.bOverride_DepthOfFieldFstop = bSavedOverrideFstop;
-		Settings.bOverride_DepthOfFieldSensorWidth = bSavedOverrideSensorWidth;
 		Settings.bOverride_ColorGain = bSavedOverrideColorGain;
-		Settings.DepthOfFieldFocalDistance = SavedFocalDistance;
-		Settings.DepthOfFieldFstop = SavedFstop;
-		Settings.DepthOfFieldSensorWidth = SavedSensorWidth;
 		Settings.ColorGain = SavedColorGain;
 	}
 
