@@ -937,10 +937,14 @@ FString ASailingBoat_v2::GetStatusText() const
 
 void ASailingBoat_v2::ApplySpeedLimit()
 {
-    FVector Velocity = BoatMesh->GetPhysicsLinearVelocity();
-    if (Velocity.Size() > MaxSpeed)
-    {
-        BoatMesh->SetPhysicsLinearVelocity(
-            Velocity.GetSafeNormal() * MaxSpeed);
-    }
+	if (!BoatMesh || !BoatMesh->IsSimulatingPhysics())
+	{
+		return;
+	}
+
+	const FVector Velocity = BoatMesh->GetPhysicsLinearVelocity();
+	if (Velocity.Size() > MaxSpeed)
+	{
+		BoatMesh->SetPhysicsLinearVelocity(Velocity.GetSafeNormal() * MaxSpeed);
+	}
 }
