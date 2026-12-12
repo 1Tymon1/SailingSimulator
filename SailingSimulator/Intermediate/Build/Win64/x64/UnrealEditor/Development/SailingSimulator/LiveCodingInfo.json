@@ -1,5 +1,16 @@
 {
 	"RemapUnityFiles": 
 	{
+		"Module.SailingSimulator.gen.cpp.obj": [
+			"BoatCameraShake.gen.cpp.obj",
+			"BoatPlayerController.gen.cpp.obj",
+			"BoatSphereController.gen.cpp.obj",
+			"SailingBoat.gen.cpp.obj",
+			"SailingBoat_v2.gen.cpp.obj",
+			"SailingRadialMenu.gen.cpp.obj",
+			"SailingSimulationManager.gen.cpp.obj",
+			"SailingSimulator.init.gen.cpp.obj",
+			"SailingTypes.gen.cpp.obj"
+		]
 	}
 }

@@ -1,0 +1,9 @@
+STATUS OK (0.0 s)
+camera in boat space (-30817.8, -37093.3, -437432.8) rot <Struct 'Rotator' (0x000001BAAA6D00B0) {pitch: -4.990491, yaw: -165.334235, roll: 1.408085}> fov 90.0
+pawn BP_Character_C_0 in boat space (-30812.2, -37093.6, -437505.5)
+boat loc <Struct 'Vector' (0x000001BAAA6D00B0) {x: 1023.086998, y: -5339.260236, z: 2.424713}> rot <Struct 'Rotator' (0x000001BAAA6D1690) {pitch: 3.768900, yaw: -1.039025, roll: -3.981071}>
+trace along view: None
+Mast visible True world <Struct 'Vector' (0x000001BAAA6D17D0) {x: 1023.086998, y: -5339.260236, z: 2.424713}>
+MainSailPivot visible True world <Struct 'Vector' (0x000001BAAA6D17D0) {x: 1003.935102, y: -5544.984804, z: 236.478831}>
+MainSailBoom visible True world <Struct 'Vector' (0x000001BAAA6D17D0) {x: 1003.935102, y: -5544.984804, z: 236.478831}>
+MainSail visible True world <Struct 'Vector' (0x000001BAAA6D17D0) {x: 1003.935102, y: -5544.984804, z: 236.478831}>

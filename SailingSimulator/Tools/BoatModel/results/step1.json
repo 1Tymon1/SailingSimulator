@@ -1,0 +1,2369 @@
+{
+ "errors": [
+  "cdo /Game/Movement/SailingBoatMovement/BP_SailingBoat_v2: Traceback (most recent call last):\n  File \"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/step1_inspect_and_import.py\", line 130, in dump_blueprint\n    out[\"parent_class\"] = bp.get_editor_property(\"parent_class\").get_name()\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nException: Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'\n",
+  "cdo /Game/Movement/SailingBoatMovement/BP_SailingBoat_v3: Traceback (most recent call last):\n  File \"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/step1_inspect_and_import.py\", line 130, in dump_blueprint\n    out[\"parent_class\"] = bp.get_editor_property(\"parent_class\").get_name()\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nException: Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'\n",
+  "cdo /Game/Movement/SailingBoatMovement/New_boat_2/BP_SailingBoat_Clean: Traceback (most recent call last):\n  File \"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/step1_inspect_and_import.py\", line 130, in dump_blueprint\n    out[\"parent_class\"] = bp.get_editor_property(\"parent_class\").get_name()\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nException: Blueprint: Failed to find property 'parent_class' for attribute 'parent_class' on 'Blueprint'\n"
+ ],
+ "BP_SailingBoat_v2": {
+  "path": "/Game/Movement/SailingBoatMovement/BP_SailingBoat_v2",
+  "components": [
+   {
+    "name": "None",
+    "parent": null,
+    "native": false,
+    "inherited": false,
+    "is_actor": true,
+    "root": false,
+    "object_class": "BP_SailingBoat_v2_C"
+   },
+   {
+    "name": "SteeringWheelVisual_1",
+    "parent": "SteeringWheelPivot_1",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     0.25,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "NoCollision",
+    "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_BLOCK: 2>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cube.Cube",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       100.0,
+       100.0,
+       100.0
+      ]
+     ],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 0,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "SteeringWheelVisual_1",
+    "parent": "SteeringWheelPivot_1",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     0.25,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "NoCollision",
+    "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_BLOCK: 2>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cube.Cube",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       100.0,
+       100.0,
+       100.0
+      ]
+     ],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 0,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "SteeringWheelHitbox_1",
+    "parent": "SteeringWheelPivot_1",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "BoxComponent",
+    "relative_location": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.75,
+     0.25,
+     1.75
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "box_extent": [
+     32.0,
+     32.0,
+     32.0
+    ],
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": true,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "SteeringWheelHitbox_1",
+    "parent": "SteeringWheelPivot_1",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "BoxComponent",
+    "relative_location": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.75,
+     0.25,
+     1.75
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "box_extent": [
+     32.0,
+     32.0,
+     32.0
+    ],
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": true,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "SteeringWheelPivot_1",
+    "parent": "BoatMesh",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "SceneComponent",
+    "relative_location": [
+     -190.0,
+     1070.0,
+     460.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "None"
+   },
+   {
+    "name": "WindFlagMesh",
+    "parent": "WindFlagPivot",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     42.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.8,
+     0.01,
+     0.5
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cube.Cube",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       100.0,
+       100.0,
+       100.0
+      ]
+     ],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 0,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "WindFlagPivot",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "SceneComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": true,
+    "absolute_scale": true,
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "None"
+   },
+   {
+    "name": "JibSheetHandle",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": true,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cylinder.Cylinder",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 1,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "MainSheetHandle",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": true,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cylinder.Cylinder",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 1,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "BoatMesh",
+    "parent": "None",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": true,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_BLOCK: 2>"
+    },
+    "static_mesh": {
+     "path": "/Game/Movement/SailingBoatMovement/New_boat/Untitled.Untitled",
+     "bbox_min": [
+      -703.142,
+      -4033.101,
+      2.884
+     ],
+     "bbox_max": [
+      680.102,
+      1997.562,
+      3912.611
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 2,
+     "nanite": true,
+     "materials": 4
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "True",
+     "lock_y_rotation": "True",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "4000.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "4.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "BuoyancyComponent",
+    "parent": "None",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "BuoyancyComponent",
+    "visible": false,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "None",
+    "buoyancy": {
+     "pontoons": [
+      {
+       "loc": [
+        -200.0,
+        2000.0,
+        200.0
+       ],
+       "radius": 500.0,
+       "socket": "None"
+      },
+      {
+       "loc": [
+        -200.0,
+        -3000.0,
+        500.0
+       ],
+       "radius": 500.0,
+       "socket": "None"
+      },
+      {
+       "loc": [
+        -1200.0,
+        -700.0,
+        200.0
+       ],
+       "radius": 500.0,
+       "socket": "None"
+      },
+      {
+       "loc": [
+        800.0,
+        -700.0,
+        200.0
+       ],
+       "radius": 500.0,
+       "socket": "None"
+      }
+     ],
+     "coefficient": 0.05000000074505806,
+     "damp": 1000.0,
+     "damp2": 10.0,
+     "center_on_com": true,
+     "max_force": 1000000000.0
+    }
+   }
+  ],
+  "defaults": {
+   "bow_axis_local": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "auto_hull_size_from_pontoons": true,
+   "hull_length_cm": 900.0,
+   "hull_beam_cm": 300.0,
+   "displacement_kg": 4000.0,
+   "auto_place_rig_components": true,
+   "show_sheet_labels": true,
+   "max_steering_wheel_angle": 450.0,
+   "enable_heel_and_pitch": true,
+   "level_pontoons": true,
+   "attitude_inertia_scale": 1000.0,
+   "max_speed": 1500.0
+  }
+ },
+ "BP_SailingBoat_v3": {
+  "path": "/Game/Movement/SailingBoatMovement/BP_SailingBoat_v3",
+  "components": [
+   {
+    "name": "None",
+    "parent": null,
+    "native": false,
+    "inherited": false,
+    "is_actor": true,
+    "root": false,
+    "object_class": "BP_SailingBoat_v3_C"
+   },
+   {
+    "name": "SteeringWheelVisual_1",
+    "parent": "SteeringWheelPivot_1",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     0.25,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "NoCollision",
+    "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_BLOCK: 2>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cube.Cube",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       100.0,
+       100.0,
+       100.0
+      ]
+     ],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 0,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "SteeringWheelVisual_1",
+    "parent": "SteeringWheelPivot_1",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     0.25,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "NoCollision",
+    "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_BLOCK: 2>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cube.Cube",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       100.0,
+       100.0,
+       100.0
+      ]
+     ],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 0,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "SteeringWheelHitbox_1",
+    "parent": "SteeringWheelPivot_1",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "BoxComponent",
+    "relative_location": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.75,
+     0.25,
+     1.75
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "box_extent": [
+     32.0,
+     32.0,
+     32.0
+    ],
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": true,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "SteeringWheelHitbox_1",
+    "parent": "SteeringWheelPivot_1",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "BoxComponent",
+    "relative_location": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.75,
+     0.25,
+     1.75
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "box_extent": [
+     32.0,
+     32.0,
+     32.0
+    ],
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": true,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "SteeringWheelPivot_1",
+    "parent": "BoatMesh",
+    "native": false,
+    "inherited": false,
+    "is_actor": false,
+    "root": false,
+    "class": "SceneComponent",
+    "relative_location": [
+     -190.0,
+     1070.0,
+     460.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "None"
+   },
+   {
+    "name": "WindFlagMesh",
+    "parent": "WindFlagPivot",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     42.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.8,
+     0.01,
+     0.5
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cube.Cube",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       100.0,
+       100.0,
+       100.0
+      ]
+     ],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 0,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "WindFlagPivot",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "SceneComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": true,
+    "absolute_scale": true,
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "None"
+   },
+   {
+    "name": "JibSheetHandle",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": true,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cylinder.Cylinder",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 1,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "MainSheetHandle",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": true,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cylinder.Cylinder",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 1,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "BoatMesh",
+    "parent": "None",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": true,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_BLOCK: 2>"
+    },
+    "static_mesh": {
+     "path": "/Game/Movement/SailingBoatMovement/New_boat/Untitled.Untitled",
+     "bbox_min": [
+      -703.142,
+      -4033.101,
+      2.884
+     ],
+     "bbox_max": [
+      680.102,
+      1997.562,
+      3912.611
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 2,
+     "nanite": true,
+     "materials": 4
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "True",
+     "lock_y_rotation": "True",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "4000.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "4.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "BuoyancyComponent",
+    "parent": "None",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "BuoyancyComponent",
+    "visible": false,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "None",
+    "buoyancy": {
+     "pontoons": [
+      {
+       "loc": [
+        -200.0,
+        2000.0,
+        200.0
+       ],
+       "radius": 500.0,
+       "socket": "None"
+      },
+      {
+       "loc": [
+        -200.0,
+        -3000.0,
+        500.0
+       ],
+       "radius": 500.0,
+       "socket": "None"
+      },
+      {
+       "loc": [
+        -1200.0,
+        -700.0,
+        200.0
+       ],
+       "radius": 500.0,
+       "socket": "None"
+      },
+      {
+       "loc": [
+        800.0,
+        -700.0,
+        200.0
+       ],
+       "radius": 500.0,
+       "socket": "None"
+      }
+     ],
+     "coefficient": 0.05000000074505806,
+     "damp": 1000.0,
+     "damp2": 10.0,
+     "center_on_com": true,
+     "max_force": 1000000000.0
+    }
+   }
+  ],
+  "defaults": {
+   "bow_axis_local": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "auto_hull_size_from_pontoons": true,
+   "hull_length_cm": 900.0,
+   "hull_beam_cm": 300.0,
+   "displacement_kg": 4000.0,
+   "auto_place_rig_components": true,
+   "show_sheet_labels": true,
+   "max_steering_wheel_angle": 450.0,
+   "enable_heel_and_pitch": true,
+   "level_pontoons": true,
+   "attitude_inertia_scale": 1000.0,
+   "max_speed": 1500.0
+  }
+ },
+ "BP_SailingBoat_Clean": {
+  "path": "/Game/Movement/SailingBoatMovement/New_boat_2/BP_SailingBoat_Clean",
+  "components": [
+   {
+    "name": "None",
+    "parent": null,
+    "native": false,
+    "inherited": false,
+    "is_actor": true,
+    "root": false,
+    "object_class": "BP_SailingBoat_Clean_C"
+   },
+   {
+    "name": "BoatMesh",
+    "parent": "None",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": true,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "BlockAllDynamic",
+    "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_BLOCK: 2>"
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   {
+    "name": "WindFlagMesh",
+    "parent": "WindFlagPivot",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     42.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.8,
+     0.01,
+     0.5
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cube.Cube",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       100.0,
+       100.0,
+       100.0
+      ]
+     ],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 0,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "MainSheetHandle",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": true,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cylinder.Cylinder",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 1,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "JibSheetHandle",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     0.2,
+     0.2,
+     0.3
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": true,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_IGNORE: 0>"
+    },
+    "static_mesh": {
+     "path": "/Engine/BasicShapes/Cylinder.Cylinder",
+     "bbox_min": [
+      -50.0,
+      -50.0,
+      -50.0
+     ],
+     "bbox_max": [
+      50.0,
+      50.0,
+      50.0
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 1,
+     "nanite": false,
+     "materials": 1
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "100.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "0.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>"
+   },
+   {
+    "name": "WindFlagPivot",
+    "parent": "BoatMesh",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "SceneComponent",
+    "relative_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": true,
+    "absolute_scale": true,
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "None"
+   },
+   {
+    "name": "BuoyancyComponent",
+    "parent": "None",
+    "native": true,
+    "inherited": true,
+    "is_actor": false,
+    "root": false,
+    "class": "BuoyancyComponent",
+    "visible": false,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "None",
+    "buoyancy": {
+     "pontoons": [],
+     "coefficient": 0.10000000149011612,
+     "damp": 1000.0,
+     "damp2": 1.0,
+     "center_on_com": true,
+     "max_force": 5000000.0
+    }
+   }
+  ],
+  "defaults": {
+   "bow_axis_local": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "auto_hull_size_from_pontoons": true,
+   "hull_length_cm": 900.0,
+   "hull_beam_cm": 300.0,
+   "displacement_kg": 4000.0,
+   "auto_place_rig_components": true,
+   "show_sheet_labels": true,
+   "max_steering_wheel_angle": 450.0,
+   "enable_heel_and_pitch": true,
+   "level_pontoons": true,
+   "attitude_inertia_scale": 1000.0,
+   "max_speed": 1500.0
+  }
+ },
+ "character": {
+  "half_height": 88.0,
+  "radius": 34.0,
+  "max_step_height": 45.0,
+  "walkable_floor_angle": 44.76508331298828
+ },
+ "world": "/Game/VRTemplate/VRTemplateMap.VRTemplateMap",
+ "level_actors": [
+  {
+   "label": "WBO_Actor",
+   "class": "WaterBodyOcean",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "label": "WaterZone",
+   "class": "WaterZone",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "label": "PlayerStart",
+   "class": "PlayerStart",
+   "location": [
+    1150.0,
+    -460.0,
+    2732.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "label": "BP_SailingBoat_v24",
+   "class": "BP_SailingBoat_v2_C",
+   "location": [
+    1320.0,
+    -1340.0,
+    1950.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "boat_mesh": {
+    "class": "StaticMeshComponent",
+    "relative_location": [
+     1320.0,
+     -1340.0,
+     1950.0
+    ],
+    "relative_rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative_scale3d": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "absolute_location": false,
+    "absolute_rotation": false,
+    "absolute_scale": false,
+    "collision_profile": "Custom",
+    "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+    "responses": {
+     "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>",
+     "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+     "ECC_PHYSICS_BODY": "<CollisionResponseType.ECR_BLOCK: 2>"
+    },
+    "static_mesh": {
+     "path": "/Game/Movement/SailingBoatMovement/New_boat/Untitled.Untitled",
+     "bbox_min": [
+      -703.142,
+      -4033.101,
+      2.884
+     ],
+     "bbox_max": [
+      680.102,
+      1997.562,
+      3912.611
+     ],
+     "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+     "boxes": [],
+     "spheres": 0,
+     "capsules": 0,
+     "convex": 2,
+     "nanite": true,
+     "materials": 4
+    },
+    "body": {
+     "simulate_physics": "False",
+     "lock_x_rotation": "False",
+     "lock_y_rotation": "False",
+     "lock_z_rotation": "False",
+     "override_mass": "False",
+     "mass_in_kg_override": "4000.0",
+     "linear_damping": "0.009999999776482582",
+     "angular_damping": "4.0",
+     "enable_gravity": "True"
+    },
+    "visible": true,
+    "hidden_in_game": false,
+    "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>"
+   },
+   "bow_axis_local": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "buoyancy": {
+    "pontoons": [
+     {
+      "loc": [
+       -200.0,
+       2000.0,
+       200.0
+      ],
+      "radius": 500.0,
+      "socket": "None"
+     },
+     {
+      "loc": [
+       -200.0,
+       -3000.0,
+       500.0
+      ],
+      "radius": 500.0,
+      "socket": "None"
+     },
+     {
+      "loc": [
+       -1200.0,
+       -700.0,
+       200.0
+      ],
+      "radius": 500.0,
+      "socket": "None"
+     },
+     {
+      "loc": [
+       800.0,
+       -700.0,
+       200.0
+      ],
+      "radius": 500.0,
+      "socket": "None"
+     }
+    ],
+    "coefficient": 0.05000000074505806,
+    "damp": 1000.0,
+    "damp2": 10.0,
+    "center_on_com": true,
+    "max_force": 1000000000.0
+   }
+  },
+  {
+   "label": "BoatSphereController",
+   "class": "BoatSphereController",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "fbx": "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Content/Movement\\SailingBoatMovement\\New_boat_2\\Sailboat_hull\\sailing_hull.fbx",
+ "before_import": [
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Cube_003.Cube_003",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Cylinder_002.Cylinder_002",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_026.Material_026",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_027.Material_027",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_028.Material_028",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_029.Material_029",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_030.Material_030",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_031.Material_031",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_032.Material_032",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_033.Material_033",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_034.Material_034",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_035.Material_035",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_036.Material_036",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_037.Material_037",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_038.Material_038",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_039.Material_039",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_040.Material_040",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/NurbsPath_002.NurbsPath_002",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SceneImport_sailing_hull.SceneImport_sailing_hull"
+ ],
+ "imported_paths": [
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Mast.SM_Mast",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Wheel.SM_Wheel",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Hull.SM_Hull"
+ ],
+ "after_import": [
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Cube_003.Cube_003",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Cylinder_002.Cylinder_002",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_026.Material_026",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_027.Material_027",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_028.Material_028",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_029.Material_029",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_030.Material_030",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_031.Material_031",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_032.Material_032",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_033.Material_033",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_034.Material_034",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_035.Material_035",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_036.Material_036",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_037.Material_037",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_038.Material_038",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_039.Material_039",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_040.Material_040",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/NurbsPath_002.NurbsPath_002",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SceneImport_sailing_hull.SceneImport_sailing_hull",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Hull.SM_Hull",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Mast.SM_Mast",
+  "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Wheel.SM_Wheel"
+ ],
+ "other_assets": [
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_026.Material_026",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_027.Material_027",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_028.Material_028",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_029.Material_029",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_030.Material_030",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_031.Material_031",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_032.Material_032",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_033.Material_033",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_034.Material_034",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_035.Material_035",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_036.Material_036",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_037.Material_037",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_038.Material_038",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_039.Material_039",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Material_040.Material_040",
+   "MaterialInstanceConstant"
+  ],
+  [
+   "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SceneImport_sailing_hull.SceneImport_sailing_hull",
+   "InterchangeSceneImportAsset"
+  ]
+ ],
+ "new_meshes": {
+  "Cube_003": {
+   "path": "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Cube_003.Cube_003",
+   "bbox_min": [
+    -2.269,
+    -7.777,
+    -3.766
+   ],
+   "bbox_max": [
+    2.269,
+    6.25,
+    18.659
+   ],
+   "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+   "boxes": [],
+   "spheres": 0,
+   "capsules": 0,
+   "convex": 0,
+   "nanite": true,
+   "materials": 10,
+   "lod0_build_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "slot_names": [
+    "Material_026",
+    "Material_027",
+    "Material_028",
+    "Material_029",
+    "Material_030",
+    "Material_031",
+    "Material_032",
+    "Material_033",
+    "Material_034",
+    "Material_035"
+   ]
+  },
+  "Cylinder_002": {
+   "path": "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/Cylinder_002.Cylinder_002",
+   "bbox_min": [
+    -0.431,
+    4.466,
+    0.379
+   ],
+   "bbox_max": [
+    0.431,
+    4.772,
+    1.24
+   ],
+   "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+   "boxes": [],
+   "spheres": 0,
+   "capsules": 0,
+   "convex": 0,
+   "nanite": true,
+   "materials": 3,
+   "lod0_build_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "slot_names": [
+    "Material_036",
+    "Material_037",
+    "Material_038"
+   ]
+  },
+  "NurbsPath_002": {
+   "path": "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/NurbsPath_002.NurbsPath_002",
+   "bbox_min": [
+    -0.08,
+    -1.973,
+    1.053
+   ],
+   "bbox_max": [
+    0.846,
+    4.318,
+    18.755
+   ],
+   "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+   "boxes": [],
+   "spheres": 0,
+   "capsules": 0,
+   "convex": 0,
+   "nanite": true,
+   "materials": 2,
+   "lod0_build_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "slot_names": [
+    "Material_039",
+    "Material_040"
+   ]
+  },
+  "SM_Hull": {
+   "path": "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Hull.SM_Hull",
+   "bbox_min": [
+    -226855.375,
+    -777675.125,
+    -376640.406
+   ],
+   "bbox_max": [
+    226855.422,
+    625038.0,
+    1865935.875
+   ],
+   "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+   "boxes": [],
+   "spheres": 0,
+   "capsules": 0,
+   "convex": 1,
+   "nanite": true,
+   "materials": 10,
+   "lod0_build_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "slot_names": [
+    "Material_026",
+    "Material_027",
+    "Material_028",
+    "Material_029",
+    "Material_030",
+    "Material_031",
+    "Material_032",
+    "Material_033",
+    "Material_034",
+    "Material_035"
+   ]
+  },
+  "SM_Mast": {
+   "path": "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Mast.SM_Mast",
+   "bbox_min": [
+    -8000.017,
+    -197256.219,
+    105303.586
+   ],
+   "bbox_max": [
+    84641.906,
+    431784.688,
+    1875539.375
+   ],
+   "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+   "boxes": [],
+   "spheres": 0,
+   "capsules": 0,
+   "convex": 1,
+   "nanite": true,
+   "materials": 2,
+   "lod0_build_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "slot_names": [
+    "Material_039",
+    "Material_040"
+   ]
+  },
+  "SM_Wheel": {
+   "path": "/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Wheel.SM_Wheel",
+   "bbox_min": [
+    -43078.484,
+    446585.406,
+    37863.34
+   ],
+   "bbox_max": [
+    43078.566,
+    477243.719,
+    124020.398
+   ],
+   "collision_trace_flag": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+   "boxes": [],
+   "spheres": 0,
+   "capsules": 0,
+   "convex": 1,
+   "nanite": true,
+   "materials": 3,
+   "lod0_build_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "slot_names": [
+    "Material_036",
+    "Material_037",
+    "Material_038"
+   ]
+  }
+ }
+}

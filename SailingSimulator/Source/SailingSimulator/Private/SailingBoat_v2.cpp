@@ -34,6 +34,19 @@ namespace SailingBoatConstants
 	/** Share of the physics linear damping that is given back along the bow (see UpdateSailing). */
 	const float ForwardDampingCompensation = 0.95f;
 
+	/** Names of the Blueprint components that carry the boom and the mainsail. */
+	const FName MainSailPivotName(TEXT("MainSailPivot"));
+	const FName MainSailName(TEXT("MainSail"));
+
+	/** The belly of the mainsail changes side once the boom is this far (degrees) on the other side of the centre line. */
+	const float SailBellySwitchDeg = 1.5f;
+
+	/** How fast the belly of the mainsail goes over to the other side, mirror factor per second. */
+	const float SailBellySwitchRate = 4.0f;
+
+	/** Smallest mirror factor used while the belly goes over, so that the sail never becomes completely flat. */
+	const float SailMirrorMin = 0.05f;
+
 	void ConfigureRigMesh(UStaticMeshComponent* Component, UStaticMesh* Mesh, bool bInteractive)
 	{
 		if (!Component)
@@ -70,18 +83,12 @@ ASailingBoat_v2::ASailingBoat_v2()
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CylinderMesh(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
 
-	// Sheet handles: small winch-like cylinders the player grabs with the pointer.
+	// Main sheet handle: a small winch-like cylinder the player grabs with the pointer.
 	MainSheetHandle = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MainSheetHandle"));
 	MainSheetHandle->SetupAttachment(BoatMesh);
 	MainSheetHandle->SetUsingAbsoluteScale(true);
 	MainSheetHandle->SetRelativeScale3D(FVector(0.2f, 0.2f, 0.3f));
 	SailingBoatConstants::ConfigureRigMesh(MainSheetHandle, CylinderMesh.Object, true);
-
-	JibSheetHandle = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("JibSheetHandle"));
-	JibSheetHandle->SetupAttachment(BoatMesh);
-	JibSheetHandle->SetUsingAbsoluteScale(true);
-	JibSheetHandle->SetRelativeScale3D(FVector(0.2f, 0.2f, 0.3f));
-	SailingBoatConstants::ConfigureRigMesh(JibSheetHandle, CylinderMesh.Object, true);
 
 	// Flag that streams with the apparent wind.
 	WindFlagPivot = CreateDefaultSubobject<USceneComponent>(TEXT("WindFlagPivot"));
@@ -173,6 +180,14 @@ void ASailingBoat_v2::BeginPlay()
                 SteeringWheelHitbox =
                     Cast<UBoxComponent>(Component);
             }
+            else if (ComponentName == SailingBoatConstants::MainSailPivotName)
+            {
+                MainSailPivotComponent = Component;
+            }
+            else if (ComponentName == SailingBoatConstants::MainSailName)
+            {
+                MainSailComponent = Component;
+            }
 
 			if (Component->ComponentHasTag(SailingBoatConstants::WindIndicatorTag))
 			{
@@ -203,11 +218,112 @@ void ASailingBoat_v2::BeginPlay()
     }
 
 	MainSheet = FMath::Clamp(InitialSheet, 0.0f, 1.0f);
-	JibSheet = MainSheet;
 
 	Manager = ASailingSimulationManager::Get(this);
 
 	SetupRigComponents();
+	SetupMainSail();
+}
+
+void ASailingBoat_v2::SetupMainSail()
+{
+	if (!MainSailPivotComponent)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("No component named %s on %s: the boom and the mainsail will not move."),
+			*SailingBoatConstants::MainSailPivotName.ToString(), *GetName());
+		return;
+	}
+
+	// The boom turns around the mast, i.e. around the up axis of the hull, in the space of the component the pivot
+	// is attached to. The model has the boom on the centre line, pointing aft.
+	const USceneComponent* PivotParent = MainSailPivotComponent->GetAttachParent();
+	if (PivotParent != BoatMesh)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("%s is not attached to BoatMesh on %s: the boom may turn around a wrong axis."),
+			*SailingBoatConstants::MainSailPivotName.ToString(), *GetName());
+	}
+	MainSailPivotBaseRotation = MainSailPivotComponent->GetRelativeRotation().Quaternion();
+
+	const FVector BowLocal = BowAxisLocal.GetSafeNormal();
+	const FVector StarLocal = FVector::CrossProduct(UpAxisLocal, BowLocal).GetSafeNormal();
+	const FVector TurnedAft = FQuat(UpAxisLocal, FMath::DegreesToRadians(10.0f)).RotateVector(-BowLocal);
+	BoomYawSign = (FVector::DotProduct(TurnedAft, StarLocal) >= 0.0f) ? 1.0f : -1.0f;
+
+	BoomAngleDeg = 0.0f;
+	SailBellySide = 1.0f;
+	SailMirror = 1.0f;
+
+	if (MainSailComponent)
+	{
+		MainSailBaseScale = MainSailComponent->GetRelativeScale3D();
+
+		// Axis of the sail component that points to starboard while the boom is on the centre line.
+		const FTransform SailInHull = MainSailComponent->GetComponentTransform().GetRelativeTransform(BoatMesh->GetComponentTransform());
+		const FVector StarInSail = SailInHull.InverseTransformVectorNoScale(StarLocal);
+		const FVector AbsStar = StarInSail.GetAbs();
+		SailMirrorAxis = (AbsStar.X >= AbsStar.Y && AbsStar.X >= AbsStar.Z) ? 0 : ((AbsStar.Y >= AbsStar.Z) ? 1 : 2);
+	}
+	else
+	{
+		UE_LOG(LogTemp, Warning, TEXT("No component named %s on %s: the belly of the mainsail will not change side."),
+			*SailingBoatConstants::MainSailName.ToString(), *GetName());
+	}
+}
+
+void ASailingBoat_v2::UpdateMainSail(float DeltaTime)
+{
+	if (!MainSailPivotComponent || DeltaTime <= 0.0f)
+	{
+		return;
+	}
+
+	// The boom goes out to leeward as far as the wind blows it, but never further than the sheet allows.
+	// Same angle as in ComputeSailForce. In a calm it stays where it is; hauling in the sheet still pulls it in.
+	const float SheetLimit = GetSheetLimitDeg(MainSheet);
+	float TargetDeg = FMath::Clamp(BoomAngleDeg, -SheetLimit, SheetLimit);
+	if (ApparentWindSpeedMS >= BoomCalmWindMS)
+	{
+		const float SailAngle = FMath::Min(FMath::Abs(ApparentWindAngleDeg), SheetLimit);
+		// Wind from starboard (positive angle) blows the boom out to port (negative angle).
+		TargetDeg = (ApparentWindAngleDeg >= 0.0f) ? -SailAngle : SailAngle;
+	}
+
+	const float MaxStep = FMath::Max(MaxBoomSwingRateDeg, 5.0f) * DeltaTime;
+	const float Step = (TargetDeg - BoomAngleDeg) * FMath::Min(FMath::Max(BoomResponse, 0.1f) * DeltaTime, 1.0f);
+	BoomAngleDeg += FMath::Clamp(Step, -MaxStep, MaxStep);
+
+	// The sheet holds the boom: it can never be further out than the sheet allows.
+	BoomAngleDeg = FMath::Clamp(BoomAngleDeg, -SheetLimit, SheetLimit);
+
+	const FQuat Swing(UpAxisLocal, FMath::DegreesToRadians(BoomYawSign * BoomAngleDeg));
+	MainSailPivotComponent->SetRelativeRotation(Swing * MainSailPivotBaseRotation);
+
+	if (!MainSailComponent || !bMirrorMainSailToLeeward)
+	{
+		return;
+	}
+
+	// The belly of the sail goes over once the boom is clearly on the other side of the centre line.
+	if (BoomAngleDeg > SailingBoatConstants::SailBellySwitchDeg)
+	{
+		SailBellySide = 1.0f;
+	}
+	else if (BoomAngleDeg < -SailingBoatConstants::SailBellySwitchDeg)
+	{
+		SailBellySide = -1.0f;
+	}
+
+	SailMirror = FMath::FInterpConstantTo(SailMirror, SailBellySide, DeltaTime, SailingBoatConstants::SailBellySwitchRate);
+	const float Mirror = (FMath::Abs(SailMirror) < SailingBoatConstants::SailMirrorMin)
+		? SailingBoatConstants::SailMirrorMin * SailBellySide
+		: SailMirror;
+
+	FVector Scale = MainSailBaseScale;
+	Scale[SailMirrorAxis] *= Mirror;
+	if (!MainSailComponent->GetRelativeScale3D().Equals(Scale, 1.e-4))
+	{
+		MainSailComponent->SetRelativeScale3D(Scale);
+	}
 }
 
 void ASailingBoat_v2::SetupRigComponents()
@@ -225,10 +341,9 @@ void ASailingBoat_v2::SetupRigComponents()
 		}
 	};
 
-	// Guessed places around the steering wheel: the sheets in front of the helmsman on both sides,
+	// Guessed places around the steering wheel: the main sheet in front of the helmsman on the starboard side,
 	// the flag behind and above him. Meant to be corrected by hand in the Blueprint.
 	PlaceIfUnset(MainSheetHandle, Anchor + Fwd * 45.0f + Star * 95.0f - Up * 5.0f);
-	PlaceIfUnset(JibSheetHandle, Anchor + Fwd * 45.0f - Star * 95.0f - Up * 5.0f);
 	PlaceIfUnset(WindFlagPivot, Anchor - Fwd * 300.0f + Up * 220.0f);
 
 	auto Tint = [](UStaticMeshComponent* Component, const FLinearColor& Color)
@@ -244,13 +359,11 @@ void ASailingBoat_v2::SetupRigComponents()
 	};
 
 	Tint(MainSheetHandle, FLinearColor(0.05f, 0.25f, 0.9f));
-	Tint(JibSheetHandle, FLinearColor(0.9f, 0.45f, 0.05f));
 	Tint(WindFlagMesh, FLinearColor(0.85f, 0.05f, 0.05f));
 
 	if (bShowSheetLabels)
 	{
 		MainSheetLabel = CreateSheetLabel(MainSheetHandle);
-		JibSheetLabel = CreateSheetLabel(JibSheetHandle);
 	}
 }
 
@@ -297,10 +410,10 @@ void ASailingBoat_v2::Tick(float DeltaTime)
 	if (!FMath::IsNearlyZero(ThrottleInput))
 	{
 		AddSheet(EBoatControl::MainSheet, ThrottleInput * KeyboardSheetRate * StepTime);
-		AddSheet(EBoatControl::JibSheet, ThrottleInput * KeyboardSheetRate * StepTime);
 	}
 
 	UpdateSailing(StepTime);
+	UpdateMainSail(StepTime);
 	ApplySpeedLimit();
 	UpdateWindIndicators(StepTime);
 	UpdateSheetLabels();
@@ -369,10 +482,9 @@ void ASailingBoat_v2::UpdateSailing(float DeltaTime)
 	const FVector Lee = (ApparentWindAngleDeg >= 0.0f) ? -Star : Star;
 	const float AbsWindAngle = FMath::Abs(ApparentWindAngleDeg);
 
-	// ------------------------------------------------------------ sail forces (Newton)
+	// ------------------------------------------------------------ sail force (Newton), mainsail only
 	const FVector SailForce =
-		ComputeSailForce(MainSailAreaM2, MainSheet, AbsWindAngle, ApparentWindSpeedMS, ApparentWindFlowDir, Fwd, Lee) +
-		ComputeSailForce(JibAreaM2, JibSheet, AbsWindAngle, ApparentWindSpeedMS, ApparentWindFlowDir, Fwd, Lee);
+		ComputeSailForce(MainSailAreaM2, MainSheet, AbsWindAngle, ApparentWindSpeedMS, ApparentWindFlowDir, Fwd, Lee);
 
 	const float Mass = FMath::Max(DisplacementKg, 100.0f);
 	const float SideForce = FVector::DotProduct(SailForce, Star);
@@ -417,7 +529,7 @@ void ASailingBoat_v2::UpdateSailing(float DeltaTime)
 		{
 			HeelLimit = FMath::Max(Manager->GetMaxHeelDeg(), 1.0f);
 			const float ReferenceWind = FMath::Max(Manager->GetScenarioMaxWindSpeedMS() * 1.2f, 1.0f);
-			const float ReferenceForce = 0.5f * SailingBoatConstants::AirDensity * FMath::Max(MainSailAreaM2 + JibAreaM2, 1.0f) * FMath::Square(ReferenceWind) * 1.2f;
+			const float ReferenceForce = 0.5f * SailingBoatConstants::AirDensity * FMath::Max(MainSailAreaM2, 1.0f) * FMath::Square(ReferenceWind) * 1.2f;
 			WantedSailHeel = HeelLimit * FMath::Clamp(SideForce / ReferenceForce, -1.0f, 1.0f);
 		}
 		SailHeelDeg = FMath::FInterpTo(SailHeelDeg, WantedSailHeel, DeltaTime, 0.8f);
@@ -479,7 +591,8 @@ FVector ASailingBoat_v2::ComputeSailForce(float AreaM2, float Sheet, float AbsWi
 	const float DynamicPressure = 0.5f * SailingBoatConstants::AirDensity * WindSpeedMS * WindSpeedMS;   // Pa
 
 	// The sheet limits how far the sail can swing out. Below that limit the sail lies in the wind and flaps.
-	const float MaxAngle = FMath::Lerp(MaxSailAngleDeg, MinSailAngleDeg, FMath::Clamp(Sheet, 0.0f, 1.0f));
+	// UpdateMainSail() shows the boom at this same angle.
+	const float MaxAngle = GetSheetLimitDeg(Sheet);
 	const float SailAngle = FMath::Min(AbsWindAngleDeg, MaxAngle);
 	const float AttackAngle = AbsWindAngleDeg - SailAngle;
 
@@ -522,6 +635,11 @@ FVector ASailingBoat_v2::ComputeSailForce(float AreaM2, float Sheet, float AbsWi
 	}
 
 	return (LiftDir * Lift + FlowDir * Drag) * (DynamicPressure * AreaM2);
+}
+
+float ASailingBoat_v2::GetSheetLimitDeg(float Sheet) const
+{
+	return FMath::Lerp(MaxSailAngleDeg, MinSailAngleDeg, FMath::Clamp(Sheet, 0.0f, 1.0f));
 }
 
 void ASailingBoat_v2::CacheHullFromPontoons()
@@ -676,7 +794,7 @@ void ASailingBoat_v2::UpdateWindIndicators(float DeltaTime)
 
 void ASailingBoat_v2::UpdateSheetLabels()
 {
-	if (!MainSheetLabel && !JibSheetLabel)
+	if (!MainSheetLabel)
 	{
 		return;
 	}
@@ -707,7 +825,6 @@ void ASailingBoat_v2::UpdateSheetLabels()
 	};
 
 	UpdateLabel(MainSheetLabel, MainSheetHandle, MainSheet, LabelPercentMain, TEXT("GROT"));
-	UpdateLabel(JibSheetLabel, JibSheetHandle, JibSheet, LabelPercentJib, TEXT("FOK"));
 }
 
 void ASailingBoat_v2::DrawPontoons(){
@@ -789,14 +906,9 @@ float ASailingBoat_v2::GetSteeringWheelAngle()
 
 void ASailingBoat_v2::SetSheet(EBoatControl Sheet, float Value)
 {
-	const float Clamped = FMath::Clamp(Value, 0.0f, 1.0f);
 	if (Sheet == EBoatControl::MainSheet)
 	{
-		MainSheet = Clamped;
-	}
-	else if (Sheet == EBoatControl::JibSheet)
-	{
-		JibSheet = Clamped;
+		MainSheet = FMath::Clamp(Value, 0.0f, 1.0f);
 	}
 }
 
@@ -810,10 +922,6 @@ float ASailingBoat_v2::GetSheet(EBoatControl Sheet) const
 	if (Sheet == EBoatControl::MainSheet)
 	{
 		return MainSheet;
-	}
-	if (Sheet == EBoatControl::JibSheet)
-	{
-		return JibSheet;
 	}
 	return 0.0f;
 }
@@ -832,16 +940,12 @@ EBoatControl ASailingBoat_v2::GetControlForComponent(const UPrimitiveComponent* 
 	{
 		return EBoatControl::MainSheet;
 	}
-	if (Component == JibSheetHandle)
-	{
-		return EBoatControl::JibSheet;
-	}
 	return EBoatControl::None;
 }
 
 EBoatControl ASailingBoat_v2::TraceControls(const FVector& Start, const FVector& End, FVector& OutHitLocation) const
 {
-	UPrimitiveComponent* const Candidates[] = { SteeringWheelHitbox, SteeringWheelVisual, MainSheetHandle, JibSheetHandle };
+	UPrimitiveComponent* const Candidates[] = { SteeringWheelHitbox, SteeringWheelVisual, MainSheetHandle };
 
 	const FCollisionQueryParams QueryParams(FName(TEXT("SailingControls")), true);
 
@@ -891,12 +995,6 @@ FVector ASailingBoat_v2::GetControlLocation(EBoatControl Control) const
 			return MainSheetHandle->GetComponentLocation();
 		}
 		break;
-	case EBoatControl::JibSheet:
-		if (JibSheetHandle)
-		{
-			return JibSheetHandle->GetComponentLocation();
-		}
-		break;
 	default:
 		break;
 	}
@@ -924,14 +1022,14 @@ bool ASailingBoat_v2::GetSteeringWheelFrame(FVector& OutCenter, FVector& OutAxis
 FString ASailingBoat_v2::GetStatusText() const
 {
 	return FString::Printf(
-		TEXT("boat %.1f kn | heel %.1f deg | pitch %.1f deg | app. wind %.1f m/s at %.0f deg | grot %d%% | fok %d%% | wheel %.0f deg"),
+		TEXT("boat %.1f kn | heel %.1f deg | pitch %.1f deg | app. wind %.1f m/s at %.0f deg | grot %d%% | boom %.0f deg | wheel %.0f deg"),
 		GetSpeedKnots(),
 		HeelDeg,
 		PitchDeg,
 		ApparentWindSpeedMS,
 		ApparentWindAngleDeg,
 		FMath::RoundToInt(MainSheet * 100.0f),
-		FMath::RoundToInt(JibSheet * 100.0f),
+		BoomAngleDeg,
 		SteeringWheelAngle);
 }
 

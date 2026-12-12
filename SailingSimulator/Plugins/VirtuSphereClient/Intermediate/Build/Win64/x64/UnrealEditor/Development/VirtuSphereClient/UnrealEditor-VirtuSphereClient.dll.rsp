@@ -20,7 +20,7 @@
 /ALTERNATENAME:__imp___std_init_once_complete=__imp_InitOnceComplete
 /DELAYLOAD:"d3d12.dll"
 /DELAYLOAD:"DBGHELP.DLL"
-/LIBPATH:"C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/lib/x64"
+/LIBPATH:"C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.38.33130/lib/x64"
 /LIBPATH:"C:/Program Files (x86)/Windows Kits/10/lib/10.0.22621.0/ucrt/x64"
 /LIBPATH:"C:/Program Files (x86)/Windows Kits/10/lib/10.0.22621.0/um/x64"
 /NODEFAULTLIB:"LIBCMT"
@@ -36,14 +36,10 @@
 /FUNCTIONPADMIN:6
 /NOIMPLIB
 /NOEXP
-"D:/Projekty/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h.obj"
-"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp.obj"
-"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/AVirtuSphereController.cpp.obj"
-"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/VirtuSphereClient.cpp.obj"
-"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/VirtuSphereCommon.cpp.obj"
-"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/VirtuSphereDllHost.cpp.obj"
-"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Default.rc2.res"
-"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/ThirdParty/nethost/nethost.lib"
+"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h.obj"
+"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp.obj"
+"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Default.rc2.res"
+"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/ThirdParty/nethost/nethost.lib"
 "../Intermediate/Build/Win64/x64/UnrealEditor/Development/CoreUObject/UnrealEditor-CoreUObject.lib"
 "../Intermediate/Build/Win64/x64/UnrealEditor/Development/Engine/UnrealEditor-Engine.lib"
 "../Intermediate/Build/Win64/x64/UnrealEditor/Development/Slate/UnrealEditor-Slate.lib"
@@ -75,6 +71,6 @@
 "synchronization.lib"
 "dwmapi.lib"
 "imm32.lib"
-/OUT:"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Binaries/Win64/UnrealEditor-VirtuSphereClient.dll"
-/PDB:"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Binaries/Win64/UnrealEditor-VirtuSphereClient.pdb"
+/OUT:"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Binaries/Win64/UnrealEditor-VirtuSphereClient.dll"
+/PDB:"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Binaries/Win64/UnrealEditor-VirtuSphereClient.pdb"
 /ignore:4078

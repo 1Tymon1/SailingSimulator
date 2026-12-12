@@ -1,0 +1,10 @@
+STATUS FAILED (0.0 s)
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\02_instance_diff.py", line 47, in <module>
+    d[n] = str(v)[:400]
+           ^^^
+TypeError: NativizeProperty: Cannot nativize 'str' as 'TransientPythonProperty' (ObjectProperty)
+  TypeError: NativizeObject: Cannot nativize 'str' as 'Object' (allowed Class type: 'MaterialInterface')

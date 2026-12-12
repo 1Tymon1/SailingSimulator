@@ -1,0 +1,2 @@
+STATUS OK (0.0 s)
+state <SailingSimState.RUNNING: 1> beaufort now 3.0

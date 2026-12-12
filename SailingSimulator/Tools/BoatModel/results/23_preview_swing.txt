@@ -1,0 +1,5 @@
+STATUS OK (0.0 s)
+pivot rel before <Struct 'Rotator' (0x00000217B8817C98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+pivot rel now <Struct 'Rotator' (0x00000217B8817C98) {pitch: -0.000000, yaw: -40.000000, roll: 0.000000}>
+boom end in boat space <Struct 'Vector' (0x00000217A064C240) {x: 398.528318, y: 285.691555, z: 248.300000}>
+shot requested

@@ -1,0 +1,3 @@
+STATUS OK (0.0 s)
+managers: 1
+state now: <SailingSimState.RUNNING: 1> game paused: False

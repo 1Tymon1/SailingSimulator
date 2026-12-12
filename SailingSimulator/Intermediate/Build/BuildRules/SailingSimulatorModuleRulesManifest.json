@@ -1,8 +1,9 @@
 {
 	"SourceFiles": [
-		"C:\\Users\\tymon\\Desktop\\studia\\projekt badawczy\\SailingSimulator\\SailingSimulator\\Source\\SailingSimulator\\SailingSimulator.Build.cs",
-		"C:\\Users\\tymon\\Desktop\\studia\\projekt badawczy\\SailingSimulator\\SailingSimulator\\Source\\SailingSimulator.Target.cs",
-		"C:\\Users\\tymon\\Desktop\\studia\\projekt badawczy\\SailingSimulator\\SailingSimulator\\Source\\SailingSimulatorEditor.Target.cs"
+		"C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Source\\SailingSimulator\\SailingSimulator.Build.cs",
+		"C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Plugins\\VirtuSphereClient\\Source\\VirtuSphereClient\\VirtuSphereClient.Build.cs",
+		"C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Source\\SailingSimulator.Target.cs",
+		"C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Source\\SailingSimulatorEditor.Target.cs"
 	],
 	"EngineVersion": "5.7.4"
 }

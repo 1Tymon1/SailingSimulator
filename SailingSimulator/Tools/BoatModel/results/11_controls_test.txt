@@ -1,0 +1,11 @@
+STATUS FAILED (0.0 s)
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\11_controls_test.py", line 21, in <module>
+    wheel_state("start")
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\11_controls_test.py", line 19, in wheel_state
+    tag, boat.get_steering_wheel_angle(), pivot.get_editor_property("relative_rotation"), local(c), local(hitbox.get_world_location())))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'SailingBoat_v2' object has no attribute 'get_steering_wheel_angle'

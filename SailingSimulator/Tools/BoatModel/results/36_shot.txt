@@ -1,0 +1,2 @@
+STATUS OK (0.0 s)
+screenshot sail_port_a requested, control yaw -128.0

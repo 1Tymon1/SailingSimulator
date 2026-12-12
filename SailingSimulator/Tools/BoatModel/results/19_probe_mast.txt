@@ -1,0 +1,15 @@
+STATUS OK (0.0 s)
+polygons 2176 vertices 1121 vertex instances 6528 groups 2
+PolygonID made by pos
+VertexID made by pos
+valid polygon ids 0..n-1: 2176
+groups used [0, 1] count per group {0: 2040, 1: 136}
+bounds -8.0 -197.26 105.3 84.64 431.78 1875.54
+ring vertices 12
+component: polygons 864 groups [0] x -8.0..8.0 y -197.3..-179.0 z 105.3..1875.5
+component: polygons 1176 groups [0] x -8.0..8.0 y -191.1..431.8 z 143.4..256.3
+component: polygons 136 groups [1] x -1.0..84.6 y -196.1..357.1 z 253.6..1866.4
+mast box x -8.000..8.000 y -197.256..-175.313
+material slots ['Material_039=Material_039', 'Material_040=Material_040']
+group 0 slot name ?
+group 1 slot name ?

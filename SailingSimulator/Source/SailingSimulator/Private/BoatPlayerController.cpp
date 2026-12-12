@@ -1170,8 +1170,8 @@ void ABoatPlayerController::UpdateOperatorHud()
 		TEXT("Operator: 1/2/3 scenario | Enter start or resume | P pause | Backspace emergency stop | +/- wind | PgUp/PgDn volume | C connect sphere | H hide this | F3 debug lines"));
 	GEngine->AddOnScreenDebugMessage(Key + 3, 0.0f, FColor::Silver,
 		bVRActive
-			? TEXT("Participant: trigger = grab wheel / sheets and pick in the menu | menu button = menu")
-			: TEXT("Desktop test: aim with the mouse, hold LMB to grab (wheel: mouse left/right, sheets: mouse up/down) | Q menu | arrows: rudder and sheets | WASD walk"));
+			? TEXT("Participant: trigger = grab wheel / main sheet and pick in the menu | menu button = menu")
+			: TEXT("Desktop test: aim with the mouse, hold LMB to grab (wheel: mouse left/right, main sheet: mouse up/down) | Q menu | arrows: rudder and main sheet | WASD walk"));
 }
 
 // ---------------------------------------------------------------------------------------------- input handlers

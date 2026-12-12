@@ -1,0 +1,95 @@
+  0.1 INTRO    0.00B | pawn (    0.0,   510.0,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z 1949.8 v(   0,   0, -15) heel   0.0 pitch  -0.0 boom    0.0 0.00kn awa  -90.0
+  0.6 INTRO    0.00B | pawn (    0.0,   510.0,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z 1791.6 v(   0,   0,-536) heel   0.0 pitch  -0.0 boom    0.0 0.00kn awa  -90.0
+  1.1 INTRO    0.00B | pawn (    0.0,   510.0,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z 1433.0 v(   0,   0,-863) heel   0.0 pitch  -0.0 boom    0.0 0.00kn awa  -90.0
+  1.6 INTRO    0.00B | pawn (    0.0,   510.0,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  942.5 v(   0,   0,-1081) heel   0.0 pitch  -0.0 boom    0.0 0.00kn awa  -90.0
+  2.1 INTRO    0.00B | pawn (    0.0,   510.0,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  352.5 v(   0,   0,-1228) heel   0.0 pitch  -0.0 boom    0.0 0.00kn awa  -90.0
+  2.6 INTRO    0.00B | pawn (    0.4,   509.4,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  -55.2 v(  -0,  -0, 268) heel  -0.2 pitch   0.4 boom    0.0 0.01kn awa  -90.0
+  3.1 INTRO    0.00B | pawn (    0.8,   508.2,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   70.4 v(  -0,   1, 144) heel  -0.5 pitch   1.1 boom    0.0 -0.02kn awa -156.8
+  3.6 INTRO    0.00B | pawn (    1.0,   508.0,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   87.1 v(  -0,   1, -43) heel  -0.6 pitch   1.3 boom    0.0 -0.02kn awa -176.2
+  4.1 INTRO    0.00B | pawn (    0.6,   508.9,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   69.4 v(  -0,   1,  14) heel  -0.4 pitch   0.7 boom    0.0 -0.02kn awa -179.4
+  4.6 INTRO    0.00B | pawn (   -0.2,   510.3,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   79.2 v(  -0,   1,   4) heel   0.1 pitch  -0.2 boom    0.0 -0.02kn awa -179.9
+  5.1 INTRO    0.00B | pawn (   -0.1,   511.3,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   76.8 v(  -0,   1,   1) heel   0.1 pitch  -0.8 boom    0.0 -0.02kn awa -179.9
+  5.6 INTRO    0.00B | pawn (    0.4,   511.4,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   82.2 v(  -0,   1,  15) heel  -0.2 pitch  -0.9 boom    0.0 -0.02kn awa -179.9
+  6.1 INTRO    0.00B | pawn (    0.1,   511.0,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   88.9 v(  -0,   1,  13) heel  -0.1 pitch  -0.7 boom    0.0 -0.02kn awa -179.9
+  6.6 INTRO    0.00B | pawn (   -1.0,   510.4,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   95.8 v(  -0,   1,  12) heel   0.6 pitch  -0.3 boom    0.0 -0.02kn awa -179.9
+  7.1 INTRO    0.00B | pawn (   -1.8,   510.0,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   98.4 v(   0,   1,  -5) heel   1.2 pitch  -0.0 boom    0.0 -0.02kn awa -179.9
+  7.7 INTRO    0.00B | pawn (   -1.4,   509.7,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   90.4 v(   0,   1, -20) heel   0.9 pitch   0.2 boom    0.0 -0.01kn awa -179.9
+  8.2 INTRO    0.00B | pawn (   -0.6,   509.5,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   84.7 v(   0,   1, -15) heel   0.4 pitch   0.3 boom    0.0 -0.01kn awa -179.9
+  8.7 INTRO    0.00B | pawn (   -0.6,   509.5,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   84.7 v(   0,   1, -15) heel   0.4 pitch   0.3 boom    0.0 -0.01kn awa -179.9
+  9.2 INTRO    0.00B | pawn (   -0.6,   509.5,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   84.7 v(   0,   1, -15) heel   0.4 pitch   0.3 boom    0.0 -0.01kn awa -179.9
+  9.7 INTRO    0.00B | pawn (   -0.6,   509.5,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   84.7 v(   0,   1, -15) heel   0.4 pitch   0.3 boom    0.0 -0.01kn awa -179.9
+ 10.2 INTRO    0.00B | pawn (   -0.6,   509.5,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   84.7 v(   0,   1, -15) heel   0.4 pitch   0.3 boom    0.0 -0.01kn awa -179.9
+ 10.7 INTRO    0.00B | pawn (   -0.6,   509.5,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   84.7 v(   0,   1, -15) heel   0.4 pitch   0.3 boom    0.0 -0.01kn awa -179.9
+ 11.2 INTRO    0.00B | pawn (   -0.6,   509.5,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   84.7 v(   0,   1, -15) heel   0.4 pitch   0.3 boom    0.0 -0.01kn awa -179.9
+----- sphere controllers: 1, walking on deck switched off for this run
+----- scenario started
+ 11.7 RUNNING  0.00B | pawn (   -1.6,   510.6,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   89.5 v(   0,   1,  12) heel   1.0 pitch  -0.4 boom    0.0 -0.01kn awa -179.9
+ 12.2 RUNNING  0.00B | pawn (   -1.8,   511.1,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   89.2 v(   0,   1,  -5) heel   1.2 pitch  -0.8 boom    0.0 -0.01kn awa -179.9
+ 12.7 RUNNING  0.00B | pawn (   -0.9,   510.7,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   90.5 v(   0,   1,   7) heel   0.6 pitch  -0.5 boom    0.0 -0.01kn awa -179.9
+ 13.2 RUNNING  0.00B | pawn (    0.0,   510.4,    100.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   92.8 v(   0,   1,   0) heel  -0.0 pitch  -0.3 boom    0.0 -0.01kn awa -179.9
+----- +3 Beaufort
+ 13.7 RUNNING  3.00B | pawn (    7.4,   510.3,     99.7) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   97.2 v(  -2,  -6, -25) heel  -4.7 pitch  -0.2 boom  -27.8 0.11kn awa   69.2
+ 14.2 RUNNING  3.00B | pawn (   13.4,   508.4,     99.3) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   47.9 v(  -3, -12,-151) heel  -8.7 pitch   1.0 boom  -35.7 0.23kn awa   68.4
+ 14.7 RUNNING  3.00B | pawn (   13.9,   505.6,     99.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   -9.6 v(  -3, -18, -58) heel  -9.1 pitch   2.8 boom  -37.9 0.34kn awa   67.7
+ 15.2 RUNNING  3.00B | pawn (    9.6,   503.9,     99.6) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  -31.3 v(  -3, -23, -52) heel  -6.3 pitch   4.0 boom  -38.6 0.45kn awa   66.9
+ 15.7 RUNNING  3.00B | pawn (    8.3,   503.2,     99.4) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  -39.9 v(  -3, -29,  40) heel  -5.4 pitch   4.4 boom  -38.7 0.55kn awa   66.2
+ 16.2 RUNNING  3.00B | pawn (   11.4,   504.8,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   -2.9 v(  -3, -33, 102) heel  -7.4 pitch   3.4 boom  -38.8 0.65kn awa   65.7
+ 16.7 RUNNING  3.00B | pawn (   14.4,   509.9,     99.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   60.4 v(  -3, -38, 149) heel  -9.4 pitch   0.1 boom  -38.8 0.74kn awa   65.3
+ 17.2 RUNNING  3.00B | pawn (   15.1,   516.5,     99.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  137.2 v(  -3, -43, 146) heel  -9.9 pitch  -4.2 boom  -38.8 0.83kn awa   64.7
+ 17.7 RUNNING  3.00B | pawn (   15.2,   519.5,     99.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  180.9 v(  -3, -47,  16) heel -10.0 pitch  -6.2 boom  -38.8 0.91kn awa   64.2
+ 18.3 RUNNING  3.00B | pawn (   15.3,   517.0,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  138.8 v(  -3, -51,-163) heel -10.0 pitch  -4.6 boom  -38.8 0.99kn awa   63.8
+ 18.8 RUNNING  3.00B | pawn (   13.0,   511.8,     99.6) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   75.5 v(  -3, -55, -68) heel  -8.5 pitch  -1.2 boom  -38.8 1.06kn awa   63.4
+ 19.3 RUNNING  3.00B | pawn (   11.2,   508.8,     99.6) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   36.0 v(  -3, -58,-121) heel  -7.3 pitch   0.8 boom  -38.8 1.13kn awa   63.0
+ 19.8 RUNNING  3.00B | pawn (   11.7,   508.7,     99.5) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  -19.1 v(  -3, -61, -52) heel  -7.6 pitch   0.8 boom  -38.8 1.19kn awa   62.7
+ 20.3 RUNNING  3.01B | pawn (   13.4,   508.6,     99.3) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  -27.6 v(  -3, -64, -20) heel  -8.7 pitch   0.9 boom  -38.8 1.25kn awa   62.4
+ 20.8 RUNNING  3.01B | pawn (   14.8,   506.0,     99.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  -29.8 v(  -3, -67,  40) heel  -9.7 pitch   2.6 boom  -38.8 1.30kn awa   62.1
+ 21.3 RUNNING  3.01B | pawn (   15.2,   504.0,     98.8) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z    6.1 v(  -3, -69,  89) heel  -9.9 pitch   3.9 boom  -38.8 1.35kn awa   61.8
+ 21.8 RUNNING  3.01B | pawn (   15.3,   505.4,     98.9) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   56.5 v(  -3, -72, 103) heel -10.0 pitch   3.0 boom  -38.8 1.40kn awa   61.6
+ 22.3 RUNNING  3.01B | pawn (   15.3,   509.6,     99.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  103.6 v(  -3, -74,  81) heel -10.0 pitch   0.3 boom  -38.8 1.44kn awa   61.3
+ 22.8 RUNNING  3.01B | pawn (   15.4,   513.7,     99.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  125.8 v(  -3, -76,  11) heel -10.0 pitch  -2.3 boom  -38.8 1.48kn awa   61.1
+ 23.3 RUNNING  3.01B | pawn (   15.3,   514.2,     99.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  110.8 v(  -3, -78, -69) heel -10.0 pitch  -2.8 boom  -38.8 1.51kn awa   60.9
+ 23.8 RUNNING  3.01B | pawn (   15.4,   512.2,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   75.2 v(  -3, -79, -52) heel -10.0 pitch  -1.5 boom  -38.8 1.54kn awa   60.7
+ 24.3 RUNNING  3.01B | pawn (   15.3,   511.3,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   57.8 v(  -3, -81, -40) heel -10.0 pitch  -0.8 boom  -38.8 1.58kn awa   60.6
+ 24.8 RUNNING  3.01B | pawn (   12.1,   512.8,     99.7) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   24.9 v(  -3, -82, -74) heel  -7.9 pitch  -1.8 boom  -38.8 1.60kn awa   60.5
+ 25.3 RUNNING  3.01B | pawn (   10.1,   513.2,     99.9) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z    5.0 v(  -3, -84,  11) heel  -6.5 pitch  -2.1 boom  -38.8 1.63kn awa   60.4
+ 25.8 RUNNING  3.01B | pawn (    8.8,   511.1,     99.9) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   19.1 v(  -3, -85,  26) heel  -5.8 pitch  -0.8 boom  -38.8 1.65kn awa   60.3
+ 26.3 RUNNING  3.01B | pawn (    6.8,   508.2,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   35.7 v(  -3, -86,  40) heel  -4.4 pitch   1.2 boom  -38.8 1.67kn awa   60.2
+ 26.8 RUNNING  3.02B | pawn (   11.4,   505.9,     99.5) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   61.2 v(  -3, -87,  57) heel  -7.3 pitch   2.7 boom  -38.8 1.69kn awa   60.2
+ 27.3 RUNNING  3.02B | pawn (   14.4,   504.6,     99.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   87.8 v(  -4, -88,  42) heel  -9.4 pitch   3.5 boom  -38.8 1.71kn awa   60.2
+ 27.8 RUNNING  3.02B | pawn (   15.1,   504.9,     98.9) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   93.5 v(  -4, -89, -30) heel  -9.8 pitch   3.3 boom  -38.8 1.73kn awa   60.1
+ 28.3 RUNNING  3.02B | pawn (   15.3,   508.5,     99.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   56.8 v(  -4, -90, -75) heel -10.0 pitch   1.1 boom  -38.8 1.74kn awa   60.0
+ 28.9 RUNNING  3.02B | pawn (   15.2,   512.7,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   41.5 v(  -4, -90,  10) heel  -9.9 pitch  -1.7 boom  -38.8 1.76kn awa   60.0
+ 29.4 RUNNING  3.02B | pawn (   15.3,   513.8,     99.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   40.8 v(  -4, -91, -19) heel -10.0 pitch  -2.5 boom  -38.8 1.77kn awa   59.9
+ 29.9 RUNNING  3.02B | pawn (   15.4,   512.1,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   34.2 v(  -4, -92,   7) heel -10.0 pitch  -1.4 boom  -38.8 1.78kn awa   59.8
+ 30.4 RUNNING  3.02B | pawn (   12.9,   509.1,     99.6) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   45.8 v(  -4, -92,  25) heel  -8.4 pitch   0.6 boom  -38.8 1.79kn awa   59.8
+ 30.9 RUNNING  3.02B | pawn (   10.8,   508.3,     99.6) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   59.4 v(  -4, -93,  34) heel  -7.0 pitch   1.2 boom  -38.8 1.80kn awa   59.7
+ 31.4 RUNNING  3.03B | pawn (    9.5,   512.1,     99.8) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   80.4 v(  -4, -93,  47) heel  -6.1 pitch  -1.3 boom  -38.8 1.81kn awa   59.7
+ 31.9 RUNNING  3.03B | pawn (    7.7,   516.3,     99.7) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   92.2 v(  -4, -94,  -4) heel  -5.0 pitch  -4.1 boom  -38.8 1.82kn awa   59.7
+ 32.4 RUNNING  3.03B | pawn (    8.7,   515.5,     99.7) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   71.1 v(  -4, -94, -65) heel  -5.6 pitch  -3.6 boom  -38.8 1.83kn awa   59.6
+ 32.9 RUNNING  3.03B | pawn (   13.5,   510.1,     99.3) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   50.7 v(  -4, -95, -22) heel  -8.7 pitch  -0.1 boom  -38.8 1.84kn awa   59.5
+ 33.4 RUNNING  3.03B | pawn (   14.9,   505.1,     98.9) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   36.8 v(  -4, -95, -43) heel  -9.7 pitch   3.2 boom  -38.8 1.85kn awa   59.5
+ 33.9 RUNNING  3.03B | pawn (   15.2,   503.8,     98.8) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   28.9 v(  -4, -95,  17) heel  -9.9 pitch   4.0 boom  -38.8 1.85kn awa   59.4
+ 34.4 RUNNING  3.03B | pawn (   15.3,   503.9,     98.8) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   35.9 v(  -4, -96,   8) heel -10.0 pitch   4.0 boom  -38.8 1.86kn awa   59.4
+ 34.9 RUNNING  3.04B | pawn (   15.3,   504.9,     98.8) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   45.8 v(  -4, -96,  27) heel -10.0 pitch   3.3 boom  -38.8 1.86kn awa   59.4
+ 35.4 RUNNING  3.04B | pawn (   14.8,   508.0,     99.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   59.9 v(  -4, -96,  40) heel  -9.7 pitch   1.4 boom  -38.8 1.87kn awa   59.4
+ 35.9 RUNNING  3.04B | pawn (   13.2,   513.4,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   79.0 v(  -4, -96,  34) heel  -8.6 pitch  -2.1 boom  -38.8 1.87kn awa   59.4
+ 36.4 RUNNING  3.04B | pawn (   12.4,   518.6,     99.3) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   87.3 v(  -4, -97,   2) heel  -8.1 pitch  -5.5 boom  -38.8 1.88kn awa   59.4
+ 36.9 RUNNING  3.04B | pawn (   12.5,   520.1,     99.4) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   70.9 v(  -4, -97, -53) heel  -8.2 pitch  -6.6 boom  -38.8 1.88kn awa   59.4
+ 37.4 RUNNING  3.04B | pawn (   12.1,   516.3,     99.5) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   65.7 v(  -4, -97,  22) heel  -7.9 pitch  -4.2 boom  -38.8 1.89kn awa   59.4
+ 37.9 RUNNING  3.04B | pawn (    9.8,   510.3,     99.8) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   69.2 v(  -4, -97, -24) heel  -6.4 pitch  -0.3 boom  -38.8 1.89kn awa   59.4
+ 38.4 RUNNING  3.05B | pawn (    8.0,   505.4,     99.8) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   51.3 v(  -4, -97, -44) heel  -5.1 pitch   3.0 boom  -38.8 1.89kn awa   59.4
+ 38.9 RUNNING  3.05B | pawn (   12.0,   503.0,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   29.1 v(  -4, -98, -41) heel  -7.8 pitch   4.6 boom  -38.8 1.90kn awa   59.5
+ 39.4 RUNNING  3.05B | pawn (   14.5,   503.3,     98.9) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   19.3 v(  -4, -98,   4) heel  -9.5 pitch   4.4 boom  -38.8 1.90kn awa   59.6
+ 39.9 RUNNING  3.05B | pawn (   15.1,   504.7,     98.8) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   28.0 v(  -5, -98,  35) heel  -9.9 pitch   3.5 boom  -38.8 1.91kn awa   59.6
+ 40.4 RUNNING  3.05B | pawn (   15.3,   507.0,     98.9) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   54.8 v(  -5, -98,  66) heel -10.0 pitch   2.0 boom  -38.8 1.91kn awa   59.6
+ 41.0 RUNNING  3.06B | pawn (   15.4,   512.6,     99.2) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   91.3 v(  -5, -98,  81) heel -10.0 pitch  -1.6 boom  -38.8 1.92kn awa   59.6
+ 41.5 RUNNING  3.06B | pawn (   13.3,   518.9,     99.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z  108.0 v(  -5, -99, -18) heel  -8.7 pitch  -5.7 boom  -38.8 1.92kn awa   59.7
+ 42.0 RUNNING  3.06B | pawn (   12.7,   519.7,     99.6) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   71.9 v(  -5, -99, -93) heel  -8.3 pitch  -6.3 boom  -38.8 1.92kn awa   59.7
+ 42.5 RUNNING  3.06B | pawn (    9.8,   513.1,    100.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   52.4 v(  -5, -99,  15) heel  -6.4 pitch  -2.1 boom  -38.8 1.93kn awa   59.8
+ 43.0 RUNNING  3.06B | pawn (    5.8,   505.1,     99.7) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   67.6 v(  -5, -99,  14) heel  -3.8 pitch   3.1 boom  -38.8 1.93kn awa   59.8
+ 43.5 RUNNING  3.06B | pawn (    7.0,   501.9,     99.4) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   68.3 v(  -5,-100,  -9) heel  -4.5 pitch   5.3 boom  -38.8 1.94kn awa   59.8
+ 44.0 RUNNING  3.07B | pawn (   13.0,   504.1,     98.9) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   56.9 v(  -6,-100, -41) heel  -8.5 pitch   3.9 boom  -38.8 1.94kn awa   60.1
+ 44.5 RUNNING  3.07B | pawn (   14.9,   510.1,     99.0) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   36.1 v(  -6,-100, -22) heel  -9.6 pitch   0.0 boom  -38.8 1.95kn awa   60.2
+ 45.0 RUNNING  3.07B | pawn (   15.3,   514.8,     99.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z   16.1 v(  -6,-100, -62) heel  -9.9 pitch  -3.1 boom  -38.8 1.95kn awa   60.1
+ 45.5 RUNNING  3.07B | pawn (   15.3,   514.7,     99.1) v(    0,    0,    0) MOVE_WALKING base BoatMesh  | boat z    0.9 v(  -6,-100,  32) heel  -9.9 pitch  -3.1 boom  -38.8 1.95kn awa   60.1
+----- stop

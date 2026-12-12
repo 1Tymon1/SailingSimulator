@@ -1,0 +1,11 @@
+STATUS OK (0.5 s)
+polygons per group {0: 1176, 1: 136}
+SM_Boom: polygons 1176, vertices 600, groups 1
+SM_Boom bounds (-8.0, -1.8, -104.9) - (8.0, 621.0, 8.0)
+SM_Boom section 0 uses material slot 0
+SM_MainSail: polygons 136, vertices 89, groups 1
+SM_MainSail bounds (-1.0, -6.8, 5.3) - (84.6, 546.4, 1618.1)
+SM_MainSail section 0 uses material slot 0
+Blueprint: MainSailBoom = SM_Boom, MainSail = SM_MainSail; compiled and saved
+level saved
+SM_Boom_MainSail is no longer used by the Blueprint

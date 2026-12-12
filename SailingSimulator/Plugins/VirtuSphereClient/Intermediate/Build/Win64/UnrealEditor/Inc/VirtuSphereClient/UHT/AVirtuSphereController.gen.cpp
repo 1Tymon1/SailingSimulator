@@ -998,15 +998,15 @@ AVirtuSphereController::~AVirtuSphereController() {}
 // ********** End Class AVirtuSphereController *****************************************************
 
 // ********** Begin Registration *******************************************************************
-struct Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_Statics
+struct Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_Statics
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
 		{ Z_Construct_UClass_AVirtuSphereController, AVirtuSphereController::StaticClass, TEXT("AVirtuSphereController"), &Z_Registration_Info_UClass_AVirtuSphereController, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(AVirtuSphereController), 17432018U) },
 	};
-}; // Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_Statics 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_1394923682{
+}; // Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_Statics 
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_1394923682{
 	TEXT("/Script/VirtuSphereClient"),
-	Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_Statics::ClassInfo),
+	Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_Statics::ClassInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_AVirtuSphereController_h__Script_VirtuSphereClient_Statics::ClassInfo),
 	nullptr, 0,
 	nullptr, 0,
 };

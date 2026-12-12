@@ -1,7 +1,7 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\tymon\\Desktop\\studia\\projekt badawczy\\SailingSimulator\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\SailingSimulatorModuleRules.csproj": {}
+    "C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\SailingSimulatorModuleRules.csproj": {}
   },
   "projects": {
     "C:\\Program Files\\Epic Games\\UE_5.7\\Engine\\Intermediate\\Build\\BuildRulesProjects\\UE5ProgramRules\\UE5ProgramRules.csproj": {
@@ -1164,14 +1164,14 @@
         }
       }
     },
-    "C:\\Users\\tymon\\Desktop\\studia\\projekt badawczy\\SailingSimulator\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\SailingSimulatorModuleRules.csproj": {
+    "C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\SailingSimulatorModuleRules.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\tymon\\Desktop\\studia\\projekt badawczy\\SailingSimulator\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\SailingSimulatorModuleRules.csproj",
+        "projectUniqueName": "C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\SailingSimulatorModuleRules.csproj",
         "projectName": "SailingSimulatorModuleRules",
-        "projectPath": "C:\\Users\\tymon\\Desktop\\studia\\projekt badawczy\\SailingSimulator\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\SailingSimulatorModuleRules.csproj",
+        "projectPath": "C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\SailingSimulatorModuleRules.csproj",
         "packagesPath": "C:\\Users\\tymon\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\tymon\\Desktop\\studia\\projekt badawczy\\SailingSimulator\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\obj\\",
+        "outputPath": "C:\\Users\\tymon\\Desktop\\studia\\projekt_badawczy\\SailingSimulator2\\SailingSimulator\\Intermediate\\Build\\BuildRulesProjects\\SailingSimulatorModuleRules\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -19,14 +19,13 @@ enum class ESailingSimState : uint8
 	Finished
 };
 
-/** Interactive parts of the yacht (UPNL_005 "Osprzet jachtu"). */
+/** Interactive parts of the yacht (UPNL_005 "Osprzet jachtu"). The jib of the model is fixed, so it has no sheet. */
 UENUM(BlueprintType)
 enum class EBoatControl : uint8
 {
 	None,
 	SteeringWheel,
-	MainSheet,
-	JibSheet
+	MainSheet
 };
 
 /** One research scenario (SCN_001..SCN_003). */

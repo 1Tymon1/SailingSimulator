@@ -64,7 +64,7 @@ public:
     void SetSteeringWheelAngle(float NewAngle);
 	float GetSteeringWheelAngle();
 
-	/** Keyboard test input (-1..1): hauls in (+) or eases (-) both sheets. */
+	/** Keyboard test input (-1..1): hauls in (+) or eases (-) the main sheet. */
 	void SetThrottle(float value);
 	/** Keyboard test input (-1..1): rudder. Overrides the steering wheel while it is not zero. */
 	void SetSteering(float value);
@@ -74,10 +74,6 @@ public:
 	/** Grab point of the main sheet (szot grota). Move it in the Blueprint to the right place of the cockpit. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Rig")
 	UStaticMeshComponent* MainSheetHandle = nullptr;
-
-	/** Grab point of the jib sheet (szot foka). Move it in the Blueprint to the right place of the cockpit. */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Rig")
-	UStaticMeshComponent* JibSheetHandle = nullptr;
 
 	/** Pivot of the flag (bandera) that shows the apparent wind. Move it in the Blueprint onto the backstay. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Rig")
@@ -93,7 +89,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Rig")
 	bool bAutoPlaceRigComponents = true;
 
-	/** Shows "GROT 60%" / "FOK 60%" above the sheet handles. */
+	/** Shows "GROT 60%" above the main sheet handle. */
 	UPROPERTY(EditAnywhere, Category = "Rig")
 	bool bShowSheetLabels = true;
 
@@ -163,14 +159,14 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Sailing|Hull", meta = (ClampMin = "0.0"))
 	float LateralResistance = 3.0f;
 
-	/** Sail areas, m2. */
+	/**
+	 * Area of the mainsail, m2. The jib of the model is fixed and is not part of the sail model. The mainsail of the
+	 * model has about 43 m2; 42 is what the mainsail and the jib had together, so the boat sails as before.
+	 */
 	UPROPERTY(EditAnywhere, Category = "Sailing|Sails", meta = (ClampMin = "0.0"))
-	float MainSailAreaM2 = 24.0f;
+	float MainSailAreaM2 = 42.0f;
 
-	UPROPERTY(EditAnywhere, Category = "Sailing|Sails", meta = (ClampMin = "0.0"))
-	float JibAreaM2 = 18.0f;
-
-	/** Angle of the boom / jib to the centre line with the sheet fully in and fully eased, degrees. */
+	/** Angle of the boom to the centre line with the sheet fully in and fully eased, degrees. */
 	UPROPERTY(EditAnywhere, Category = "Sailing|Sails", meta = (ClampMin = "0.0", ClampMax = "90.0"))
 	float MinSailAngleDeg = 8.0f;
 
@@ -184,6 +180,28 @@ public:
 	/** Speed of the keyboard sheet control, 1/s. */
 	UPROPERTY(EditAnywhere, Category = "Sailing|Sails", meta = (ClampMin = "0.0"))
 	float KeyboardSheetRate = 0.3f;
+
+	/**
+	 * How fast the boom follows the wind and the sheet, 1/s. The boom (component MainSailPivot of the Blueprint)
+	 * turns around the mast to the angle the sail model uses; the sheet never lets it further out than it allows.
+	 */
+	UPROPERTY(EditAnywhere, Category = "Sailing|Sails", meta = (ClampMin = "0.1", ClampMax = "20.0"))
+	float BoomResponse = 2.5f;
+
+	/** Fastest swing of the boom, deg/s (a gybe takes about two seconds). */
+	UPROPERTY(EditAnywhere, Category = "Sailing|Sails", meta = (ClampMin = "5.0"))
+	float MaxBoomSwingRateDeg = 80.0f;
+
+	/** Below this apparent wind (m/s) the boom stays where it is; only hauling in the sheet still pulls it in. */
+	UPROPERTY(EditAnywhere, Category = "Sailing|Sails", meta = (ClampMin = "0.0"))
+	float BoomCalmWindMS = 0.3f;
+
+	/**
+	 * The mainsail mesh (component MainSail of the Blueprint) is modelled with its belly to starboard. It is mirrored
+	 * when the boom is on the port side, so that the belly is always on the leeward side.
+	 */
+	UPROPERTY(EditAnywhere, Category = "Sailing|Sails")
+	bool bMirrorMainSailToLeeward = true;
 
 	/** Yaw rate at full rudder and enough speed, deg/s. */
 	UPROPERTY(EditAnywhere, Category = "Sailing|Rudder", meta = (ClampMin = "0.0"))
@@ -262,6 +280,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Sailing")
 	float GetApparentWindSpeedMS() const { return ApparentWindSpeedMS; }
 
+	/** Angle of the boom off the centre line as shown, degrees, positive when the boom is out to starboard. */
+	UFUNCTION(BlueprintPure, Category = "Sailing")
+	float GetBoomAngleDeg() const { return BoomAngleDeg; }
+
 	/** Short text for the operator's screen. */
 	FString GetStatusText() const;
 
@@ -274,7 +296,6 @@ private:
 	float SteeringWheelInput = 0.0f;
 
 	float MainSheet = 0.6f;
-	float JibSheet = 0.6f;
 
 	// Measured each tick
 	float HeelDeg = 0.0f;
@@ -300,7 +321,18 @@ private:
 
 	float FlagFlutterTime = 0.0f;
 	int32 LabelPercentMain = -1;
-	int32 LabelPercentJib = -1;
+
+	// Boom and mainsail as shown
+	float BoomAngleDeg = 0.0f;
+	/** +1 when a positive angle around UpAxisLocal swings the boom to starboard, else -1. */
+	float BoomYawSign = -1.0f;
+	/** Side the belly of the mainsail is on (+1 starboard, -1 port) and the mirror factor easing towards it. */
+	float SailBellySide = 1.0f;
+	float SailMirror = 1.0f;
+	/** Axis (0 = X, 1 = Y, 2 = Z) of the MainSail component that points to starboard. */
+	int32 SailMirrorAxis = 0;
+	FQuat MainSailPivotBaseRotation = FQuat::Identity;
+	FVector MainSailBaseScale = FVector::OneVector;
 
 	UPROPERTY(Transient)
 	TObjectPtr<ASailingSimulationManager> Manager = nullptr;
@@ -308,8 +340,13 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UTextRenderComponent> MainSheetLabel = nullptr;
 
+	/** Blueprint component MainSailPivot: sits on the mast axis, carries the boom and the mainsail. */
 	UPROPERTY(Transient)
-	TObjectPtr<UTextRenderComponent> JibSheetLabel = nullptr;
+	TObjectPtr<USceneComponent> MainSailPivotComponent = nullptr;
+
+	/** Blueprint component MainSail: the sail cloth, mirrored to the leeward side. */
+	UPROPERTY(Transient)
+	TObjectPtr<USceneComponent> MainSailComponent = nullptr;
 
 	/** Components of the Blueprint tagged "WindIndicator" (telltales and the like). */
 	UPROPERTY(Transient)
@@ -324,7 +361,11 @@ private:
 	void LevelPontoons(const FVector& HullUp);
 	UTextRenderComponent* CreateSheetLabel(UStaticMeshComponent* Handle);
 	void UpdateSailing(float DeltaTime);
+	/** Largest angle of the boom to the centre line the sheet allows, degrees. */
+	float GetSheetLimitDeg(float Sheet) const;
 	FVector ComputeSailForce(float AreaM2, float Sheet, float AbsWindAngleDeg, float WindSpeedMS, const FVector& FlowDir, const FVector& Fwd, const FVector& Lee) const;
+	void SetupMainSail();
+	void UpdateMainSail(float DeltaTime);
 	bool SampleWaterHeight(const FVector& WorldLocation, float& OutHeight) const;
 	void UpdateWindIndicators(float DeltaTime);
 	void UpdateSheetLabels();

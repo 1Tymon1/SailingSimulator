@@ -1,0 +1,4 @@
+STATUS OK (0.0 s)
+t 25.1 state <SailingSimState.RUNNING: 1> wind 3.02 B = 4.38 m/s from yaw -20
+  app wind 4.74 m/s at 60.5 deg | sheet 0.60 (limit 38.8) | boom -38.8 deg (pivot yaw 38.8, boom end at -38.8 deg to starboard) | sail scale (-1.00, 1.00, 1.00) | speed 1.80 kn heel -7.2 yaw -1.5
+  status: -

@@ -1,0 +1,17 @@
+STATUS OK (0.3 s)
+class property jib_sheet_handle         present: False
+class property jib_area_m2              present: False
+class property main_sail_area_m2        present: True
+class property boom_response            present: True
+class property max_boom_swing_rate_deg  present: True
+BoatControl values: ['MAIN_SHEET', 'NONE', 'STEERING_WHEEL']
+has get_boom_angle_deg: True
+Blueprint main_sail_area_m2 = 42.0
+Blueprint components: ['BoatMesh', 'BuoyancyComponent', 'MainSail', 'MainSailBoom', 'MainSailPivot', 'MainSheetHandle', 'Mast', 'None', 'SteeringWheelHitbox_1', 'SteeringWheelPivot_1', 'SteeringWheelVisual_1', 'WindFlagMesh', 'WindFlagPivot']
+stray JibSheetHandle on the Blueprint default object: None
+boats in the level: 1
+level boat components: ['BoatMesh', 'Buoyancy', 'MainSail', 'MainSailBoom', 'MainSailPivot', 'MainSheetHandle', 'Mast', 'SteeringWheelHitbox_1', 'SteeringWheelPivot_1', 'SteeringWheelVisual_1', 'WindFlagMesh', 'WindFlagPivot']
+stray JibSheetHandle on the level boat: None
+SM_Boom_MainSail referenced by: []
+SM_Boom_MainSail deleted: True
+PROBLEMS: none

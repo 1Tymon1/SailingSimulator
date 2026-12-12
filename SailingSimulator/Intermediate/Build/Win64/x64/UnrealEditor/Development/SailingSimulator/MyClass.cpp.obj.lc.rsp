@@ -1,12 +1,12 @@
-"C:/Users/tymon/Desktop/studia/projekt badawczy/SailingSimulator/SailingSimulator/Source/SailingSimulator/MyClass.cpp"
-@"C:/Users/tymon/Desktop/studia/projekt badawczy/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/SailingSimulator/SailingSimulator.Shared.rsp"
-/FI"C:/Users/tymon/Desktop/studia/projekt badawczy/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h"
-/FI"C:/Users/tymon/Desktop/studia/projekt badawczy/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/SailingSimulator/Definitions.SailingSimulator.h"
-/Yu"C:/Users/tymon/Desktop/studia/projekt badawczy/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h"
-/Fp"C:/Users/tymon/Desktop/studia/projekt badawczy/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.pch"
-/Fo"C:\Users\tymon\Desktop\studia\projekt badawczy\SailingSimulator\SailingSimulator\Intermediate\Build\Win64\x64\UnrealEditor\Development\SailingSimulator\MyClass.cpp.lc.obj"
-/experimental:log "C:/Users/tymon/Desktop/studia/projekt badawczy/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/SailingSimulator/MyClass.cpp.sarif"
-/sourceDependencies"C:\Users\tymon\Desktop\studia\projekt badawczy\SailingSimulator\SailingSimulator\Intermediate\Build\Win64\x64\UnrealEditor\Development\SailingSimulator\MyClass.cpp.lc.dep.json"
+"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Source/SailingSimulator/MyClass.cpp"
+@"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/SailingSimulator/SailingSimulator.Shared.rsp"
+/FI"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h"
+/FI"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/SailingSimulator/Definitions.SailingSimulator.h"
+/Yu"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h"
+/Fp"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h.pch"
+/Fo"C:\Users\tymon\Desktop\studia\projekt_badawczy\SailingSimulator2\SailingSimulator\Intermediate\Build\Win64\x64\UnrealEditor\Development\SailingSimulator\MyClass.cpp.lc.obj"
+/experimental:log "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/UnrealEditor/Development/SailingSimulator/MyClass.cpp.sarif"
+/sourceDependencies"C:\Users\tymon\Desktop\studia\projekt_badawczy\SailingSimulator2\SailingSimulator\Intermediate\Build\Win64\x64\UnrealEditor\Development\SailingSimulator\MyClass.cpp.lc.dep.json"
 /d2ssa-cfg-question-
 /nologo
 /Oi

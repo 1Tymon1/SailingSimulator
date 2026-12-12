@@ -1,0 +1,11 @@
+STATUS FAILED (0.0 s)
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\14_view_side.py", line 21, in <module>
+    shot("boat_side.png", unreal.Vector(2400, 0, 350), unreal.Vector(0, 0, 150))
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\14_view_side.py", line 13, in shot
+    cam = cams[0] if cams else gs.begin_deferred_actor_spawn_from_class(w, unreal.CameraActor, unreal.Transform(eye, rot, unreal.Vector(1, 1, 1)))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'GameplayStatics' has no attribute 'begin_deferred_actor_spawn_from_class'

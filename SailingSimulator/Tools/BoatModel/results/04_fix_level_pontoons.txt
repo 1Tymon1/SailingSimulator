@@ -1,0 +1,7 @@
+STATUS OK (0.1 s)
+blueprint pontoons: [[0.0, -460.0, 327.6], [0.0, 440.0, 327.6], [-160.0, -10.0, 327.6], [160.0, -10.0, 327.6]]
+level boat pontoons: [[-200.0, 2000.0, 200.0], [-200.0, -3000.0, 500.0], [-1200.0, -700.0, 200.0], [800.0, -700.0, 200.0]]
+direct reset not allowed: BuoyancyComponent: Property 'BuoyancyData' for attribute 'buoyancy_data' on 'BuoyancyComponent' cannot be edited on instances
+boat replaced by a fresh copy at <Struct 'Vector' (0x00000217A067D6E0) {x: 1320.000000, y: -1340.000000, z: 1950.000000}> <Struct 'Rotator' (0x00000217A067F1C0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+level boat pontoons now: [[0.0, -460.0, 327.6], [0.0, 440.0, 327.6], [-160.0, -10.0, 327.6], [160.0, -10.0, 327.6]]
+level saved

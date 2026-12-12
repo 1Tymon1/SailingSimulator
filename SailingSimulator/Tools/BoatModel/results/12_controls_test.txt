@@ -1,0 +1,13 @@
+STATUS OK (2.6 s)
+start: pivot rot <Struct 'Rotator' (0x00000218017BC798) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>, wheel mesh centre in boat space (0.0, 461.9, 80.9), hitbox (-0.0, 461.9, 80.9)
+after +90: pivot rot <Struct 'Rotator' (0x00000218017BC798) {pitch: 90.000000, yaw: 0.000000, roll: 0.000000}>, wheel mesh centre in boat space (-0.0, 461.9, 80.9), hitbox (-0.0, 461.9, 80.9)
+after -200: pivot rot <Struct 'Rotator' (0x00000218017BC798) {pitch: 20.000000, yaw: -180.000000, roll: -180.000000}>, wheel mesh centre in boat space (-0.0, 461.9, 80.9), hitbox (-0.0, 461.9, 80.9)
+back to 0: pivot rot <Struct 'Rotator' (0x00000218017BC798) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>, wheel mesh centre in boat space (0.0, 461.9, 80.9), hitbox (-0.0, 461.9, 80.9)
+eye in boat space (-1.7, 503.2, 172.8)
+pointing at wheel      from the eyes: distance 101 cm, first thing hit: SteeringWheelHitbox_1
+pointing at main sheet from the eyes: distance 189 cm, first thing hit: MainSheetHandle
+pointing at jib sheet  from the eyes: distance 187 cm, first thing hit: JibSheetHandle
+main_sheet_handle in boat space (137.5, 400.0, 97.0)
+jib_sheet_handle in boat space (-137.5, 400.0, 97.0)
+wind_flag_pivot in boat space (-0.0, 600.0, 210.0)
+screenshot requested

@@ -1,0 +1,13 @@
+STATUS OK (0.6 s)
+parts [136, 864, 1176] mast 864 boom+vang+sail 1312
+SM_MastOnly: polygons 864, vertices 444 (removed 677), vertex instances 2592, groups 1
+SM_MastOnly bounds (-8.0, -197.3, 105.3) - (8.0, -179.0, 1875.5)
+SM_Boom_MainSail: polygons 1312, vertices 689 (removed 432), vertex instances 3936, groups 2
+SM_Boom_MainSail bounds (-8.0, -6.8, -104.9) - (84.6, 621.0, 1618.1)
+meshes saved
+Mast: SM_MastOnly
+MainSailPivot + MainSailBoom added
+Blueprint compiled and saved
+pivot in boat space <Struct 'Vector' (0x00000217A064C880) {x: 0.000000, y: -189.256000, z: 248.300000}>
+boom mesh SM_Boom_MainSail mast mesh SM_MastOnly
+level saved

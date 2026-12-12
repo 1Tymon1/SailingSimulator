@@ -1,0 +1,11 @@
+STATUS OK (0.0 s)
+time 22:30:12 game world: VRTemplateMap
+game time 8.00 paused True
+boat BP_SailingBoat_v2_C_0 loc (1320.0, -1340.0, 1623.1) rot p0.00 y0.00 r0.00 heel 0.00 pitch -0.00 speed 0.00 kn vel <Struct 'Vector' (0x000001D50EC7C420) {x: 0.000000, y: 0.000000, z: -711.329590}>
+  mass 400.0 kg, waterline (origin-100) z = 1523.1
+  pontoon 0 centre z 0.0 water -10000.0 immersion 0.0 in_water False
+  pontoon 1 centre z 0.0 water -10000.0 immersion 0.0 in_water False
+  pontoon 2 centre z 0.0 water -10000.0 immersion 0.0 in_water False
+  pontoon 3 centre z 0.0 water -10000.0 immersion 0.0 in_water False
+  wheel hitbox world <Struct 'Vector' (0x000001D50EC7C8D0) {x: 1320.000000, y: -878.089999, z: 1704.057592}>
+pawn BP_Character_C_0 loc (1320.0, -830.0, 1723.2)

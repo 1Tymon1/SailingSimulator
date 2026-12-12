@@ -1,0 +1,9 @@
+STATUS OK (0.1 s)
+SM_Mast slots [('Material_039', 'Material_039'), ('Material_040', 'Material_040')] sections 2
+SM_Mast section 0 -> slot 0
+SM_Mast section 1 -> slot 1
+SM_MainSail slots [('Material_039', 'Material_039'), ('Material_040', 'Material_040')]
+SM_MainSail section 0 -> slot 1
+SM_Boom section 0 -> slot 0 [('Material_039', 'Material_039'), ('Material_040', 'Material_040')]
+SM_MastOnly section 0 -> slot 0 [('Material_039', 'Material_039'), ('Material_040', 'Material_040')]
+saved

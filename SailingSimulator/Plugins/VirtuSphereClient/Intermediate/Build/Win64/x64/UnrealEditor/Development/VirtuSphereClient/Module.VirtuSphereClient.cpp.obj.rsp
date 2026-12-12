@@ -1,12 +1,13 @@
-"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp"
-@"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/VirtuSphereClient.Shared.rsp"
-/FI"D:/Projekty/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h"
-/FI"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Definitions.VirtuSphereClient.h"
-/Yu"D:/Projekty/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h"
-/Fp"D:/Projekty/SailingSimulator/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h.pch"
-/Fo"D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp.obj"
-/experimental:log "D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp.sarif"
-/sourceDependencies "D:/Projekty/SailingSimulator/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp.dep.json"
+"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp"
+@"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/VirtuSphereClient.Shared.rsp"
+/FI"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h"
+/FI"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Definitions.VirtuSphereClient.h"
+/Yu"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h"
+/Fp"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Intermediate/Build/Win64/x64/SailingSimulatorEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.InclOrderUnreal5_4.h.pch"
+/Fo"C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp.obj"
+/experimental:log "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp.sarif"
+/sourceDependencies "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Plugins/VirtuSphereClient/Intermediate/Build/Win64/x64/UnrealEditor/Development/VirtuSphereClient/Module.VirtuSphereClient.cpp.dep.json"
+/d2ssa-cfg-question-
 /nologo
 /Oi
 /FC

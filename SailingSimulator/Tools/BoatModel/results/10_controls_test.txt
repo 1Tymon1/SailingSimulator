@@ -1,0 +1,9 @@
+STATUS FAILED (0.0 s)
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\10_controls_test.py", line 9, in <module>
+    inv = mesh.get_component_transform()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'StaticMeshComponent' object has no attribute 'get_component_transform'

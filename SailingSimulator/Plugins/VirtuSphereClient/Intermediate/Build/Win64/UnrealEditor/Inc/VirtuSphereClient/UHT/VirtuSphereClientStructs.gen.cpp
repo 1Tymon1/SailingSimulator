@@ -486,18 +486,18 @@ UScriptStruct* Z_Construct_UScriptStruct_FMotorStateEvent()
 // ********** End ScriptStruct FMotorStateEvent ****************************************************
 
 // ********** Begin Registration *******************************************************************
-struct Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_Statics
+struct Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_Statics
 {
 	static constexpr FStructRegisterCompiledInInfo ScriptStructInfo[] = {
 		{ FSpherePoseEvent::StaticStruct, Z_Construct_UScriptStruct_FSpherePoseEvent_Statics::NewStructOps, TEXT("SpherePoseEvent"),&Z_Registration_Info_UScriptStruct_FSpherePoseEvent, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FSpherePoseEvent), 3886788541U) },
 		{ FControllerStateEvent::StaticStruct, Z_Construct_UScriptStruct_FControllerStateEvent_Statics::NewStructOps, TEXT("ControllerStateEvent"),&Z_Registration_Info_UScriptStruct_FControllerStateEvent, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FControllerStateEvent), 2922718470U) },
 		{ FMotorStateEvent::StaticStruct, Z_Construct_UScriptStruct_FMotorStateEvent_Statics::NewStructOps, TEXT("MotorStateEvent"),&Z_Registration_Info_UScriptStruct_FMotorStateEvent, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FMotorStateEvent), 2569533948U) },
 	};
-}; // Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_Statics 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_3187797890{
+}; // Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_Statics 
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_3187797890{
 	TEXT("/Script/VirtuSphereClient"),
 	nullptr, 0,
-	Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_Statics::ScriptStructInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Projekty_SailingSimulator_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_Statics::ScriptStructInfo),
+	Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_Statics::ScriptStructInfo, UE_ARRAY_COUNT(Z_CompiledInDeferFile_FID_Users_tymon_Desktop_studia_projekt_badawczy_SailingSimulator2_SailingSimulator_Plugins_VirtuSphereClient_Source_VirtuSphereClient_Public_VirtuSphereClientStructs_h__Script_VirtuSphereClient_Statics::ScriptStructInfo),
 	nullptr, 0,
 };
 // ********** End Registration *********************************************************************

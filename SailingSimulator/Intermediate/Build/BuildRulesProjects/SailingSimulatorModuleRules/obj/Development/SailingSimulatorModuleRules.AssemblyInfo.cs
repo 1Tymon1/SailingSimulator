@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SailingSimulatorModuleRules")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Development")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+038f3dd5f8fe86552a249580cb7b81d4e4dd8ee6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c1e4bc18ea7d51b17f6b4c21f1c7ee1febaa673")]
 [assembly: System.Reflection.AssemblyProductAttribute("SailingSimulatorModuleRules")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SailingSimulatorModuleRules")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

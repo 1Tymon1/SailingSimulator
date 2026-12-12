@@ -1,0 +1,136 @@
+STATUS OK (0.0 s)
+{
+ "actor": {},
+ "components": {
+  "BoatMesh": {
+   "relative_location": "<Struct 'Vector' (0x000001D515A83980) {x: 1320.000000, y: -1340.000000, z: 1950.000000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000001D515A83998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000001D515A839B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "static_mesh": "<Object '/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Hull.SM_Hull' (0x000002178FBBC000) Class 'StaticMesh'>",
+   "override_materials": "[]",
+   "visible": "True",
+   "hidden_in_game": "False",
+   "body_instance": "<Struct 'BodyInstance' (0x000001D515A83C08) {simulate_physics: False, enable_gravity: True, update_kinematic_from_simulation: False, gyroscopic_torque_enabled: False, auto_weld: True, start_awake: True, generate_wake_events: False, update_mass_when_scale_changes: True, position_solver_iteration_count: 8, velocity_solver_iteration_count: 2, projection_solver_iteration_count: 1, sleep_family: Normal",
+   "cast_shadow": "True",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>",
+   "component_tags": "[]"
+  },
+  "Buoyancy": {
+   "buoyancy_data": "<Struct 'BuoyancyData' (0x000002179EC35130) {pontoons: ((RelativeLocation=(X=-200.000000,Y=2000.000000,Z=200.000000),Radius=500.000000),(RelativeLocation=(X=-200.000000,Y=-3000.000000,Z=500.000000),Radius=500.000000),(RelativeLocation=(X=-1200.000000,Y=-700.000000,Z=200.000000),Radius=500.000000),(RelativeLocation=(X=800.000000,Y=-700.000000,Z=200.000000),Radius=500.000000)), center_pontoons_on_co",
+   "component_tags": "[]"
+  },
+  "MainSheetHandle": {
+   "relative_location": "<Struct 'Vector' (0x000001D515A88180) {x: 137.500000, y: 400.000000, z: 97.000000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000001D515A88198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000001D515A881B0) {x: 0.200000, y: 0.200000, z: 0.300000}>",
+   "static_mesh": "<Object '/Engine/BasicShapes/Cylinder.Cylinder' (0x000001D597AB9000) Class 'StaticMesh'>",
+   "override_materials": "[]",
+   "visible": "True",
+   "hidden_in_game": "False",
+   "body_instance": "<Struct 'BodyInstance' (0x000001D515A88408) {simulate_physics: False, enable_gravity: True, update_kinematic_from_simulation: False, gyroscopic_torque_enabled: False, auto_weld: True, start_awake: True, generate_wake_events: False, update_mass_when_scale_changes: True, position_solver_iteration_count: 8, velocity_solver_iteration_count: 2, projection_solver_iteration_count: 1, sleep_family: Normal",
+   "cast_shadow": "False",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>",
+   "component_tags": "[]"
+  },
+  "JibSheetHandle": {
+   "relative_location": "<Struct 'Vector' (0x000001D515A88980) {x: -137.500000, y: 400.000000, z: 97.000000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000001D515A88998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000001D515A889B0) {x: 0.200000, y: 0.200000, z: 0.300000}>",
+   "static_mesh": "<Object '/Engine/BasicShapes/Cylinder.Cylinder' (0x000001D597AB9000) Class 'StaticMesh'>",
+   "override_materials": "[]",
+   "visible": "True",
+   "hidden_in_game": "False",
+   "body_instance": "<Struct 'BodyInstance' (0x000001D515A88C08) {simulate_physics: False, enable_gravity: True, update_kinematic_from_simulation: False, gyroscopic_torque_enabled: False, auto_weld: True, start_awake: True, generate_wake_events: False, update_mass_when_scale_changes: True, position_solver_iteration_count: 8, velocity_solver_iteration_count: 2, projection_solver_iteration_count: 1, sleep_family: Normal",
+   "cast_shadow": "False",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>",
+   "component_tags": "[]"
+  },
+  "WindFlagPivot": {
+   "relative_location": "<Struct 'Vector' (0x000001D515E2DC80) {x: 0.000000, y: 600.000000, z: 210.000000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000001D515E2DC98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000001D515E2DCB0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "visible": "True",
+   "hidden_in_game": "False",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "component_tags": "[]"
+  },
+  "WindFlagMesh": {
+   "relative_location": "<Struct 'Vector' (0x000001D515A87980) {x: 42.000000, y: 0.000000, z: 0.000000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000001D515A87998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000001D515A879B0) {x: 0.800000, y: 0.010000, z: 0.500000}>",
+   "static_mesh": "<Object '/Engine/BasicShapes/Cube.Cube' (0x000001D597ABB800) Class 'StaticMesh'>",
+   "override_materials": "[]",
+   "visible": "True",
+   "hidden_in_game": "False",
+   "body_instance": "<Struct 'BodyInstance' (0x000001D515A87C08) {simulate_physics: False, enable_gravity: True, update_kinematic_from_simulation: False, gyroscopic_torque_enabled: False, auto_weld: True, start_awake: True, generate_wake_events: False, update_mass_when_scale_changes: True, position_solver_iteration_count: 8, velocity_solver_iteration_count: 2, projection_solver_iteration_count: 1, sleep_family: Normal",
+   "cast_shadow": "False",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>",
+   "component_tags": "[]"
+  },
+  "SteeringWheelPivot_1": {
+   "relative_location": "<Struct 'Vector' (0x000001D515E2D380) {x: 0.000000, y: 461.910000, z: 80.940000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000001D515E2D398) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000001D515E2D3B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "visible": "True",
+   "hidden_in_game": "False",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "component_tags": "[]"
+  },
+  "SteeringWheelVisual_1": {
+   "relative_location": "<Struct 'Vector' (0x000001D515A87180) {x: 0.000000, y: -461.910000, z: -80.940000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000001D515A87198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000001D515A871B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "static_mesh": "<Object '/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Wheel.SM_Wheel' (0x000002178FBB4000) Class 'StaticMesh'>",
+   "override_materials": "[]",
+   "visible": "True",
+   "hidden_in_game": "False",
+   "body_instance": "<Struct 'BodyInstance' (0x000001D515A87408) {simulate_physics: False, enable_gravity: True, update_kinematic_from_simulation: False, gyroscopic_torque_enabled: False, auto_weld: True, start_awake: True, generate_wake_events: False, update_mass_when_scale_changes: True, position_solver_iteration_count: 8, velocity_solver_iteration_count: 2, projection_solver_iteration_count: 1, sleep_family: Normal",
+   "cast_shadow": "True",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>",
+   "component_tags": "[]"
+  },
+  "SteeringWheelHitbox_1": {
+   "relative_location": "<Struct 'Vector' (0x000002179F153280) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000002179F153298) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000002179F1532B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "visible": "True",
+   "hidden_in_game": "True",
+   "body_instance": "<Struct 'BodyInstance' (0x000002179F153508) {simulate_physics: False, enable_gravity: True, update_kinematic_from_simulation: False, gyroscopic_torque_enabled: False, auto_weld: True, start_awake: True, generate_wake_events: False, update_mass_when_scale_changes: True, position_solver_iteration_count: 8, velocity_solver_iteration_count: 2, projection_solver_iteration_count: 1, sleep_family: Normal",
+   "box_extent": "<Struct 'Vector' (0x000002179F153708) {x: 48.000000, y: 18.000000, z: 48.000000}>",
+   "cast_shadow": "False",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "can_character_step_up_on": "<CanBeCharacterBase.ECB_YES: 1>",
+   "component_tags": "[]"
+  },
+  "MastAndSails": {
+   "relative_location": "<Struct 'Vector' (0x000001D515A81180) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+   "relative_rotation": "<Struct 'Rotator' (0x000001D515A81198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+   "relative_scale3d": "<Struct 'Vector' (0x000001D515A811B0) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+   "static_mesh": "<Object '/Game/Movement/SailingBoatMovement/New_boat_2/Sailboat_hull/SM_Mast.SM_Mast' (0x000001D599570000) Class 'StaticMesh'>",
+   "override_materials": "[]",
+   "visible": "True",
+   "hidden_in_game": "False",
+   "body_instance": "<Struct 'BodyInstance' (0x000001D515A81408) {simulate_physics: False, enable_gravity: True, update_kinematic_from_simulation: False, gyroscopic_torque_enabled: False, auto_weld: True, start_awake: True, generate_wake_events: False, update_mass_when_scale_changes: True, position_solver_iteration_count: 8, velocity_solver_iteration_count: 2, projection_solver_iteration_count: 1, sleep_family: Normal",
+   "cast_shadow": "True",
+   "mobility": "<ComponentMobility.MOVABLE: 2>",
+   "can_character_step_up_on": "<CanBeCharacterBase.ECB_NO: 0>",
+   "component_tags": "[]"
+  }
+ },
+ "level_refs": [],
+ "cdo_component_names": [
+  "BoatMesh",
+  "Buoyancy",
+  "MainSheetHandle",
+  "JibSheetHandle",
+  "WindFlagPivot",
+  "WindFlagMesh"
+ ],
+ "boat_label": "BP_SailingBoat_v24",
+ "boat_folder": "None"
+}
