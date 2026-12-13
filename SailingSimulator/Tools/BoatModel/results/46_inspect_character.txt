@@ -1,0 +1,21 @@
+STATUS OK (0.0 s)
+BP_Character assets: ['/Game/Movement/PlayerMovement/BP_Character']
+== /Game/Movement/PlayerMovement/BP_Character parent ?
+  None                         BP_Character_C               parent -                    
+  CapsuleComponent             CapsuleComponent             parent -                    rel loc <Struct 'Vector' (0x0000017015C9BE80) {x: 0.000000, y: 0.000000, z: 0.000000}> rot <Struct 'Rotator' (0x0000017015C9BE98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> scale <Struct 'Vector' (0x0000017015C9BEB0) {x: 1.000000, y: 1.000000, z: 1.000000}> | capsule half-height 88.0 radius 34.0
+  Camera                       CameraComponent              parent -                    rel loc <Struct 'Vector' (0x0000017015AC7980) {x: 40.701639, y: 0.000000, z: 60.553555}> rot <Struct 'Rotator' (0x0000017015AC7998) {pitch: -30.000000, yaw: 0.000000, roll: -0.000000}> scale <Struct 'Vector' (0x0000017015AC79B0) {x: 1.000000, y: 1.000000, z: 1.000000}> | use pawn control rotation False, lock to hmd True
+  Mesh                         SkeletalMeshComponent        parent CollisionCylinder    rel loc <Struct 'Vector' (0x0000017015FF0180) {x: 0.000000, y: 0.000000, z: 0.000000}> rot <Struct 'Rotator' (0x0000017015FF0198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> scale <Struct 'Vector' (0x0000017015FF01B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+  CameraPivot                  SceneComponent               parent -                    rel loc <Struct 'Vector' (0x0000017015F14380) {x: 0.000000, y: 0.000000, z: 0.000000}> rot <Struct 'Rotator' (0x0000017015F14398) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> scale <Struct 'Vector' (0x0000017015F143B0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+  Camera                       CameraComponent              parent -                    rel loc <Struct 'Vector' (0x0000017015AC7980) {x: 40.701639, y: 0.000000, z: 60.553555}> rot <Struct 'Rotator' (0x0000017015AC7998) {pitch: -30.000000, yaw: 0.000000, roll: -0.000000}> scale <Struct 'Vector' (0x0000017015AC79B0) {x: 1.000000, y: 1.000000, z: 1.000000}> | use pawn control rotation False, lock to hmd True
+  CharacterMovement            CharacterMovementComponent   parent -                     | max step 45.0 walk speed 600.0 jump z 420.0 walkable 44.8 can jump? crouched half 40.0
+  cdo base_eye_height 64.0
+  cdo crouched_eye_height 32.0
+controller sheet_pull_length_cm 60.0
+controller mouse_sheet_sensitivity 0.009999999776482582
+controller props with reach: ['get_distance_to', 'get_horizontal_distance_to', 'get_squared_distance_to', 'get_squared_horizontal_distance_to', 'get_vertical_distance_to', 'hit_result_trace_distance', 'net_cull_distance_squared']
+PlayerStart <Struct 'Vector' (0x0000017009E34240) {x: 1320.000000, y: -830.000000, z: 2046.000000}> <Struct 'Rotator' (0x000001701E684920) {pitch: 0.000000, yaw: -90.000000, roll: 0.000000}>
+boat <Struct 'Vector' (0x0000017009E34240) {x: 1320.000000, y: -1340.000000, z: 1950.000000}> <Struct 'Rotator' (0x000001701E684920) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+  MainSheetHandle rel <Struct 'Vector' (0x000001701656C980) {x: 137.500000, y: 400.000000, z: 97.000000}> parent BoatMesh
+  SteeringWheelPivot_1 rel <Struct 'Vector' (0x0000016FEBA3EE80) {x: 0.000000, y: 461.910000, z: 80.940000}> parent BoatMesh
+  SteeringWheelVisual_1 rel <Struct 'Vector' (0x0000016FE8655980) {x: 0.000000, y: -461.910000, z: -80.940000}> parent SteeringWheelPivot_1
+  SteeringWheelHitbox_1 rel <Struct 'Vector' (0x0000016FE466EF80) {x: 0.000000, y: 0.000000, z: 0.000000}> parent SteeringWheelPivot_1

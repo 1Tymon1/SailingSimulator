@@ -1,0 +1,4 @@
+STATUS OK (0.1 s)
+camera before (40.702, 0.000, 44.554)
+camera after z 52.554
+saved: eyes 80 + 52.55 = 132.6 cm above the feet at level gaze (were 88 + 60.55 = 148.6)

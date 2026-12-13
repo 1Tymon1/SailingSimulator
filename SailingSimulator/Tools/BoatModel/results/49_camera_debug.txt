@@ -1,0 +1,12 @@
+STATUS OK (0.0 s)
+None                 Movement/PlayerMovement/BP_Character.Default__BP_Character_C inherited False native False  
+CapsuleComponent     ement/BP_Character.Default__BP_Character_C:CollisionCylinder inherited True native True  rel z 0.00 half 80.00
+Camera               ayerMovement/BP_Character.BP_Character_C:Camera_GEN_VARIABLE inherited False native False  rel z 44.55
+Mesh                 Movement/BP_Character.Default__BP_Character_C:CharacterMesh0 inherited True native True  rel z 0.00
+CameraPivot          ovement/BP_Character.BP_Character_C:CameraPivot_GEN_VARIABLE inherited False native False  rel z 0.00
+Camera               ayerMovement/BP_Character.BP_Character_C:Camera_GEN_VARIABLE inherited False native False  rel z 44.55
+CharacterMovement    erMovement/BP_Character.Default__BP_Character_C:CharMoveComp inherited True native True  
+CDO comp CollisionCylinder /PlayerMovement/BP_Character.Default__BP_Character_C:CollisionCylinder rel z 0.00 parent None
+CDO comp Arrow ame/Movement/PlayerMovement/BP_Character.Default__BP_Character_C:Arrow rel z 0.00 parent CollisionCylinder
+CDO comp CharacterMesh0 ent/PlayerMovement/BP_Character.Default__BP_Character_C:CharacterMesh0 rel z 0.00 parent CollisionCylinder
+package dirty: ?

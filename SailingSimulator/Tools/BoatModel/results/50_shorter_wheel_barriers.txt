@@ -1,0 +1,16 @@
+STATUS OK (0.8 s)
+character now: capsule half height 80.00, camera z 44.55
+character mesh asset: None
+hull collision boxes before: 207
+hull: 16520 polygons, 8389 vertices, 23 separate parts
+pedestal: 1 part(s), 8 vertices, x -22.6..22.6 y 403.5..452.1 z -7.1..108.3
+character: capsule half height 88.0 -> 80.0 (height 176 -> 160 cm), camera z 60.55 -> 44.55
+hull bounds before (-226.9 -777.7 -376.6)-(226.9 625.0 1865.9) after (-226.9 -777.7 -376.6)-(226.9 625.0 1865.9)
+pedestal now y 363.5..412.1
+SM_Hull saved, 207 collision boxes kept
+steering wheel pivot -> <Struct 'Vector' (0x0000017016573480) {x: 0.000000, y: 421.910000, z: 80.940000}>
+BP_SailingBoat_v2: 19 deck barriers added, wheel moved; compiled and saved
+level boat: 19 barriers, wheel pivot (0.00, 421.91, 80.94)
+barrier collision: enabled <CollisionEnabled.QUERY_ONLY: 1> | pawn <CollisionResponseType.ECR_BLOCK: 2> | visibility <CollisionResponseType.ECR_IGNORE: 0> | camera <CollisionResponseType.ECR_IGNORE: 0> | world dynamic <CollisionResponseType.ECR_IGNORE: 0> | hidden in game True
+PlayerStart z 2046.0 -> 2038.0
+level saved. ALL DONE

@@ -1,0 +1,16 @@
+STATUS FAILED (0.0 s)
+character mesh asset: None
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\47_shorter_wheel_barriers.py", line 67, in <module>
+    old_box_data = boxes_of(hull)
+                   ^^^^^^^^^^^^^^
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\47_shorter_wheel_barriers.py", line 44, in boxes_of
+    return [(b.center.x, b.center.y, b.center.z, b.x, b.y, b.z)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\47_shorter_wheel_barriers.py", line 44, in <listcomp>
+    return [(b.center.x, b.center.y, b.center.z, b.x, b.y, b.z)
+             ^^^^^^^^
+AttributeError: 'KBoxElem' object has no attribute 'center'

@@ -1,0 +1,13 @@
+level gaze: capsule centre z 92.1, feet z 12.1, eyes z 144.6 -> eyes 132.5 cm above the feet (capsule 160 cm tall)
+wheel hub (0.0, 421.9, 80.9), player (-0.3, 509.5): 88 cm between the player and the hub along the boat
+helm -> port               start (1.6, 509.5, 92.0)
+helm -> port               after 6 m of sweeps: (-5.6, 509.3, 92.0) MOVE_WALKING on BoatMesh
+helm -> starboard          start (-0.2, 510.1, 92.0)
+helm -> starboard          after 6 m of sweeps: (6.5, 510.2, 92.0) MOVE_WALKING on BoatMesh
+port side deck -> port     start (-165.4, -0.8, 139.9)
+port side deck -> port     after 6 m of sweeps: (-167.9, -1.0, 139.8) MOVE_WALKING on BoatMesh
+stern -> aft               start (2.1, 552.6, 125.1)
+stern -> aft               after 6 m of sweeps: (2.7, 574.0, 126.5) MOVE_WALKING on BoatMesh
+foredeck -> starboard bow  start (18.3, -515.6, 157.1)
+foredeck -> starboard bow  after 6 m of sweeps: (23.4, -525.9, 157.0) MOVE_WALKING on BoatMesh
+----- stop

@@ -1,0 +1,12 @@
+STATUS FAILED (0.2 s)
+character mesh asset: None
+hull collision boxes before: 207
+hull: 16520 polygons, 8389 vertices, 23 separate parts
+pedestal: 1 part(s), 8 vertices, x -22.6..22.6 y 403.5..452.1 z -7.1..108.3
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\48_shorter_wheel_barriers.py", line 135, in <module>
+    raise Abort("camera did not move")
+__boat_job__.Abort: camera did not move

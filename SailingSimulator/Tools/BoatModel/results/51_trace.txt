@@ -1,0 +1,59 @@
+player: capsule half height 80.0, at (-0.5, 509.5, 92.1) MOVE_WALKING on BoatMesh, eye at (-0.6, 468.7, 136.5) in boat space
+wheel hub at (0.0, 421.9, 80.9); from the eyes 73 cm; first thing the pointer hits: SteeringWheelHitbox_1
+player: capsule half height 80.0, at (-0.5, 509.5, 92.1) MOVE_WALKING on BoatMesh, eye at (-0.6, 468.7, 136.5) in boat space
+wheel hub at (0.0, 421.9, 80.9); from the eyes 73 cm; first thing the pointer hits: SteeringWheelHitbox_1
+player: capsule half height 80.0, at (-0.5, 509.5, 92.1) MOVE_WALKING on BoatMesh, eye at (-0.6, 468.7, 136.5) in boat space
+wheel hub at (0.0, 421.9, 80.9); from the eyes 73 cm; first thing the pointer hits: SteeringWheelHitbox_1
+player: capsule half height 80.0, at (-0.5, 509.5, 92.1) MOVE_WALKING on BoatMesh, eye at (-0.6, 468.7, 136.5) in boat space
+wheel hub at (0.0, 421.9, 80.9); from the eyes 73 cm; first thing the pointer hits: SteeringWheelHitbox_1
+player: capsule half height 80.0, at (-0.5, 509.5, 92.1) MOVE_WALKING on BoatMesh, eye at (-0.6, 468.7, 136.5) in boat space
+wheel hub at (0.0, 421.9, 80.9); from the eyes 73 cm; first thing the pointer hits: SteeringWheelHitbox_1
+player: capsule half height 80.0, at (-0.5, 509.5, 92.1) MOVE_WALKING on BoatMesh, eye at (-0.6, 468.7, 136.5) in boat space
+wheel hub at (0.0, 421.9, 80.9); from the eyes 73 cm; first thing the pointer hits: SteeringWheelHitbox_1
+player: capsule half height 80.0, at (-0.5, 509.5, 92.1) MOVE_WALKING on BoatMesh, eye at (-0.6, 468.7, 136.5) in boat space
+wheel hub at (0.0, 421.9, 80.9); from the eyes 73 cm; first thing the pointer hits: SteeringWheelHitbox_1
+port side deck       start (-171.6, 0.5, 139.9) MOVE_WALKING on BoatMesh
+port side deck       after 3 s walking outwards: (-175.6, -3.9, 143.9) MOVE_WALKING on BoatMesh
+starboard side deck  start (167.0, 0.5, 145.4) MOVE_WALKING on BoatMesh
+starboard side deck  after 3 s walking outwards: (172.6, 257.4, 161.8) MOVE_WALKING on BoatMesh
+stern                start (1.8, 549.9, 125.0) MOVE_WALKING on BoatMesh
+stern                after 3 s walking outwards: (1.6, 574.5, 127.2) MOVE_WALKING on BoatMesh
+stern quarter        start (108.8, 570.8, 131.1) MOVE_WALKING on BoatMesh
+stern quarter        after 3 s walking outwards: (124.8, 574.8, 129.8) MOVE_WALKING on BoatMesh
+foredeck to bow      start (0.1, -541.0, 157.1) MOVE_WALKING on BoatMesh
+foredeck to bow      after 3 s walking outwards: (-0.6, -584.7, 157.1) MOVE_WALKING on BoatMesh
+foredeck to port     start (-31.8, -517.0, 157.3) MOVE_WALKING on BoatMesh
+foredeck to port     after 3 s walking outwards: (-137.9, -209.3, 186.2) MOVE_WALKING on BoatMesh
+----- back at the helm (1.0, 510.9, 92.1) MOVE_WALKING on BoatMesh; +3 Beaufort, sphere walking on deck: [True]
+ 38.1 player (    1.1,  510.9,   92.1) MOVE_WALKING on BoatMesh | heel  -0.4 boom  -38.8
+ 39.1 player (    7.8,  508.6,   91.7) MOVE_WALKING on BoatMesh | heel  -5.2 boom  -38.8
+ 40.2 player (    9.2,  509.3,   91.6) MOVE_WALKING on BoatMesh | heel  -6.3 boom  -38.8
+ 41.2 player (    7.7,  510.5,   91.8) MOVE_WALKING on BoatMesh | heel  -5.1 boom  -38.8
+ 42.2 player (   13.4,  509.4,   91.3) MOVE_WALKING on BoatMesh | heel  -9.2 boom  -38.8
+ 43.2 player (   14.4,  511.9,   91.4) MOVE_WALKING on BoatMesh | heel -10.0 boom  -38.8
+ 44.2 player (   13.0,  515.6,   91.5) MOVE_WALKING on BoatMesh | heel  -9.0 boom  -38.8
+ 45.2 player (    7.5,  509.3,   92.0) MOVE_WALKING on BoatMesh | heel  -5.0 boom  -38.8
+ 46.2 player (   13.6,  504.1,   91.0) MOVE_WALKING on BoatMesh | heel  -9.5 boom  -38.8
+ 47.2 player (    9.4,  508.1,   91.8) MOVE_WALKING on BoatMesh | heel  -6.4 boom  -38.8
+ 48.2 player (   13.8,  515.5,   91.3) MOVE_WALKING on BoatMesh | heel  -9.5 boom  -38.8
+ 49.2 player (   14.4,  517.4,   91.1) MOVE_WALKING on BoatMesh | heel -10.0 boom  -38.8
+ 50.2 player (   10.4,  512.5,   92.0) MOVE_WALKING on BoatMesh | heel  -7.0 boom  -38.8
+ 51.2 player (    4.2,  502.7,   91.6) MOVE_WALKING on BoatMesh | heel  -2.7 boom  -38.8
+ 52.2 player (   12.3,  505.2,   91.0) MOVE_WALKING on BoatMesh | heel  -8.4 boom  -38.8
+ 53.2 player (   14.4,  513.8,   91.3) MOVE_WALKING on BoatMesh | heel  -9.9 boom  -38.8
+ 54.2 player (   13.2,  516.4,   91.4) MOVE_WALKING on BoatMesh | heel  -9.1 boom  -38.8
+ 55.2 player (   13.6,  510.6,   91.5) MOVE_WALKING on BoatMesh | heel  -9.3 boom  -38.8
+ 56.2 player (   10.2,  508.7,   91.7) MOVE_WALKING on BoatMesh | heel  -6.9 boom  -38.8
+ 57.2 player (   11.0,  512.5,   91.6) MOVE_WALKING on BoatMesh | heel  -7.4 boom  -38.8
+ 58.2 player (   14.3,  511.6,   91.4) MOVE_WALKING on BoatMesh | heel  -9.8 boom  -38.8
+ 59.2 player (   13.2,  503.9,   91.3) MOVE_WALKING on BoatMesh | heel  -9.1 boom  -38.8
+ 60.2 player (   14.4,  507.2,   91.3) MOVE_WALKING on BoatMesh | heel  -9.9 boom  -38.8
+ 61.3 player (   11.7,  515.6,   91.7) MOVE_WALKING on BoatMesh | heel  -8.0 boom  -38.8
+ 62.3 player (   13.4,  520.9,   92.5) MOVE_WALKING on BoatMesh | heel  -9.2 boom  -38.8
+ 63.3 player (   13.8,  511.6,   91.7) MOVE_WALKING on BoatMesh | heel  -9.5 boom  -38.8
+ 64.3 player (   13.2,  498.0,   90.2) MOVE_WALKING on BoatMesh | heel  -9.3 boom  -38.8
+ 65.3 player (   14.2,  507.0,   91.0) MOVE_WALKING on BoatMesh | heel  -9.9 boom  -38.8
+ 66.3 player (   14.4,  514.9,   91.2) MOVE_WALKING on BoatMesh | heel -10.0 boom  -38.8
+ 67.3 player (    9.3,  516.1,   91.9) MOVE_WALKING on BoatMesh | heel  -6.3 boom  -38.8
+gust: player x 1.1..14.4, y 498.0..520.9, lowest z 90.2 (boat space)
+----- stop
