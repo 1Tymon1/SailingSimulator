@@ -1,0 +1,5 @@
+STATUS OK (0.0 s)
+/Game/Movement/SailingBoatMovement/flaga_PG_2 Texture2D size 32 x 32, sRGB True, compression <TextureCompressionSettings.TC_EDITOR_ICON: 7>, LOD group <TextureGroup.TEXTUREGROUP_WORLD: 0>, mip gen <TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>
+WindFlagPivot rel <Struct 'Vector' (0x0000029E222FD380) {x: 0.000000, y: 600.000000, z: 210.000000}> rot <Struct 'Rotator' (0x0000029E222FD398) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> scale <Struct 'Vector' (0x0000029E222FD3B0) {x: 1.000000, y: 1.000000, z: 1.000000}> absolute rot True
+WindFlagMesh rel <Struct 'Vector' (0x0000029E2230A980) {x: 42.000000, y: 0.000000, z: 0.000000}> rot <Struct 'Rotator' (0x0000029E2230A998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> scale <Struct 'Vector' (0x0000029E2230A9B0) {x: 0.800000, y: 0.010000, z: 0.500000}> absolute rot False
+   mesh /Engine/BasicShapes/Cube.Cube overrides []

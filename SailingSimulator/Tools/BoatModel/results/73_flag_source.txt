@@ -1,0 +1,6 @@
+STATUS OK (0.0 s)
+source files: ["C:/Users/tymon/Downloads/flaga_PG_2.jpg"]
+bytes 34366 head ffd8ffe0
+JPEG size 664 x 442
+texture: max size 0, never stream False, filter <TextureFilter.TF_DEFAULT: 3>, address <TextureAddress.TA_WRAP: 0>/<TextureAddress.TA_WRAP: 0>
+imported size n/a Texture2D: Failed to find property 'imported_size' for attribute 'imported_size' on 'Texture2D'

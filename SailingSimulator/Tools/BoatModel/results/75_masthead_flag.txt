@@ -1,0 +1,13 @@
+STATUS OK (1.0 s)
+texture size now 1024 x 512, compression <TextureCompressionSettings.TC_DEFAULT: 0>
+flag mesh: polygons 4, vertices 8
+SM_Flag bounds (0.0 -0.2 -30.0)-(90.0 0.2 30.0), sections 1
+Blueprint: flag pivot at (0.0, -189.3, 1918.5), FlagStaff 1875.5..1950.5; saved
+level boat: flag pivot (0.0, -189.3, 1918.5), flag mesh SM_Flag, staff True
+SM_Hull      slots ['Hull_and_deck', 'Cockpit_seats', 'Windows_and_hatch', 'Keel', 'Lifelines_and_rudder', 'Bowsprit', 'Wheel_pedestal', 'Cabin_top_fitting', 'Pulpits_and_stanchions', 'Jib']
+SM_Wheel     slots ['Wheel_hub', 'Wheel_spokes', 'Wheel_rim']
+SM_MastOnly  slots ['Mast_and_boom', 'Mainsail']
+SM_Boom      slots ['Mast_and_boom', 'Mainsail']
+SM_MainSail  slots ['Mast_and_boom', 'Mainsail']
+SM_Mast      slots ['Mast_and_boom', 'Mainsail']
+ALL DONE

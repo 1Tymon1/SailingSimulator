@@ -1,0 +1,7 @@
+STATUS OK (0.7 s)
+before: pivot <Struct 'Vector' (0x0000029E22077C80) {x: 0.000000, y: 0.000000, z: 0.000000}>, camera (40.70, 0.00, 52.55) pitch -30.0
+after: pivot <Struct 'Vector' (0x0000029E22077C80) {x: 0.000000, y: 0.000000, z: 52.553555}>, camera <Struct 'Vector' (0x0000029E1DFC9180) {x: 10.000000, y: 0.000000, z: 0.000000}> <Struct 'Rotator' (0x0000029E1DFC9198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>
+SM_Telltale 30 x 2.5 cm, materials Telltale_port (red) / Telltale_starboard (green)
+Blueprint: telltales ['Telltale_S1', 'Telltale_S2', 'Telltale_S3', 'Telltale_P1', 'Telltale_P2', 'Telltale_P3']
+level boat: 6 telltales with the WindIndicator tag
+ALL DONE

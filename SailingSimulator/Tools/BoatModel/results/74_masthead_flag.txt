@@ -1,0 +1,15 @@
+STATUS FAILED (1.7 s)
+texture: stretched to power of two for mipmaps
+texture saved: compression <TextureCompressionSettings.TC_DEFAULT: 0>, mips <TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>
+M_Flag created
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\74_masthead_flag.py", line 92, in <module>
+    face(+T, ["TL", "BL", "BR", "TR"])   # front, faces +Y
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\74_masthead_flag.py", line 90, in face
+    r = d.create_polygon(pg, vis)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: create_polygon() takes at most 1 argument (2 given)
