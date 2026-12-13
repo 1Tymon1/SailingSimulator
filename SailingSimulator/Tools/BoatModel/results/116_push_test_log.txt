@@ -1,0 +1,7 @@
+character movement: physics interaction True, push force factor 750000.0, standing downward force scale 1.0, pawn mass 100.0
+----- phase ON (player walks around, shoving enabled)
+----- phase OFF (player walks around, shoving disabled)
+----- done
+SUMMARY interaction on  | boat above water: min    54 max   124 sd 13.2 | pitch sd  1.8 range  -3.0.. 5.4 | heel -23.8.. -0.0 | lowest deck point vs drawn water: min    20, under water  0.0% | eyes min  181 | speed 0.4..28.2 kn
+SUMMARY interaction off | boat above water: min    71 max   137 sd 13.1 | pitch sd  2.4 range  -7.5.. 5.2 | heel -26.5.. -3.4 | lowest deck point vs drawn water: min    25, under water  0.0% | eyes min  190 | speed -4.7..5.3 kn
+----- stop

@@ -1,0 +1,60 @@
+STATUS OK (0.0 s)
+BP_Sky_Sphere_C SkySphere loc <Struct 'Vector' (0x000002CF20CD8060) {x: 0.000000, y: 0.000000, z: 0.000000}> scale <Struct 'Vector' (0x000002CF20CD80B0) {x: 1.000000, y: 1.000000, z: 1.000000}> bounds centre <Struct 'Vector' (0x000002CF2071F530) {x: 0.000000, y: 0.000000, z: 0.000000}> half size <Struct 'Vector' (0x000002CF20CB7F80) {x: 1638400.000000, y: 1638400.000000, z: 1638400.000000}>
+  comp StaticMeshComponent SkySphereMesh
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8060) {x: 0.000000, y: 0.000000, z: 0.000000}> half <Struct 'Vector' (0x000002CF20CD81A0) {x: 1638400.000000, y: 1638400.000000, z: 1638400.000000}>
+SkyLight SkyLight loc <Struct 'Vector' (0x000002CF20CB7F80) {x: 20.774353, y: -30.995270, z: 504.748230}> scale <Struct 'Vector' (0x000002CF2071F530) {x: 1.000000, y: 1.000000, z: 1.000000}> bounds centre <Struct 'Vector' (0x000002CF20CD82E0) {x: 20.774353, y: -30.995270, z: 504.748230}> half size <Struct 'Vector' (0x000002CF20CD8330) {x: 256.000000, y: 256.000000, z: 256.000000}>
+WaterBodyOcean WBO_Actor loc <Struct 'Vector' (0x000002CF20CD8330) {x: 0.000000, y: 0.000000, z: 0.000000}> scale <Struct 'Vector' (0x000002CF20CD82E0) {x: 1.000000, y: 1.000000, z: 1.000000}> bounds centre <Struct 'Vector' (0x000002CF20CB7F80) {x: 0.000000, y: 0.000000, z: -9000.000000}> half size <Struct 'Vector' (0x000002CF20CD83D0) {x: 250000.000000, y: 250000.000000, z: 11000.000000}>
+  comp WaterSplineComponent WaterSpline
+    world bounds centre <Struct 'Vector' (0x000002CF2071F530) {x: -7535.000000, y: 1925.000000, z: -75.000000}> half <Struct 'Vector' (0x000002CF20CD8330) {x: 7535.000000, y: 3375.000000, z: 75.000000}>
+  comp WaterBodyInfoMeshComponent WaterInfoMeshComponent
+    world bounds centre <Struct 'Vector' (0x000002CF20CD84C0) {x: 0.000000, y: 0.000000, z: 0.000000}> half <Struct 'Vector' (0x000002CF20CD8510) {x: 250000.000000, y: 250000.000000, z: 2000.000000}>
+  comp WaterBodyInfoMeshComponent DilatedWaterInfoMeshComponent
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8560) {x: 0.000000, y: 0.000000, z: 0.000000}> half <Struct 'Vector' (0x000002CF20CD85B0) {x: 250000.000000, y: 250000.000000, z: 2000.000000}>
+  comp WaterBodyOceanComponent WaterBodyOceanComponent
+    ocean_extents = <Struct 'Vector2D' (0x000002CF12B25020) {x: 500000.000000, y: 500000.000000}>
+    collision_extents = <Struct 'Vector' (0x000002CF12B25008) {x: 25600.000000, y: 25600.000000, z: 10000.000000}>
+    water_zone_override = None
+    fixed_water_depth = 512.0
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8600) {x: 0.000000, y: 0.000000, z: 0.000000}> half <Struct 'Vector' (0x000002CF20CD8650) {x: 250000.000000, y: 250000.000000, z: 2000.000000}>
+  comp OceanBoxCollisionComponent OceanCollisionBoxComponent_1
+    box extent <Struct 'Vector' (0x000002CF20CD86A0) {x: 25600.000000, y: 25600.000000, z: 10000.000000}> world loc <Struct 'Vector' (0x000002CF20CD86F0) {x: 0.000000, y: 0.000000, z: -10000.000000}>
+    world bounds centre <Struct 'Vector' (0x000002CF20CD86F0) {x: 0.000000, y: 0.000000, z: -10000.000000}> half <Struct 'Vector' (0x000002CF20CD86A0) {x: 25600.000000, y: 25600.000000, z: 10000.000000}>
+WaterZone WaterZone loc <Struct 'Vector' (0x000002CF20CB7F80) {x: 0.000000, y: 0.000000, z: 0.000000}> scale <Struct 'Vector' (0x000002CF20CD83D0) {x: 1.000000, y: 1.000000, z: 1.000000}> bounds centre <Struct 'Vector' (0x000002CF20CD8600) {x: 0.000000, y: 0.000000, z: 0.000000}> half size <Struct 'Vector' (0x000002CF20CD8740) {x: 4250000.000000, y: 4250000.000000, z: 250000.000000}>
+    zone_extent = <Struct 'Vector2D' (0x000002CF167A1CA0) {x: 500000.000000, y: 500000.000000}>
+    render_target_resolution = <Struct 'IntPoint' (0x000002CF167A1C90) {x: 1024, y: 1024}>
+    local_tessellation_extent = <Struct 'Vector' (0x000002CF167A1CC8) {x: 51200.000000, y: 51200.000000, z: 10000.000000}>
+    enable_local_only_tessellation = False
+  comp WaterMeshComponent WaterMesh
+    tile_size = 12800.0
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8650) {x: 0.000000, y: 0.000000, z: 0.000000}> half <Struct 'Vector' (0x000002CF20CD83D0) {x: 4250000.000000, y: 4250000.000000, z: 250000.000000}>
+BoatSphereController BoatSphereController loc <Struct 'Vector' (0x000002CF20CD8600) {x: 0.000000, y: 0.000000, z: 0.000000}> scale <Struct 'Vector' (0x000002CF20CD8830) {x: 1.000000, y: 1.000000, z: 1.000000}> bounds centre <Struct 'Vector' (0x000002CF20CD8790) {x: 0.000000, y: 0.000000, z: 0.000000}> half size <Struct 'Vector' (0x000002CF20CD87E0) {x: 0.000000, y: 0.000000, z: 0.000000}>
+SailingSimulationManager SailingSimulationManager loc <Struct 'Vector' (0x000002CF20CD8790) {x: 1890.000000, y: -5990.000000, z: 0.000000}> scale <Struct 'Vector' (0x000002CF20CD88D0) {x: 1.000000, y: 1.000000, z: 1.000000}> bounds centre <Struct 'Vector' (0x000002CF20CD8600) {x: 1890.000000, y: -5990.000000, z: 0.000000}> half size <Struct 'Vector' (0x000002CF20CD8880) {x: 128.000000, y: 128.000000, z: 128.000000}>
+BP_SailingBoat_v2_C BP_SailingBoat_v24 loc <Struct 'Vector' (0x000002CF20CD8600) {x: 1320.000000, y: -1340.000000, z: 1950.000000}> scale <Struct 'Vector' (0x000002CF20CD8970) {x: 1.000000, y: 1.000000, z: 1.000000}> bounds centre <Struct 'Vector' (0x000002CF20CD86A0) {x: 1331.672304, y: -1416.318573, z: 2736.929810}> half size <Struct 'Vector' (0x000002CF20CD8920) {x: 238.527696, y: 701.356567, z: 1163.570190}>
+  comp StaticMeshComponent BoatMesh
+    world bounds centre <Struct 'Vector' (0x000002CF20CD88D0) {x: 1320.000015, y: -1416.318573, z: 2694.647827}> half <Struct 'Vector' (0x000002CF20CD8600) {x: 226.855408, y: 701.356567, z: 1121.288208}>
+  comp StaticMeshComponent MainSheetHandle
+    world bounds centre <Struct 'Vector' (0x000002CF20CD83D0) {x: 1457.500000, y: -940.000000, z: 2047.000000}> half <Struct 'Vector' (0x000002CF20CD89C0) {x: 10.000000, y: 10.000000, z: 15.000001}>
+  comp StaticMeshComponent WindFlagMesh
+    world bounds centre <Struct 'Vector' (0x000002CF20CD88D0) {x: 1366.500000, y: -1529.256000, z: 3868.500000}> half <Struct 'Vector' (0x000002CF20CD8A10) {x: 45.000000, y: 0.150000, z: 30.000000}>
+  comp StaticMeshComponent SteeringWheelVisual_1
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8A60) {x: 1320.000042, y: -918.085388, z: 2030.941872}> half <Struct 'Vector' (0x000002CF20CD8AB0) {x: 43.078529, y: 15.329147, z: 43.078529}>
+  comp StaticMeshComponent Mast
+    world bounds centre <Struct 'Vector' (0x000002CF20CD88D0) {x: 1319.999983, y: -1528.130829, z: 2940.421509}> half <Struct 'Vector' (0x000002CF20CD8B00) {x: 8.000000, y: 9.125397, z: 885.117920}>
+  comp StaticMeshComponent MainSailBoom
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8A60) {x: 1319.999992, y: -1219.660358, z: 2149.808759}> half <Struct 'Vector' (0x000002CF20CD8B50) {x: 8.000008, y: 311.445068, z: 56.449966}>
+  comp StaticMeshComponent MainSail
+    world bounds centre <Struct 'Vector' (0x000002CF20CD88D0) {x: 1361.832996, y: -1259.470264, z: 3010.004407}> half <Struct 'Vector' (0x000002CF20CD8BA0) {x: 42.808910, y: 276.586639, z: 806.436584}>
+  comp StaticMeshComponent FlagStaff
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8A60) {x: 1320.000000, y: -1529.256000, z: 3863.000000}> half <Struct 'Vector' (0x000002CF20CD8BF0) {x: 1.250000, y: 1.250000, z: 37.500000}>
+  comp StaticMeshComponent Telltale_S1_Ribbon
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8C40) {x: 1525.400000, y: -1530.000000, z: 2089.800000}> half <Struct 'Vector' (0x000002CF20CD8C90) {x: 15.000000, y: 0.100000, z: 1.250000}>
+  comp StaticMeshComponent Telltale_S2_Ribbon
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8CE0) {x: 1555.200000, y: -1250.000000, z: 2080.100000}> half <Struct 'Vector' (0x000002CF20CD8D30) {x: 15.000000, y: 0.100000, z: 1.250000}>
+  comp StaticMeshComponent Telltale_S3_Ribbon
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8D80) {x: 1536.700000, y: -960.000000, z: 2074.600000}> half <Struct 'Vector' (0x000002CF20CD8DD0) {x: 15.000000, y: 0.100000, z: 1.250000}>
+  comp StaticMeshComponent Telltale_P1_Ribbon
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8E20) {x: 1145.200000, y: -1530.000000, z: 2089.800000}> half <Struct 'Vector' (0x000002CF20CD8E70) {x: 15.000000, y: 0.100000, z: 1.250000}>
+  comp StaticMeshComponent Telltale_P2_Ribbon
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8EC0) {x: 1115.400000, y: -1250.000000, z: 2080.100000}> half <Struct 'Vector' (0x000002CF20CD8F10) {x: 15.000000, y: 0.100000, z: 1.250000}>
+  comp StaticMeshComponent Telltale_P3_Ribbon
+    world bounds centre <Struct 'Vector' (0x000002CF20CD8F60) {x: 1133.900000, y: -960.000000, z: 2074.600000}> half <Struct 'Vector' (0x000002CF20CD8FB0) {x: 15.000000, y: 0.100000, z: 1.250000}>

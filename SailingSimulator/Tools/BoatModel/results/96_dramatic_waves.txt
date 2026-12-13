@@ -1,0 +1,16 @@
+STATUS OK (0.1 s)
+before: wavelength 900..9000 cm, amplitude 1.84..36.70 cm, Hs 2.00 m
+after:  wavelength 700..7000 cm, amplitude 2.75..55.05 cm, Hs 3.00 m
+  wavelength   7000 cm  amplitude  55.1 cm  steepness 0.200
+  wavelength   5994 cm  amplitude  48.7 cm  steepness 0.192
+  wavelength   5075 cm  amplitude  42.5 cm  steepness 0.183
+  wavelength   4244 cm  amplitude  36.7 cm  steepness 0.175
+  wavelength   3500 cm  amplitude  31.2 cm  steepness 0.167
+  wavelength   2844 cm  amplitude  26.1 cm  steepness 0.158
+  wavelength   2275 cm  amplitude  21.2 cm  steepness 0.150
+  wavelength   1794 cm  amplitude  16.8 cm  steepness 0.142
+  wavelength   1400 cm  amplitude  12.8 cm  steepness 0.133
+  wavelength   1094 cm  amplitude   9.3 cm  steepness 0.125
+  wavelength    875 cm  amplitude   6.3 cm  steepness 0.117
+  wavelength    744 cm  amplitude   4.0 cm  steepness 0.108
+level saved. ALL DONE

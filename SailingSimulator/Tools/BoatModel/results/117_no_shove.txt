@@ -1,0 +1,4 @@
+STATUS OK (0.1 s)
+before: physics interaction True | push force factor 750000.0 | standing downward force scale 1.0
+after compile: physics interaction False
+saved. ALL DONE

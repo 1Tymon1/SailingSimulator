@@ -1,0 +1,70 @@
+----- scenario 2 (max heel 30) started, wind override +5.0 B
+----- measuring, wind 5.00 B
+water time source: world time (GameplayStatics)
+ 27.0 B 5.00 | eyes     49 above drawn water | cockpit floor  -108 | lee side  -103 | heel -11.3 pitch  -1.1 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -123.100174, y: 507.911321, z: 205.746148}>
+ 29.1 B 5.00 | eyes    340 above drawn water | cockpit floor   191 | lee side   163 | heel -18.9 pitch   1.2 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -106.251488, y: 502.595162, z: 201.130628}>
+ 31.2 B 5.00 | eyes    258 above drawn water | cockpit floor    85 | lee side    68 | heel -16.3 pitch  -3.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -111.892375, y: 513.121892, z: 203.102272}>
+ 33.3 B 5.00 | eyes    270 above drawn water | cockpit floor   123 | lee side   145 | heel -18.5 pitch   1.8 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -107.105815, y: 501.190392, z: 201.267109}>
+ 35.4 B 5.00 | eyes    126 above drawn water | cockpit floor   -40 | lee side   -37 | heel -14.1 pitch   0.8 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -116.762233, y: 503.508257, z: 204.148455}>
+ 37.5 B 5.00 | eyes    284 above drawn water | cockpit floor   138 | lee side   118 | heel -24.4 pitch   1.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -94.244743, y: 502.364975, z: 196.221373}>
+ 39.6 B 5.00 | eyes    270 above drawn water | cockpit floor    57 | lee side    76 | heel -13.7 pitch   0.4 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -118.238386, y: 504.393164, z: 204.645820}>
+ 41.7 B 5.00 | eyes    147 above drawn water | cockpit floor     4 | lee side   -34 | heel -17.8 pitch  -1.2 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -108.582263, y: 508.068481, z: 202.098258}>
+ 43.8 B 5.00 | eyes    407 above drawn water | cockpit floor   239 | lee side   253 | heel -17.1 pitch   2.5 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -110.891577, y: 499.685725, z: 202.451477}>
+ 45.9 B 5.00 | eyes    168 above drawn water | cockpit floor     2 | lee side   -63 | heel -14.4 pitch  -6.6 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -110.179902, y: 514.119808, z: 201.814481}>
+ 48.0 B 5.00 | eyes    370 above drawn water | cockpit floor   219 | lee side   285 | heel -18.1 pitch   6.1 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -107.631350, y: 484.428002, z: 200.222832}>
+ 50.1 B 5.00 | eyes    134 above drawn water | cockpit floor   -43 | lee side   -94 | heel -13.3 pitch  -3.2 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -117.721121, y: 506.067057, z: 204.452693}>
+ 52.2 B 5.00 | eyes    257 above drawn water | cockpit floor   132 | lee side   158 | heel -21.4 pitch   3.2 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -99.970301, y: 491.105594, z: 198.266885}>
+ 54.3 B 5.00 | eyes    268 above drawn water | cockpit floor    69 | lee side    50 | heel -13.8 pitch  -0.7 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -117.797382, y: 500.143208, z: 204.607883}>
+ 56.4 B 5.00 | eyes    170 above drawn water | cockpit floor    -0 | lee side   -17 | heel -16.2 pitch   0.7 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -112.312623, y: 496.913500, z: 203.120731}>
+ 58.5 B 5.00 | eyes    256 above drawn water | cockpit floor    96 | lee side    92 | heel -16.7 pitch  -1.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -111.285614, y: 501.686756, z: 203.001145}>
+ 60.5 B 5.00 | eyes    305 above drawn water | cockpit floor   141 | lee side   135 | heel -14.9 pitch  -2.2 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -115.461777, y: 503.718149, z: 204.241439}>
+ 62.6 B 5.00 | eyes    244 above drawn water | cockpit floor   109 | lee side   112 | heel -19.2 pitch   3.4 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -105.910763, y: 490.861795, z: 200.612241}>
+ 64.8 B 5.00 | eyes    122 above drawn water | cockpit floor   -88 | lee side   -84 | heel  -8.9 pitch  -3.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -128.794385, y: 506.330294, z: 206.966218}>
+ 66.9 B 5.00 | eyes    375 above drawn water | cockpit floor   271 | lee side   272 | heel -27.7 pitch   3.5 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -90.042065, y: 490.611755, z: 193.645528}>
+ 68.9 B 5.00 | eyes    368 above drawn water | cockpit floor   157 | lee side   167 | heel  -8.7 pitch  -1.0 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -132.791921, y: 500.865310, z: 208.647210}>
+ 71.0 B 5.00 | eyes    209 above drawn water | cockpit floor    88 | lee side    62 | heel -24.7 pitch   0.8 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -97.194719, y: 496.675173, z: 197.759720}>
+ 73.1 B 5.00 | eyes    497 above drawn water | cockpit floor   287 | lee side   291 | heel -13.8 pitch  -1.7 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -121.161668, y: 502.667145, z: 206.452377}>
+ 75.2 B 5.00 | eyes    215 above drawn water | cockpit floor    86 | lee side    47 | heel -20.1 pitch  -0.4 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -107.260389, y: 499.634721, z: 202.101528}>
+ 77.3 B 5.00 | eyes    146 above drawn water | cockpit floor    -4 | lee side   -31 | heel -12.5 pitch   0.8 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -123.925552, y: 496.970519, z: 206.882252}>
+ 79.4 B 5.00 | eyes    364 above drawn water | cockpit floor   235 | lee side   209 | heel -23.9 pitch   0.2 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -99.107095, y: 498.095666, z: 198.730725}>
+ 81.5 B 5.00 | eyes    201 above drawn water | cockpit floor    13 | lee side    60 | heel -17.2 pitch   1.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -113.319920, y: 495.560215, z: 203.818875}>
+ 83.6 B 5.00 | eyes    190 above drawn water | cockpit floor   -18 | lee side    -8 | heel -14.5 pitch   0.7 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -119.763079, y: 496.906742, z: 205.813217}>
+ 85.7 B 5.00 | eyes    200 above drawn water | cockpit floor    79 | lee side    57 | heel -21.3 pitch  -0.6 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -104.389510, y: 499.891560, z: 200.919748}>
+ 87.8 B 5.00 | eyes    499 above drawn water | cockpit floor   332 | lee side   326 | heel -18.7 pitch   0.6 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -110.497057, y: 497.447180, z: 203.169291}>
+ 89.9 B 5.00 | eyes     60 above drawn water | cockpit floor   -98 | lee side  -116 | heel -12.0 pitch  -1.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD98C0) {x: -125.252043, y: 501.585754, z: 207.232753}>
+ 91.9 B 5.00 | eyes    438 above drawn water | cockpit floor   312 | lee side   306 | heel -24.0 pitch   3.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -99.160222, y: 491.219887, z: 198.380962}>
+ 94.0 B 5.00 | eyes    187 above drawn water | cockpit floor     9 | lee side    26 | heel -13.9 pitch  -1.8 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -120.689827, y: 502.632618, z: 206.180686}>
+ 96.1 B 5.00 | eyes    197 above drawn water | cockpit floor    62 | lee side    68 | heel -20.1 pitch   2.2 | pawn-to-boat <Struct 'Vector' (0x000002CF20CB7CB0) {x: -107.261560, y: 493.411733, z: 201.658209}>
+ 98.2 B 5.00 | eyes    214 above drawn water | cockpit floor    18 | lee side    19 | heel -14.7 pitch   0.6 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -118.980635, y: 497.144178, z: 205.609308}>
+100.3 B 5.00 | eyes    285 above drawn water | cockpit floor   113 | lee side    65 | heel -19.9 pitch  -2.5 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -107.575770, y: 504.315982, z: 202.226258}>
+102.4 B 5.00 | eyes    249 above drawn water | cockpit floor    57 | lee side    85 | heel -15.9 pitch   0.4 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -116.428184, y: 497.812502, z: 205.039398}>
+104.5 B 5.00 | eyes    171 above drawn water | cockpit floor    15 | lee side    23 | heel -14.2 pitch  -0.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -120.381000, y: 499.449826, z: 206.121320}>
+106.6 B 5.00 | eyes    341 above drawn water | cockpit floor   209 | lee side   194 | heel -20.8 pitch   0.9 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -105.532022, y: 496.733257, z: 201.426484}>
+108.7 B 5.00 | eyes    156 above drawn water | cockpit floor   -39 | lee side    11 | heel -11.5 pitch  -1.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -126.238173, y: 501.545885, z: 207.418184}>
+110.8 B 5.00 | eyes    248 above drawn water | cockpit floor   123 | lee side   106 | heel -21.7 pitch   3.5 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -103.603346, y: 490.401219, z: 200.009471}>
+112.9 B 5.00 | eyes    262 above drawn water | cockpit floor    53 | lee side    36 | heel -11.0 pitch  -2.6 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -127.151796, y: 504.612136, z: 207.679106}>
+115.0 B 5.00 | eyes    202 above drawn water | cockpit floor    91 | lee side    88 | heel -21.0 pitch  -0.4 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -104.881949, y: 499.291961, z: 201.097179}>
+117.0 B 5.00 | eyes    417 above drawn water | cockpit floor   231 | lee side   233 | heel -16.1 pitch   0.7 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -116.021172, y: 497.246032, z: 204.951441}>
+119.1 B 5.00 | eyes    112 above drawn water | cockpit floor   -36 | lee side   -60 | heel -12.1 pitch  -0.6 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -124.778203, y: 500.048619, z: 207.147959}>
+121.2 B 5.00 | eyes    389 above drawn water | cockpit floor   242 | lee side   226 | heel -22.3 pitch   0.4 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -102.509006, y: 497.941878, z: 200.294265}>
+123.3 B 5.00 | eyes    171 above drawn water | cockpit floor    27 | lee side    80 | heel -14.2 pitch   2.3 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -120.041608, y: 493.336434, z: 205.636145}>
+125.4 B 5.00 | eyes    200 above drawn water | cockpit floor    26 | lee side    20 | heel -14.0 pitch  -0.0 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -120.466925, y: 498.657974, z: 206.071033}>
+127.5 B 5.00 | eyes    215 above drawn water | cockpit floor    45 | lee side    38 | heel -18.5 pitch  -0.7 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -110.311616, y: 500.094705, z: 203.157057}>
+129.6 B 5.00 | eyes    293 above drawn water | cockpit floor   101 | lee side   104 | heel -15.5 pitch  -0.6 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -117.265160, y: 499.912401, z: 205.213515}>
+131.7 B 5.00 | eyes    257 above drawn water | cockpit floor   111 | lee side    71 | heel -18.0 pitch   0.4 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -111.534161, y: 497.757310, z: 203.656945}>
+133.7 B 5.00 | eyes     78 above drawn water | cockpit floor   -67 | lee side   -70 | heel  -9.9 pitch  -1.6 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -129.574231, y: 502.308002, z: 208.102045}>
+135.8 B 5.00 | eyes    492 above drawn water | cockpit floor   388 | lee side   372 | heel -29.3 pitch   4.1 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -87.902944, y: 489.323341, z: 192.662349}>
+137.9 B 5.00 | eyes     43 above drawn water | cockpit floor  -250 | lee side  -150 | heel  -3.8 pitch  -0.5 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -143.338959, y: 499.675783, z: 209.711494}>
+140.0 B 5.00 | eyes    317 above drawn water | cockpit floor   180 | lee side   136 | heel -26.0 pitch   1.9 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD9B40) {x: -93.947611, y: 494.271198, z: 196.262231}>
+142.1 B 5.00 | eyes    344 above drawn water | cockpit floor   144 | lee side   128 | heel -16.1 pitch  -1.5 | pawn-to-boat <Struct 'Vector' (0x000002CF20CD85B0) {x: -115.180625, y: 502.049091, z: 204.759257}>
+144.2 B 5.00 | eyes    236 above drawn water | cockpit floor    61 | lee side    37 | heel -16.4 pitch  -1.0 | pawn-to-boat <Struct 'Vector' (0x000002CF20CDA6D0) {x: -114.711817, y: 500.996473, z: 204.690794}>
+----- done
+SUMMARY eyes above drawn water: min -68 cm, 1% lowest 17 cm, mean 251 cm  (1147 samples)
+SUMMARY bow deck       above drawn water: min  -180 cm  mean   165 cm  under water  8.6% of the time
+SUMMARY side deck P    above drawn water: min  -269 cm  mean    86 cm  under water 22.7% of the time
+SUMMARY side deck S    above drawn water: min  -201 cm  mean   198 cm  under water  4.4% of the time
+SUMMARY cockpit floor  above drawn water: min  -264 cm  mean    90 cm  under water 22.6% of the time
+SUMMARY stern          above drawn water: min  -245 cm  mean   128 cm  under water 13.3% of the time
+SUMMARY check: my physics-water formula vs the floats' water height: mean |diff| 104.8 cm, max 446.5 cm
+SUMMARY drawn minus physics water at the eyes: mean |diff| 26.7 cm, max 197.2 cm
+----- stop

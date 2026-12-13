@@ -1,0 +1,24 @@
+STATUS FAILED (0.0 s)
+level boat pontoons (z, r): [(327.6, 500.0), (327.6, 500.0), (327.6, 500.0), (327.6, 500.0)] coef 0.05000000074505806
+generator amplitude 1.84..36.70 cm; wave list Hs before 8.72 m
+wave list Hs after 8.72 m
+  wavelength 9000 cm  amplitude 160.0 cm
+  wavelength 7706 cm  amplitude 141.4 cm
+  wavelength 6525 cm  amplitude 123.6 cm
+  wavelength 5456 cm  amplitude 106.7 cm
+  wavelength 4500 cm  amplitude 90.7 cm
+  wavelength 3656 cm  amplitude 75.7 cm
+  wavelength 2925 cm  amplitude 61.7 cm
+  wavelength 2306 cm  amplitude 48.9 cm
+  wavelength 1800 cm  amplitude 37.3 cm
+  wavelength 1406 cm  amplitude 27.0 cm
+  wavelength 1125 cm  amplitude 18.3 cm
+  wavelength 956 cm  amplitude 11.7 cm
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\87_waves_recompute_save.py", line 27, in <module>
+    assert abs(hs() - 2.0) < 0.05, "wave list did not update"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: wave list did not update

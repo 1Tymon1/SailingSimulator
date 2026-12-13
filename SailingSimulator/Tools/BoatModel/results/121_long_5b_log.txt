@@ -1,0 +1,7 @@
+character movement: physics interaction False, push force factor 750000.0, standing downward force scale 1.0, pawn mass 100.0
+----- player walks around for 240 s (physics interaction False, capsule collision <CollisionEnabled.QUERY_ONLY: 1>)
+----- done
+SUMMARY interaction off | boat above water: min     3 max   165 sd 15.7 | pitch sd  2.1 range  -6.7.. 6.4 | heel -29.5.. -3.3 | lowest deck point vs drawn water: min   -10, under water  0.1% | eyes min  151 | speed 4.8..5.2 kn
+SUMMARY player capsule height in boat space: min 76 max 212 (standing on the deck/cockpit, never fell through)
+SUMMARY speed percentiles 1/50/99: 4.82 / 4.98 / 5.22 kn
+----- stop

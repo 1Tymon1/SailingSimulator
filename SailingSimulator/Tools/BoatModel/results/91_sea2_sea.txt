@@ -1,0 +1,94 @@
+----- scenario started, wind override +2.0 B
+----- measuring, wind now 2.01 B
+ 25.4 B 2.02 | origin z    62.2 water   -28.7 (rel   90.9) | pitch  -0.7 heel  -5.2 |  0.59 kn | immersion   77   87   80   82 | min freeboard    91
+ 26.0 B 2.02 | origin z    64.8 water   -24.9 (rel   89.7) | pitch  -0.6 heel  -5.6 |  0.60 kn | immersion   83   84   80   83 | min freeboard    92
+ 26.5 B 2.02 | origin z    72.2 water   -16.4 (rel   88.5) | pitch  -0.1 heel  -5.8 |  0.61 kn | immersion   88   82   81   85 | min freeboard    92
+ 27.0 B 2.02 | origin z    82.6 water    -5.6 (rel   88.2) | pitch   0.2 heel  -6.1 |  0.61 kn | immersion   86   81   83   88 | min freeboard    90
+ 27.5 B 2.02 | origin z    94.5 water     6.1 (rel   88.4) | pitch   0.2 heel  -6.3 |  0.62 kn | immersion   83   83   82   88 | min freeboard    88
+ 28.1 B 2.02 | origin z   105.6 water    15.9 (rel   89.7) | pitch   0.1 heel  -6.4 |  0.63 kn | immersion   83   83   79   86 | min freeboard    88
+ 28.6 B 2.02 | origin z   112.1 water    21.0 (rel   91.1) | pitch   0.0 heel  -6.5 |  0.63 kn | immersion   84   81   79   81 | min freeboard    92
+ 29.1 B 2.02 | origin z   111.4 water    18.6 (rel   92.8) | pitch   0.2 heel  -5.9 |  0.64 kn | immersion   85   75   82   76 | min freeboard    95
+ 29.6 B 2.02 | origin z   100.5 water     9.3 (rel   91.2) | pitch   0.5 heel  -4.8 |  0.64 kn | immersion   88   74   86   76 | min freeboard    94
+ 30.1 B 2.03 | origin z    88.8 water    -2.4 (rel   91.2) | pitch   0.7 heel  -4.1 |  0.65 kn | immersion   85   76   86   77 | min freeboard    91
+ 30.7 B 2.03 | origin z    77.7 water   -13.6 (rel   91.4) | pitch   0.5 heel  -4.2 |  0.65 kn | immersion   80   80   83   80 | min freeboard    88
+ 31.2 B 2.03 | origin z    68.5 water   -23.3 (rel   91.8) | pitch   0.0 heel  -4.7 |  0.66 kn | immersion   73   86   83   80 | min freeboard    86
+ 31.7 B 2.03 | origin z    61.3 water   -31.3 (rel   92.6) | pitch  -0.7 heel  -5.0 |  0.66 kn | immersion   67   91   81   79 | min freeboard    86
+ 32.2 B 2.03 | origin z    57.1 water   -34.3 (rel   91.4) | pitch  -1.3 heel  -5.3 |  0.67 kn | immersion   70   92   80   82 | min freeboard    89
+ 32.8 B 2.03 | origin z    60.0 water   -29.9 (rel   89.8) | pitch  -1.2 heel  -5.8 |  0.67 kn | immersion   81   88   79   83 | min freeboard    93
+ 33.3 B 2.03 | origin z    68.5 water   -19.5 (rel   88.0) | pitch  -0.5 heel  -6.3 |  0.68 kn | immersion   93   81   79   85 | min freeboard    95
+ 33.8 B 2.04 | origin z    80.4 water    -7.5 (rel   87.9) | pitch   0.5 heel  -6.5 |  0.68 kn | immersion   96   74   82   87 | min freeboard    95
+ 34.3 B 2.04 | origin z    92.2 water     3.7 (rel   88.5) | pitch   1.1 heel  -6.6 |  0.68 kn | immersion   89   74   85   88 | min freeboard    91
+ 34.9 B 2.04 | origin z   101.8 water    12.2 (rel   89.6) | pitch   0.9 heel  -6.3 |  0.69 kn | immersion   81   80   84   86 | min freeboard    86
+ 35.4 B 2.04 | origin z   108.2 water    17.5 (rel   90.7) | pitch   0.3 heel  -6.0 |  0.69 kn | immersion   80   85   80   83 | min freeboard    86
+ 35.9 B 2.04 | origin z   111.4 water    19.6 (rel   91.7) | pitch  -0.1 heel  -6.1 |  0.69 kn | immersion   83   83   78   79 | min freeboard    90
+ 36.4 B 2.04 | origin z   108.1 water    15.3 (rel   92.8) | pitch   0.0 heel  -5.9 |  0.70 kn | immersion   83   78   80   77 | min freeboard    94
+ 37.0 B 2.05 | origin z    95.0 water     3.2 (rel   91.8) | pitch   0.2 heel  -5.2 |  0.70 kn | immersion   79   79   86   78 | min freeboard    92
+ 37.5 B 2.05 | origin z    80.7 water   -11.3 (rel   92.0) | pitch   0.0 heel  -4.5 |  0.70 kn | immersion   76   82   86   77 | min freeboard    90
+ 38.0 B 2.05 | origin z    67.0 water   -24.4 (rel   91.3) | pitch  -0.3 heel  -4.2 |  0.71 kn | immersion   76   86   84   78 | min freeboard    89
+ 38.5 B 2.05 | origin z    59.5 water   -30.8 (rel   90.4) | pitch  -0.5 heel  -4.7 |  0.71 kn | immersion   80   86   81   81 | min freeboard    90
+ 39.1 B 2.05 | origin z    60.9 water   -29.1 (rel   90.0) | pitch  -0.3 heel  -5.7 |  0.71 kn | immersion   84   83   79   85 | min freeboard    92
+ 39.6 B 2.05 | origin z    66.7 water   -22.4 (rel   89.2) | pitch  -0.0 heel  -6.6 |  0.72 kn | immersion   84   81   81   88 | min freeboard    92
+ 40.1 B 2.06 | origin z    74.7 water   -14.8 (rel   89.5) | pitch   0.1 heel  -6.7 |  0.72 kn | immersion   82   82   83   85 | min freeboard    89
+ 40.7 B 2.06 | origin z    82.6 water    -7.0 (rel   89.6) | pitch  -0.0 heel  -6.4 |  0.72 kn | immersion   83   86   81   83 | min freeboard    87
+ 41.2 B 2.06 | origin z    89.9 water     0.3 (rel   89.7) | pitch  -0.1 heel  -6.3 |  0.72 kn | immersion   86   84   80   83 | min freeboard    89
+ 41.7 B 2.06 | origin z    96.4 water     6.2 (rel   90.2) | pitch   0.1 heel  -6.4 |  0.73 kn | immersion   85   79   81   84 | min freeboard    93
+ 42.2 B 2.06 | origin z    99.7 water     8.0 (rel   91.7) | pitch   0.3 heel  -6.3 |  0.73 kn | immersion   79   78   83   83 | min freeboard    93
+ 42.7 B 2.07 | origin z    97.4 water     5.1 (rel   92.3) | pitch   0.1 heel  -5.9 |  0.73 kn | immersion   76   81   84   79 | min freeboard    91
+ 43.3 B 2.07 | origin z    90.4 water    -1.4 (rel   91.8) | pitch  -0.2 heel  -5.2 |  0.73 kn | immersion   80   84   83   75 | min freeboard    90
+ 43.8 B 2.07 | origin z    83.0 water    -7.4 (rel   90.4) | pitch  -0.1 heel  -4.9 |  0.74 kn | immersion   88   80   81   78 | min freeboard    93
+ 44.3 B 2.07 | origin z    81.7 water    -7.4 (rel   89.1) | pitch   0.4 heel  -5.4 |  0.74 kn | immersion   93   76   80   85 | min freeboard    94
+ 44.8 B 2.07 | origin z    87.8 water    -0.7 (rel   88.5) | pitch   0.9 heel  -6.6 |  0.74 kn | immersion   90   76   80   91 | min freeboard    91
+ 45.4 B 2.08 | origin z    96.3 water     5.7 (rel   90.6) | pitch   0.8 heel  -7.4 |  0.74 kn | immersion   77   82   81   88 | min freeboard    86
+ 45.9 B 2.08 | origin z    97.9 water     2.6 (rel   95.4) | pitch  -0.1 heel  -7.0 |  0.74 kn | immersion   65   88   80   75 | min freeboard    85
+ 46.4 B 2.08 | origin z    82.1 water   -12.3 (rel   94.4) | pitch  -1.1 heel  -5.5 |  0.75 kn | immersion   68   91   83   69 | min freeboard    89
+ 46.9 B 2.08 | origin z    60.3 water   -30.6 (rel   90.9) | pitch  -1.2 heel  -4.2 |  0.75 kn | immersion   78   87   86   74 | min freeboard    94
+ 47.5 B 2.09 | origin z    49.8 water   -39.7 (rel   89.5) | pitch  -0.6 heel  -4.2 |  0.75 kn | immersion   85   81   85   81 | min freeboard    96
+ 48.0 B 2.09 | origin z    52.8 water   -35.1 (rel   87.9) | pitch   0.1 heel  -5.3 |  0.75 kn | immersion   90   80   82   87 | min freeboard    92
+ 48.5 B 2.09 | origin z    65.8 water   -20.2 (rel   86.0) | pitch   0.5 heel  -6.6 |  0.76 kn | immersion   92   81   82   92 | min freeboard    88
+ 49.1 B 2.09 | origin z    84.8 water    -1.1 (rel   85.9) | pitch   0.7 heel  -7.6 |  0.76 kn | immersion   90   82   81   94 | min freeboard    87
+ 49.6 B 2.10 | origin z   103.7 water    16.5 (rel   87.1) | pitch   0.6 heel  -8.2 |  0.76 kn | immersion   87   82   80   93 | min freeboard    87
+ 50.1 B 2.10 | origin z   119.0 water    29.5 (rel   89.4) | pitch   0.4 heel  -8.3 |  0.76 kn | immersion   85   81   80   87 | min freeboard    89
+ 50.6 B 2.10 | origin z   124.7 water    31.2 (rel   93.5) | pitch   0.3 heel  -7.5 |  0.77 kn | immersion   81   79   80   76 | min freeboard    92
+ 51.1 B 2.10 | origin z   112.9 water    19.0 (rel   93.9) | pitch   0.1 heel  -6.0 |  0.77 kn | immersion   77   80   84   70 | min freeboard    91
+ 51.7 B 2.11 | origin z    89.3 water    -2.7 (rel   92.0) | pitch  -0.1 heel  -4.3 |  0.77 kn | immersion   77   84   88   72 | min freeboard    89
+ 52.2 B 2.11 | origin z    68.5 water   -23.2 (rel   91.6) | pitch  -0.3 heel  -3.9 |  0.77 kn | immersion   76   84   86   76 | min freeboard    91
+ 52.7 B 2.11 | origin z    54.5 water   -35.6 (rel   90.1) | pitch  -0.5 heel  -4.6 |  0.78 kn | immersion   77   86   84   82 | min freeboard    90
+ 53.3 B 2.11 | origin z    52.6 water   -38.6 (rel   91.2) | pitch  -0.5 heel  -5.7 |  0.78 kn | immersion   79   85   80   82 | min freeboard    91
+ 53.8 B 2.12 | origin z    54.5 water   -34.7 (rel   89.2) | pitch  -0.4 heel  -6.5 |  0.78 kn | immersion   84   83   81   85 | min freeboard    92
+ 54.3 B 2.12 | origin z    63.4 water   -23.6 (rel   87.0) | pitch   0.0 heel  -7.1 |  0.78 kn | immersion   89   82   82   90 | min freeboard    91
+ 54.8 B 2.12 | origin z    79.8 water    -6.3 (rel   86.1) | pitch   0.4 heel  -7.7 |  0.78 kn | immersion   91   82   82   92 | min freeboard    88
+ 55.3 B 2.12 | origin z    97.8 water    10.4 (rel   87.4) | pitch   0.5 heel  -8.0 |  0.79 kn | immersion   90   82   81   88 | min freeboard    87
+ 55.9 B 2.13 | origin z   110.8 water    20.4 (rel   90.4) | pitch   0.5 heel  -7.7 |  0.79 kn | immersion   85   81   80   83 | min freeboard    89
+ 56.4 B 2.13 | origin z   113.1 water    19.8 (rel   93.3) | pitch   0.3 heel  -7.1 |  0.79 kn | immersion   77   79   81   79 | min freeboard    91
+ 56.9 B 2.13 | origin z   102.3 water     9.5 (rel   92.8) | pitch  -0.1 heel  -6.3 |  0.79 kn | immersion   72   83   86   77 | min freeboard    90
+ 57.4 B 2.13 | origin z    86.9 water    -5.9 (rel   92.8) | pitch  -0.5 heel  -5.3 |  0.80 kn | immersion   71   86   86   74 | min freeboard    90
+ 58.0 B 2.14 | origin z    71.6 water   -19.2 (rel   90.8) | pitch  -0.8 heel  -4.8 |  0.80 kn | immersion   78   87   84   76 | min freeboard    90
+ 58.5 B 2.14 | origin z    65.9 water   -23.8 (rel   89.7) | pitch  -0.5 heel  -5.4 |  0.80 kn | immersion   88   83   80   80 | min freeboard    93
+ 59.0 B 2.14 | origin z    69.7 water   -19.1 (rel   88.8) | pitch   0.2 heel  -6.5 |  0.80 kn | immersion   94   76   78   86 | min freeboard    95
+ 59.5 B 2.15 | origin z    78.1 water   -10.5 (rel   88.6) | pitch   0.8 heel  -7.6 |  0.81 kn | immersion   91   74   81   90 | min freeboard    93
+ 60.0 B 2.15 | origin z    86.3 water    -4.1 (rel   90.4) | pitch   0.9 heel  -7.9 |  0.81 kn | immersion   81   77   84   86 | min freeboard    89
+ 60.5 B 2.15 | origin z    88.9 water    -3.7 (rel   92.6) | pitch   0.4 heel  -7.2 |  0.81 kn | immersion   76   83   83   77 | min freeboard    87
+ 61.1 B 2.15 | origin z    84.2 water    -7.6 (rel   91.7) | pitch  -0.2 heel  -6.1 |  0.81 kn | immersion   79   85   83   75 | min freeboard    88
+ 61.6 B 2.16 | origin z    80.2 water   -10.0 (rel   90.3) | pitch  -0.3 heel  -5.8 |  0.82 kn | immersion   82   84   82   81 | min freeboard    90
+ 62.1 B 2.16 | origin z    82.6 water    -7.7 (rel   90.3) | pitch  -0.2 heel  -6.5 |  0.82 kn | immersion   78   84   80   87 | min freeboard    90
+ 62.6 B 2.16 | origin z    88.1 water    -1.8 (rel   89.9) | pitch  -0.3 heel  -7.5 |  0.82 kn | immersion   76   87   81   88 | min freeboard    88
+ 63.2 B 2.17 | origin z    95.1 water     3.6 (rel   91.5) | pitch  -0.6 heel  -7.9 |  0.83 kn | immersion   75   88   79   82 | min freeboard    89
+ 63.7 B 2.17 | origin z    95.5 water     2.2 (rel   93.3) | pitch  -0.6 heel  -7.5 |  0.83 kn | immersion   79   82   79   77 | min freeboard    95
+ 64.2 B 2.17 | origin z    85.5 water    -5.5 (rel   91.0) | pitch  -0.2 heel  -6.7 |  0.83 kn | immersion   86   77   84   77 | min freeboard    97
+ 64.7 B 2.18 | origin z    75.8 water   -15.1 (rel   91.0) | pitch   0.4 heel  -6.1 |  0.83 kn | immersion   87   75   85   79 | min freeboard    95
+SUMMARY 2.0 B water under the boat (mean of pontoons): min -40 max 32, 4*sd = 0.70 m
+SUMMARY boat_z     min     49.2 max    124.7 mean     83.8 sd   18.1
+SUMMARY heave_rel  min     85.7 max     96.1 mean     90.4 sd    1.9
+SUMMARY pitch      min     -1.3 max      1.1 mean     -0.0 sd    0.5
+SUMMARY heel       min     -8.4 max     -3.8 mean     -6.1 sd    1.1
+SUMMARY imm_min    min     63.8 max     82.4 mean     77.0 sd    3.5
+SUMMARY imm_max    min     80.2 max     96.2 mean     87.0 sd    3.2
+SUMMARY speed      min      0.6 max      0.8 mean      0.7 sd    0.1
+SUMMARY freeboard bow deck       min    154 cm  mean    170 cm  (negative = under water)
+SUMMARY freeboard foredeck       min    170 cm  mean    185 cm  (negative = under water)
+SUMMARY freeboard side deck P    min    117 cm  mean    125 cm  (negative = under water)
+SUMMARY freeboard side deck S    min    157 cm  mean    165 cm  (negative = under water)
+SUMMARY freeboard cockpit floor  min     84 cm  mean     91 cm  (negative = under water)
+SUMMARY freeboard stern          min    122 cm  mean    130 cm  (negative = under water)
+SUMMARY heave: mean period between upward crossings 4.75 s (7 crossings)
+----- stop

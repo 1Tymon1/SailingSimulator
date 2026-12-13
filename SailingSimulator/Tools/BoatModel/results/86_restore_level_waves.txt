@@ -1,0 +1,16 @@
+STATUS FAILED (0.0 s)
+level boat settings that differ from the Blueprint: none
+Blueprint: ([(0.0, -460.0, 327.6, 500.0), (0.0, 440.0, 327.6, 500.0), (-160.0, -10.0, 327.6, 500.0), (160.0, -10.0, 327.6, 500.0)], 0.05, 1000.0, 10.0, False)
+level boat: ([(0.0, -460.0, -100.0, 70.0), (0.0, 440.0, -100.0, 70.0), (-160.0, -10.0, -100.0, 70.0), (160.0, -10.0, -100.0, 70.0), (-110.0, 220.0, -85.0, 75.0), (110.0, 220.0, -85.0, 75.0)], 5.5, 150.0, 10.0, True)
+level boat replaced by a fresh copy at <Struct 'Vector' (0x000001E1A87180B0) {x: 1320.000000, y: -1340.000000, z: 1950.000000}>
+level boat now: ([(0.0, -460.0, 327.6, 500.0), (0.0, 440.0, 327.6, 500.0), (-160.0, -10.0, 327.6, 500.0), (160.0, -10.0, 327.6, 500.0)], 0.05, 1000.0, 10.0, False)
+waves before: amplitude 8.0..160.0 cm, Hs 8.72 m; factor 0.2294
+recompute_waves not callable ('GerstnerWaterWaves' object has no attribute 'recompute_wave); relying on the edit notification
+waves after: amplitude 1.84..36.70 cm, Hs 8.72 m
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\86_restore_level_waves.py", line 104, in <module>
+    raise Abort("wave list did not update (Hs %.2f)" % hs())
+__boat_job__.Abort: wave list did not update (Hs 8.72)

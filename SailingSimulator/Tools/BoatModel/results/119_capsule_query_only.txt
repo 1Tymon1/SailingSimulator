@@ -1,0 +1,4 @@
+STATUS OK (0.1 s)
+before: profile Pawn | enabled <CollisionEnabled.QUERY_AND_PHYSICS: 3> | object type <CollisionChannel.ECC_PAWN: 2>
+after compile: profile Custom | enabled <CollisionEnabled.QUERY_ONLY: 1> | object type <CollisionChannel.ECC_PAWN: 2>
+saved. ALL DONE

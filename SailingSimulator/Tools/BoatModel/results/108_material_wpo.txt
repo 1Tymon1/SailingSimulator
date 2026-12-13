@@ -1,0 +1,9 @@
+STATUS OK (0.0 s)
+===== /Game/materials/Water_Material_VR <Object '/Game/materials/Water_Material_VR.Water_Material_VR' (0x000002CF12C4EE00) Class 'Material'>
+WPO graph (0 nodes):
+
+usage/tessellation: <MaterialDomain.MD_SURFACE: 0> <MaterialShadingModel.MSM_DEFAULT_LIT: 1>
+===== /Water/Materials/WaterSurface/Water_Material <Object '/Water/Materials/WaterSurface/Water_Material.Water_Material' (0x000002CF12C4E000) Class 'Material'>
+WPO graph (0 nodes):
+
+usage/tessellation: <MaterialDomain.MD_SURFACE: 0> <MaterialShadingModel.MSM_SINGLE_LAYER_WATER: 10>

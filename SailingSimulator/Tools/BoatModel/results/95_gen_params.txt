@@ -1,0 +1,41 @@
+STATUS OK (0.0 s)
+gen num_waves 12
+gen seed 0
+gen randomness 0.0
+gen min_wavelength 900.0
+gen max_wavelength 9000.0
+gen wavelength_falloff 2.0
+gen min_amplitude 1.8350672721862793
+gen max_amplitude 36.70134735107422
+gen amplitude_falloff 1.5
+gen wind_angle_deg 0.0
+gen direction_angular_spread_deg 45.0
+gen small_wave_steepness 0.10000000149011612
+gen large_wave_steepness 0.20000000298023224
+gen steepness_falloff 1.0
+wave L 9000.0 A 36.70 S 0.200 dir 1.0000 0.0000
+wave L 7706.2 A 32.44 S 0.192 dir 0.7530 0.6580
+wave L 6525.0 A 28.36 S 0.183 dir 0.9344 -0.3563
+wave L 5456.2 A 24.48 S 0.175 dir 0.9931 0.1174
+wave L 4500.0 A 20.81 S 0.167 dir 0.9659 -0.2590
+wave L 3656.2 A 17.37 S 0.158 dir 0.9999 -0.0117
+wave L 2925.0 A 14.16 S 0.150 dir 0.8859 0.4638
+wave L 2306.2 A 11.21 S 0.142 dir 0.8155 -0.5788
+wave L 1800.0 A 8.55 S 0.133 dir 0.8027 0.5964
+wave L 1406.2 A 6.19 S 0.125 dir 0.8909 -0.4543
+wave L 1125.0 A 4.21 S 0.117 dir 0.8835 -0.4685
+wave L 956.2 A 2.67 S 0.108 dir 0.9522 0.3055
+manager scale_waves_with_wind True
+manager waves_full_at_beaufort 5.0
+manager min_wave_scale 0.10000000149011612
+manager wave_scale_exponent 2.0
+manager align_waves_with_wind True
+manager scenarios [{id: "SCN_001", max_beaufort: 2.000000, max_heel_deg: 10.000000, duration_seconds: 720.000000, ramp_seconds: 300.000000}, {id: "SCN_002", max_beaufort: 4.000000, max_heel_deg: 20.000000, duration_seconds: 720.000000, ramp_seconds: 300.000000}, {id: "SCN_003", max_beaufort: 5.000000, max_heel_deg: 30.000000, duration_seconds: 720.000000, ramp_seconds: 300.000000}]
+boat hull_length_cm 900.0
+boat hull_beam_cm 300.0
+boat auto_hull_size_from_pontoons True
+boat wave_roll_gain 1.0
+boat wave_pitch_gain 1.0
+boat max_pitch_deg 12.0
+boat attitude_response 3.0
+boat max_attitude_rate_deg 25.0

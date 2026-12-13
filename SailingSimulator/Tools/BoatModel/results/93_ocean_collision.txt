@@ -1,0 +1,5 @@
+STATUS OK (0.1 s)
+visible water half size: 4250000 cm
+collision extents before: 25600.0 25600.0 10000.0
+collision box OceanCollisionBoxComponent_1 half extent 4250000.0 4250000.0 10000.0 at <Struct 'Vector' (0x000002CF20CD8330) {x: 0.000000, y: 0.000000, z: -10000.000000}>
+level saved. ALL DONE

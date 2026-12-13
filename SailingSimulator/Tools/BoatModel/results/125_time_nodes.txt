@@ -1,0 +1,7 @@
+STATUS OK (0.0 s)
+getter failed: MaterialInterfaceEditorOnlyData: Failed to find property 'expression_collection' for attribute 'expr
+getter failed: Material: Property 'Expressions' for attribute 'expressions' on 'Material' is protected and cannot b
+expressions: None
+===== material outputs
+MP_MATERIAL_ATTRIBUTES SetMaterialAttributes
+MP_WORLD_POSITION_OFFSET None

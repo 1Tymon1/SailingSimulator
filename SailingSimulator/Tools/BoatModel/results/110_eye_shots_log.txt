@@ -1,0 +1,13 @@
+----- recording, wind 5.00 B
+SHOT 1 at 27.1 s: eyes 251 cm above drawn water, lee deck 80, cockpit floor 86 | heel -11.4 pitch -0.8 | cam <Struct 'Vector' (0x000002CF20CDBD00) {x: 965.654527, y: -4432.388748, z: 133.391658}> rot <Struct 'Rotator' (0x000002CF20CDBD50) {pitch: -0.750855, yaw: -90.000000, roll: -5.637444}>
+SHOT 2 at 35.2 s: eyes 253 cm above drawn water, lee deck 81, cockpit floor 94 | heel -12.1 pitch -0.7 | cam <Struct 'Vector' (0x000002CF20CD9550) {x: 882.517136, y: -6391.616734, z: 185.095345}> rot <Struct 'Rotator' (0x000002CF20CDBFD0) {pitch: -0.444238, yaw: -90.000000, roll: -6.341407}>
+SHOT 3 at 43.3 s: eyes 229 cm above drawn water, lee deck 54, cockpit floor 68 | heel -22.1 pitch 3.8 | cam <Struct 'Vector' (0x000002CF20CD9550) {x: 774.240062, y: -8425.657056, z: 241.721113}> rot <Struct 'Rotator' (0x000002CF20CDBFD0) {pitch: 1.470791, yaw: -90.000000, roll: -7.999820}>
+SHOT 4 at 51.4 s: eyes 229 cm above drawn water, lee deck 69, cockpit floor 61 | heel -13.6 pitch -1.9 | cam <Struct 'Vector' (0x000002CF20CD9550) {x: 698.779414, y: -10440.087808, z: 146.580432}> rot <Struct 'Rotator' (0x000002CF20CDBFD0) {pitch: -1.111236, yaw: -90.000000, roll: -6.778324}>
+SHOT 5 at 59.4 s: eyes 239 cm above drawn water, lee deck 84, cockpit floor 78 | heel -17.7 pitch -1.9 | cam <Struct 'Vector' (0x000002CF20CD9550) {x: 597.602510, y: -12463.423314, z: 254.915815}> rot <Struct 'Rotator' (0x000002CF20CDBFD0) {pitch: -0.973856, yaw: -90.000000, roll: -8.000000}>
+SHOT 6 at 67.5 s: eyes 332 cm above drawn water, lee deck 184, cockpit floor 172 | heel -29.2 pitch 4.6 | cam <Struct 'Vector' (0x000002CF20CD9550) {x: 474.380931, y: -14513.416028, z: 291.024808}> rot <Struct 'Rotator' (0x000002CF20CDBFD0) {pitch: 1.524805, yaw: -90.000000, roll: -7.998238}>
+SHOT 7 at 75.6 s: eyes 278 cm above drawn water, lee deck 108, cockpit floor 137 | heel -19.2 pitch 0.2 | cam <Struct 'Vector' (0x000002CF20CD9550) {x: 432.293318, y: -16666.535053, z: 256.644408}> rot <Struct 'Rotator' (0x000002CF20CDBFD0) {pitch: -0.212517, yaw: -90.000000, roll: -7.998685}>
+SHOT 8 at 83.6 s: eyes 285 cm above drawn water, lee deck 110, cockpit floor 126 | heel -14.9 pitch 0.0 | cam <Struct 'Vector' (0x000002CF20CD9550) {x: 393.376059, y: -18633.614548, z: 238.851741}> rot <Struct 'Rotator' (0x000002CF20CDBFD0) {pitch: -0.084810, yaw: -90.000000, roll: -7.773354}>
+SHOT 9 at 87.5 s: eyes 200 cm above drawn water, lee deck -8, cockpit floor 2 | heel -26.8 pitch 4.5 | cam <Struct 'Vector' (0x000002CF20CD9550) {x: 390.820197, y: -19503.067463, z: 342.047647}> rot <Struct 'Rotator' (0x000002CF20CDBFD0) {pitch: 1.614680, yaw: -90.000000, roll: -8.000000}>
+----- done
+frame time: mean 8.8 ms, worst 125.0 ms
+----- stop

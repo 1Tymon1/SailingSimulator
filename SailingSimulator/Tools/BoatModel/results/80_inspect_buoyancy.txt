@@ -1,0 +1,27 @@
+STATUS FAILED (0.0 s)
+BLUEPRINT buoyancy:
+   buoyancy_coefficient         5.5
+   buoyancy_damp                150.0
+   buoyancy_damp2               10.0
+   buoyancy_ramp_min_velocity   20.0
+   buoyancy_ramp_max_velocity   50.0
+   buoyancy_ramp_max            1.0
+   max_buoyant_force            1000000000.0
+   water_shore_push_factor      0.30000001192092896
+   water_velocity_strength      0.009999999776482582
+   max_water_force              10000.0
+   apply_drag_forces_in_water   True
+   drag_coefficient             15.0
+   drag_coefficient2            0.009999999776482582
+   angular_drag_coefficient     2.0
+   max_drag_speed               15.0
+
+Traceback (most recent call last):
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools/BoatModel/bridge.py", line 30, in _run_job
+    exec(compile(code, path, "exec"), {"__name__": "__boat_job__", "__file__": path})
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\80_inspect_buoyancy.py", line 23, in <module>
+    dump_buoy("BLUEPRINT", cdo.get_editor_property("buoyancy_component"))
+  File "C:/Users/tymon/Desktop/studia/projekt_badawczy/SailingSimulator2/SailingSimulator/Tools\BoatModel\queue\80_inspect_buoyancy.py", line 19, in dump_buoy
+    pt.get_editor_property("center_socket"), pt.get_editor_property("use_center_socket")))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: SphericalPontoon: Failed to find property 'use_center_socket' for attribute 'use_center_socket' on 'SphericalPontoon'

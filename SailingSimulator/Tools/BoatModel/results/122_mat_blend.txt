@@ -1,0 +1,4 @@
+STATUS OK (0.0 s)
+/Game/materials/Water_Material_VR -> base /Game/materials/Water_Material_VR.Water_Material_VR | blend <BlendMode.BLEND_OPAQUE: 0> | shading <MaterialShadingModel.MSM_DEFAULT_LIT: 1> | two sided True
+/Game/materials/Water_Material_Ocean_VR -> base /Game/materials/Water_Material_VR.Water_Material_VR | blend <BlendMode.BLEND_OPAQUE: 0> | shading <MaterialShadingModel.MSM_DEFAULT_LIT: 1> | two sided True
+/Water/Materials/WaterSurface/Water_FarMesh -> base /Water/Materials/WaterSurface/Water_Material.Water_Material | blend <BlendMode.BLEND_MASKED: 1> | shading <MaterialShadingModel.MSM_SINGLE_LAYER_WATER: 10> | two sided True

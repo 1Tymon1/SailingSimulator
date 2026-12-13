@@ -1,0 +1,91 @@
+----- scenario started, wind override +5.0 B
+----- measuring, wind now 5.00 B
+ 25.4 B 5.00 | boat origin z  -247.2 water there     0.0 (origin - water -247.2) | pitch  -1.9 heel  -7.3 | 2.10 kn | pontoon immersion    0   15    5   48    0   35 | min freeboard  -234
+ 26.0 B 5.00 | boat origin z  -153.0 water there     0.0 (origin - water -153.0) | pitch  -1.8 heel  -9.4 | 1.99 kn | pontoon immersion    0   32    0   51    0   43 | min freeboard  -141
+ 26.5 B 5.00 | boat origin z   -37.4 water there     0.0 (origin - water  -37.4) | pitch  -2.6 heel  -9.8 | 1.92 kn | pontoon immersion    0   40    0   45    0   37 | min freeboard   -19
+ 27.0 B 5.00 | boat origin z    78.6 water there     0.0 (origin - water   78.6) | pitch  -1.9 heel -10.0 | 1.87 kn | pontoon immersion   46   31   11   49   11   28 | min freeboard    92
+ 27.5 B 5.00 | boat origin z   189.5 water there     0.0 (origin - water  189.5) | pitch   0.4 heel -10.0 | 2.46 kn | pontoon immersion   73    9   16   53    0   18 | min freeboard   186
+ 28.0 B 5.00 | boat origin z   175.4 water there     0.0 (origin - water  175.4) | pitch   0.7 heel -10.0 | 3.03 kn | pontoon immersion  242  102  132  184  101  134 | min freeboard   171
+ 28.6 B 5.00 | boat origin z   171.2 water there     0.0 (origin - water  171.2) | pitch   0.8 heel -10.0 | 3.53 kn | pontoon immersion  466  269  317  407  270  326 | min freeboard   165
+ 29.1 B 5.00 | boat origin z   172.8 water there     0.0 (origin - water  172.8) | pitch   0.6 heel -10.0 | 4.17 kn | pontoon immersion  388  380  433  427  393  415 | min freeboard   168
+ 29.6 B 5.00 | boat origin z   165.7 water there     0.0 (origin - water  165.7) | pitch  -0.2 heel  -9.4 | 4.46 kn | pontoon immersion   95  326  304  161  323  244 | min freeboard   167
+ 30.1 B 5.00 | boat origin z   159.6 water there     0.0 (origin - water  159.6) | pitch  -1.2 heel  -7.8 | 4.32 kn | pontoon immersion    0   37    0    0   14    0 | min freeboard   168
+ 30.7 B 5.00 | boat origin z    -3.3 water there     0.0 (origin - water   -3.3) | pitch  -3.6 heel   0.8 | 4.34 kn | pontoon immersion    0    0    0    0    0    0 | min freeboard    21
+ 31.2 B 5.00 | boat origin z  -285.0 water there     0.0 (origin - water -285.0) | pitch   1.6 heel  -0.1 | 3.80 kn | pontoon immersion   75    0   79   30   21    0 | min freeboard  -297
+ 31.7 B 5.00 | boat origin z  -279.1 water there     0.0 (origin - water -279.1) | pitch   3.1 heel   0.8 | 3.12 kn | pontoon immersion    0    0   12    0    0    0 | min freeboard  -301
+ 32.2 B 5.00 | boat origin z  -357.3 water there     0.0 (origin - water -357.3) | pitch  -0.6 heel   1.6 | 2.68 kn | pontoon immersion    0   54   18   11   31   20 | min freeboard  -352
+ 32.7 B 5.00 | boat origin z  -252.4 water there     0.0 (origin - water -252.4) | pitch  -1.5 heel  -6.3 | 2.51 kn | pontoon immersion   74   26    0   81    0   33 | min freeboard  -242
+ 33.3 B 5.00 | boat origin z   -97.8 water there     0.0 (origin - water  -97.8) | pitch   2.7 heel  -9.1 | 3.70 kn | pontoon immersion  164   49    0  212    0  128 | min freeboard  -117
+ 33.8 B 5.00 | boat origin z    23.5 water there     0.0 (origin - water   23.5) | pitch   4.9 heel  -9.8 | 2.86 kn | pontoon immersion  246  199  181  303  165  276 | min freeboard   -10
+ 34.3 B 5.00 | boat origin z   154.2 water there     0.0 (origin - water  154.2) | pitch   2.9 heel  -9.9 | -0.40 kn | pontoon immersion  281  261  260  256  261  252 | min freeboard   134
+ 34.8 B 5.00 | boat origin z   186.2 water there     0.0 (origin - water  186.2) | pitch   1.2 heel -10.0 | 0.08 kn | pontoon immersion  273  248  254  235  251  228 | min freeboard   178
+ 35.4 B 5.00 | boat origin z   187.2 water there     0.0 (origin - water  187.2) | pitch   0.5 heel  -9.8 | 0.66 kn | pontoon immersion  284  267  308  262  280  247 | min freeboard   184
+ 35.9 B 5.00 | boat origin z   182.1 water there     0.0 (origin - water  182.1) | pitch   0.0 heel  -9.6 | 1.21 kn | pontoon immersion  148  219  237  178  221  190 | min freeboard   182
+ 36.4 B 5.00 | boat origin z   168.6 water there     0.0 (origin - water  168.6) | pitch  -0.4 heel  -9.1 | 1.70 kn | pontoon immersion    0  135  130   48  126   91 | min freeboard   172
+ 36.9 B 5.00 | boat origin z    35.6 water there     0.0 (origin - water   35.6) | pitch  -5.7 heel  -2.3 | 1.75 kn | pontoon immersion    0   39    0    0    6    0 | min freeboard    55
+ 37.5 B 5.00 | boat origin z  -106.5 water there     0.0 (origin - water -106.5) | pitch  -6.8 heel  -3.2 | 1.75 kn | pontoon immersion   67   50    0   33   13    6 | min freeboard   -98
+ 38.0 B 5.00 | boat origin z    29.1 water there     0.0 (origin - water   29.1) | pitch   0.9 heel  -8.4 | 1.75 kn | pontoon immersion   57    0    0    0    0    0 | min freeboard    21
+ 38.5 B 5.00 | boat origin z   101.2 water there     0.0 (origin - water  101.2) | pitch   9.1 heel  -9.7 | 1.76 kn | pontoon immersion   29    0    0    0    0    0 | min freeboard    38
+ 39.0 B 5.00 | boat origin z    13.0 water there     0.0 (origin - water   13.0) | pitch   9.5 heel  -8.8 | 1.76 kn | pontoon immersion   16    0   78    7   30   13 | min freeboard   -52
+ 39.6 B 5.00 | boat origin z    11.2 water there     0.0 (origin - water   11.2) | pitch   2.0 heel   0.6 | 1.79 kn | pontoon immersion    0    2    0    0    0    0 | min freeboard    -2
+ 40.1 B 5.00 | boat origin z  -119.9 water there     0.0 (origin - water -119.9) | pitch  -4.3 heel   3.2 | 1.78 kn | pontoon immersion    0   76   13    0   33    5 | min freeboard   -90
+ 40.6 B 5.00 | boat origin z  -120.6 water there     0.0 (origin - water -120.6) | pitch  -5.0 heel  -4.7 | 1.76 kn | pontoon immersion   21   51    0   53    1   34 | min freeboard   -93
+ 41.1 B 5.00 | boat origin z   -11.3 water there     0.0 (origin - water  -11.3) | pitch  -2.2 heel  -8.7 | 1.75 kn | pontoon immersion   33    9    0   58    0   31 | min freeboard     4
+ 41.6 B 5.00 | boat origin z   113.3 water there     0.0 (origin - water  113.3) | pitch   0.5 heel  -9.7 | 1.74 kn | pontoon immersion   29    5    0   57    0   24 | min freeboard   110
+ 42.1 B 5.00 | boat origin z   178.9 water there     0.0 (origin - water  178.9) | pitch   0.9 heel  -9.9 | 1.94 kn | pontoon immersion   19    9   18   56    4   31 | min freeboard   173
+ 42.7 B 5.00 | boat origin z   169.6 water there     0.0 (origin - water  169.6) | pitch   0.3 heel -10.0 | 2.34 kn | pontoon immersion  106  130  120  145  120  134 | min freeboard   168
+ 43.2 B 5.00 | boat origin z   170.2 water there     0.0 (origin - water  170.2) | pitch   0.0 heel -10.0 | 2.87 kn | pontoon immersion  179  175  164  185  157  173 | min freeboard   170
+ 43.7 B 5.00 | boat origin z   168.9 water there     0.0 (origin - water  168.9) | pitch   0.1 heel -10.0 | 3.14 kn | pontoon immersion  220  167  163  171  152  157 | min freeboard   168
+ 44.2 B 5.00 | boat origin z   180.4 water there     0.0 (origin - water  180.4) | pitch   0.2 heel -10.0 | 3.37 kn | pontoon immersion  182  127  146  135  120  114 | min freeboard   179
+ 44.8 B 5.00 | boat origin z   186.9 water there     0.0 (origin - water  186.9) | pitch   0.2 heel  -9.7 | 3.56 kn | pontoon immersion  107   79  118   78   87   67 | min freeboard   186
+ 45.3 B 5.00 | boat origin z    91.1 water there     0.0 (origin - water   91.1) | pitch  -1.3 heel  -4.4 | 3.15 kn | pontoon immersion    0    0   28    0   12    0 | min freeboard   100
+ 45.8 B 5.00 | boat origin z  -107.0 water there     0.0 (origin - water -107.0) | pitch  -4.1 heel   4.8 | 2.68 kn | pontoon immersion    0   36   34    0   42    0 | min freeboard   -79
+ 46.3 B 5.00 | boat origin z  -239.2 water there     0.0 (origin - water -239.2) | pitch  -3.6 heel   4.5 | 2.37 kn | pontoon immersion   40   34   25    0   20    0 | min freeboard  -214
+ 46.8 B 5.00 | boat origin z  -243.3 water there     0.0 (origin - water -243.3) | pitch  -0.4 heel  -3.2 | 2.17 kn | pontoon immersion   37    0   17   31    0    0 | min freeboard  -241
+ 47.4 B 5.00 | boat origin z  -183.0 water there     0.0 (origin - water -183.0) | pitch   1.7 heel  -8.4 | 2.03 kn | pontoon immersion   37    0   12   50    0   26 | min freeboard  -195
+ 47.9 B 5.00 | boat origin z   -55.2 water there     0.0 (origin - water  -55.2) | pitch   2.6 heel  -9.6 | 3.23 kn | pontoon immersion   62    0    0   61    0   23 | min freeboard   -73
+ 48.4 B 5.00 | boat origin z   114.8 water there     0.0 (origin - water  114.8) | pitch   4.3 heel  -9.9 | 12.38 kn | pontoon immersion   81    0    0  108    0   48 | min freeboard    85
+ 48.9 B 5.00 | boat origin z   232.0 water there     0.0 (origin - water  232.0) | pitch   2.7 heel -10.0 | 14.88 kn | pontoon immersion    0   25   15   79    5   66 | min freeboard   214
+ 49.5 B 5.00 | boat origin z   158.9 water there     0.0 (origin - water  158.9) | pitch  -0.7 heel  -9.7 | 10.84 kn | pontoon immersion   41   57    0    1   12    0 | min freeboard   164
+ 50.0 B 5.00 | boat origin z   165.2 water there     0.0 (origin - water  165.2) | pitch  -0.5 heel  -9.9 | 8.89 kn | pontoon immersion  133   13   26   95    0   26 | min freeboard   169
+ 50.5 B 5.00 | boat origin z   166.1 water there     0.0 (origin - water  166.1) | pitch   0.2 heel -10.0 | 7.75 kn | pontoon immersion  132  147  188  172  161  181 | min freeboard   165
+ 51.0 B 5.00 | boat origin z   164.4 water there     0.0 (origin - water  164.4) | pitch  -0.1 heel  -9.7 | 6.95 kn | pontoon immersion  127  166  130   93  144  104 | min freeboard   165
+ 51.6 B 5.00 | boat origin z   166.2 water there     0.0 (origin - water  166.2) | pitch   0.1 heel  -9.8 | 6.32 kn | pontoon immersion  169   44   85  113   47   54 | min freeboard   165
+ 52.1 B 5.00 | boat origin z   171.0 water there     0.0 (origin - water  171.0) | pitch   0.6 heel -10.0 | 5.85 kn | pontoon immersion  148   39  113  121   64   84 | min freeboard   167
+ 52.6 B 5.00 | boat origin z   169.1 water there     0.0 (origin - water  169.1) | pitch   0.5 heel  -9.8 | 5.48 kn | pontoon immersion   58   51   76   26   59   32 | min freeboard   166
+ 53.1 B 5.00 | boat origin z   100.5 water there     0.0 (origin - water  100.5) | pitch  -1.1 heel  -2.9 | 4.51 kn | pontoon immersion    0    0    0    0    0    0 | min freeboard   108
+ 53.6 B 5.00 | boat origin z  -160.4 water there     0.0 (origin - water -160.4) | pitch  -5.0 heel   6.5 | 3.64 kn | pontoon immersion    0   23   48    0   44    0 | min freeboard  -134
+ 54.1 B 5.00 | boat origin z  -351.0 water there     0.0 (origin - water -351.0) | pitch  -8.0 heel   9.2 | 3.02 kn | pontoon immersion    0   41   13    0   27    0 | min freeboard  -356
+ 54.7 B 5.00 | boat origin z  -421.8 water there     0.0 (origin - water -421.8) | pitch  -7.6 heel   2.4 | 2.60 kn | pontoon immersion   12   54    0   35    7   32 | min freeboard  -421
+ 55.2 B 5.00 | boat origin z  -290.8 water there     0.0 (origin - water -290.8) | pitch  -2.8 heel  -6.8 | 2.25 kn | pontoon immersion   95    9    0   96    0   39 | min freeboard  -272
+ 55.7 B 5.00 | boat origin z   -76.2 water there     0.0 (origin - water  -76.2) | pitch   4.2 heel  -9.3 | 9.16 kn | pontoon immersion  203   22   15  194    0  110 | min freeboard  -106
+ 56.2 B 5.00 | boat origin z   301.0 water there     0.0 (origin - water  301.0) | pitch   8.4 heel  -9.9 | 19.80 kn | pontoon immersion  201   73   93  226   63  158 | min freeboard   243
+ 56.8 B 5.00 | boat origin z   393.5 water there     0.0 (origin - water  393.5) | pitch   3.6 heel  -9.9 | 14.84 kn | pontoon immersion  201   73   93  226   63  158 | min freeboard   369
+ 57.3 B 5.00 | boat origin z   182.0 water there     0.0 (origin - water  182.0) | pitch   1.0 heel  -9.7 | 11.84 kn | pontoon immersion  201   73   93  226   63  158 | min freeboard   175
+ 57.8 B 5.00 | boat origin z   191.8 water there     0.0 (origin - water  191.8) | pitch   0.1 heel  -7.9 | 10.52 kn | pontoon immersion  219  259  321  202  288  205 | min freeboard   191
+ 58.3 B 5.00 | boat origin z   140.1 water there     0.0 (origin - water  140.1) | pitch  -5.8 heel  -0.6 | 8.24 kn | pontoon immersion    0    0    0    0    0    0 | min freeboard   157
+ 58.8 B 5.00 | boat origin z   -88.8 water there     0.0 (origin - water  -88.8) | pitch  -7.1 heel  -2.1 | 7.40 kn | pontoon immersion    0    0    0    0    0    0 | min freeboard   -83
+ 59.4 B 5.00 | boat origin z  -108.6 water there     0.0 (origin - water -108.6) | pitch   0.3 heel  -8.2 | 5.65 kn | pontoon immersion   53    0    0   61    0   20 | min freeboard  -112
+ 59.9 B 5.00 | boat origin z    35.4 water there     0.0 (origin - water   35.4) | pitch   4.9 heel  -9.6 | 4.54 kn | pontoon immersion   88    0    0   45    0    0 | min freeboard     1
+ 60.4 B 5.00 | boat origin z   171.1 water there     0.0 (origin - water  171.1) | pitch   8.4 heel  -9.9 | 4.57 kn | pontoon immersion  108    0    0   51    0    0 | min freeboard   113
+ 60.9 B 5.00 | boat origin z   273.0 water there     0.0 (origin - water  273.0) | pitch   7.5 heel -10.0 | 4.30 kn | pontoon immersion   36    0    0    0    0    0 | min freeboard   221
+ 61.5 B 5.00 | boat origin z   130.0 water there     0.0 (origin - water  130.0) | pitch   2.1 heel  -6.8 | 3.90 kn | pontoon immersion    0    9   72    0   45    0 | min freeboard   116
+ 62.0 B 5.00 | boat origin z    36.7 water there     0.0 (origin - water   36.7) | pitch  -3.3 heel   4.6 | 3.48 kn | pontoon immersion    0    0    0    0    0    0 | min freeboard    60
+ 62.5 B 5.00 | boat origin z  -142.2 water there     0.0 (origin - water -142.2) | pitch  -3.8 heel   8.1 | 3.01 kn | pontoon immersion   68   35   32    0   22    0 | min freeboard  -116
+ 63.0 B 5.00 | boat origin z   -65.1 water there     0.0 (origin - water  -65.1) | pitch   1.0 heel  -2.0 | 2.58 kn | pontoon immersion   41    0    0   62    0    0 | min freeboard   -72
+ 63.5 B 5.00 | boat origin z    88.0 water there     0.0 (origin - water   88.0) | pitch   2.9 heel  -8.1 | 2.30 kn | pontoon immersion    0    0    0   77    0   42 | min freeboard    68
+ 64.1 B 5.00 | boat origin z   198.7 water there     0.0 (origin - water  198.7) | pitch   0.1 heel  -9.6 | 2.41 kn | pontoon immersion    0    0    0   49    0   46 | min freeboard   198
+ 64.6 B 5.00 | boat origin z   190.7 water there     0.0 (origin - water  190.7) | pitch  -0.7 heel  -9.9 | 2.73 kn | pontoon immersion   23  168   35  116   92  146 | min freeboard   196
+SUMMARY 5.0 B: water at a fixed point: min 0 max 0 cm, significant wave height Hs = 4*sd = 0.00 m, max crest-trough 0.00 m
+SUMMARY boat_z       min   -436.1 max    404.7 mean     35.6 sd  178.3
+SUMMARY heave_rel    min   -436.1 max    404.7 mean     35.6 sd  178.3
+SUMMARY pitch        min     -8.5 max     10.6 mean      0.0 sd    3.6
+SUMMARY heel         min    -10.0 max      9.2 mean     -6.4 sd    5.2
+SUMMARY freeboard bow deck       min   -443 cm  mean    115 cm  (negative = under water)
+SUMMARY freeboard foredeck       min   -407 cm  mean    130 cm  (negative = under water)
+SUMMARY freeboard side deck S    min   -404 cm  mean    111 cm  (negative = under water)
+SUMMARY freeboard side deck P    min   -365 cm  mean     69 cm  (negative = under water)
+SUMMARY freeboard cockpit floor  min   -381 cm  mean     35 cm  (negative = under water)
+SUMMARY freeboard stern          min   -344 cm  mean     75 cm  (negative = under water)
+SUMMARY speed kn mean 4.22 max 19.80
+----- stop

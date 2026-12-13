@@ -1,0 +1,60 @@
+STATUS OK (0.0 s)
+BLUEPRINT displacement_kg            4000.0
+BLUEPRINT main_sail_area_m2          42.0
+BLUEPRINT attitude_inertia_scale     1000.0
+BLUEPRINT wave_roll_gain             1.0
+BLUEPRINT wave_pitch_gain            1.0
+BLUEPRINT max_pitch_deg              12.0
+BLUEPRINT level_pontoons             True
+BLUEPRINT enable_heel_and_pitch      True
+BLUEPRINT auto_hull_size_from_pontoons True
+BLUEPRINT hull_length_cm             900.0
+BLUEPRINT hull_beam_cm               300.0
+BoatMesh: mesh SM_Hull simulate False mass override False 4000.0 linear damp 0.009999999776482582 angular damp 4.0 gravity True
+WATER WaterBodyOcean_1 WaterBodyOcean at <Struct 'Vector' (0x000001E1A86A96E0) {x: 0.000000, y: 0.000000, z: 0.000000}>
+   water_waves: /Game/VRTemplate/VRTemplateMap.VRTemplateMap:PersistentLevel.WaterBodyOcean_1.GerstnerWaterWaves_0
+   class: GerstnerWaterWaves
+   generator GerstnerWaterWaveGeneratorSimple
+      num_waves                    12
+      seed                         0
+      randomness                   0.0
+      min_wavelength               900.0
+      max_wavelength               9000.0
+      wavelength_falloff           2.0
+      min_amplitude                8.0
+      max_amplitude                160.0
+      amplitude_falloff            1.5
+      wind_angle_deg               0.0
+      direction_angular_spread_deg 45.0
+      small_wave_steepness         0.10000000149011612
+      large_wave_steepness         0.20000000298023224
+      steepness_falloff            1.0
+MANAGER scale_waves_with_wind    True
+MANAGER waves_full_at_beaufort   5.0
+MANAGER min_wave_scale           0.10000000149011612
+MANAGER align_waves_with_wind    True
+MANAGER scenarios                [(2.0, 10.0), (4.0, 20.0), (5.0, 30.0)]
+LEVEL boat at <Struct 'Vector' (0x000001E1A86A8380) {x: 1320.000000, y: -1340.000000, z: 1950.000000}> <Struct 'Rotator' (0x000001E1A86A96E0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> scale <Struct 'Vector' (0x000001E1A86A95A0) {x: 1.000000, y: 1.000000, z: 1.000000}>
+LEVEL buoyancy:
+   buoyancy_coefficient         5.5
+   buoyancy_damp                150.0
+   buoyancy_damp2               10.0
+   buoyancy_ramp_min_velocity   20.0
+   buoyancy_ramp_max_velocity   50.0
+   buoyancy_ramp_max            1.0
+   max_buoyant_force            1000000000.0
+   water_shore_push_factor      0.30000001192092896
+   water_velocity_strength      0.009999999776482582
+   max_water_force              10000.0
+   apply_drag_forces_in_water   True
+   drag_coefficient             15.0
+   drag_coefficient2            0.009999999776482582
+   angular_drag_coefficient     2.0
+   max_drag_speed               15.0
+   pontoon 0 rel <Struct 'Vector' (0x000001E1D4378710) {x: 0.000000, y: -460.000000, z: -100.000000}> radius 70.0 socket None
+   pontoon 1 rel <Struct 'Vector' (0x000001E1D437EA10) {x: 0.000000, y: 440.000000, z: -100.000000}> radius 70.0 socket None
+   pontoon 2 rel <Struct 'Vector' (0x000001E1D437B110) {x: -160.000000, y: -10.000000, z: -100.000000}> radius 70.0 socket None
+   pontoon 3 rel <Struct 'Vector' (0x000001E1D437EA10) {x: 160.000000, y: -10.000000, z: -100.000000}> radius 70.0 socket None
+   pontoon 4 rel <Struct 'Vector' (0x000001E1D4378710) {x: -110.000000, y: 220.000000, z: -85.000000}> radius 75.0 socket None
+   pontoon 5 rel <Struct 'Vector' (0x000001E1D437F310) {x: 110.000000, y: 220.000000, z: -85.000000}> radius 75.0 socket None
+LEVEL BoatMesh rel scale <Struct 'Vector' (0x000001E1A2DC91B0) {x: 1.000000, y: 1.000000, z: 1.000000}> mesh SM_Hull

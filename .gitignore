@@ -53,6 +53,9 @@ Plugins/**/Binaries/*
 # Builds
 Build/*
 
+# Tools
+Tools/*
+
 # Whitelist PakBlacklist-<BuildConfiguration>.txt files
 !Build/*/
 Build/*/**

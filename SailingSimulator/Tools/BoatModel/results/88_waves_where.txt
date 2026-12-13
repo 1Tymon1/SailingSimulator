@@ -1,0 +1,5 @@
+STATUS OK (0.0 s)
+actor.water_waves: /Game/VRTemplate/VRTemplateMap.VRTemplateMap:PersistentLevel.WaterBodyOcean_1.GerstnerWaterWaves_0 | gen /Game/VRTemplate/VRTemplateMap.VRTemplateMap:PersistentLevel.WaterBodyOcean_1.GerstnerWaterWaves_0.WaterWaves 1.84..36.70 | Hs 8.72
+component has no water_waves WaterBodyOceanComponent: Failed to find property 'water_waves' for attribute 'water_waves' on 'WaterBodyOceanComponent'
+component.get_water_waves(): /Game/VRTemplate/VRTemplateMap.VRTemplateMap:PersistentLevel.WaterBodyOcean_1.GerstnerWaterWaves_0 | gen /Game/VRTemplate/VRTemplateMap.VRTemplateMap:PersistentLevel.WaterBodyOcean_1.GerstnerWaterWaves_0.WaterWaves 1.84..36.70 | Hs 8.72
+no actor get_water_waves: 'WaterBodyOcean' object has no attribute 'get_water_waves'

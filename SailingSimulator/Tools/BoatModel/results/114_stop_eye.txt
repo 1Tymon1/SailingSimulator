@@ -1,0 +1,4 @@
+STATUS OK (0.0 s)
+callback handle: <_DelegateHandle object at 0x000002CF20CE4ED0>
+unregistered
+game world running: True

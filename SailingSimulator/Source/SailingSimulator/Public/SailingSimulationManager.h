@@ -67,6 +67,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sailing|Waves", meta = (ClampMin = "0.01", ClampMax = "1.0"))
 	float MinWaveScale = 0.1f;
 
+	/** How the wave height grows with the wind: 1 = in proportion to the Beaufort number, 2 = with its square.
+	 *  2 follows the WMO sea-state table (about 0.2 m at 2 B, 1 m at 4 B, 2 m at 5 B when the level's waves are 2 m at full size). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sailing|Waves", meta = (ClampMin = "0.5", ClampMax = "3.0"))
+	float WaveScaleExponent = 2.0f;
+
 	/** Rotate the waves so that they travel with the wind. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sailing|Waves")
 	bool bAlignWavesWithWind = true;

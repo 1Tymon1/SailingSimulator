@@ -1,0 +1,5 @@
+character movement: physics interaction False, push force factor 750000.0, standing downward force scale 1.0, pawn mass 100.0
+----- player walks around for 90 s with the saved Blueprint setting (physics interaction False)
+----- done
+SUMMARY interaction off | boat above water: min    60 max   150 sd 14.8 | pitch sd  2.4 range  -6.9.. 7.5 | heel -26.9.. -4.1 | lowest deck point vs drawn water: min     4, under water  0.0% | eyes min  178 | speed -2.6..5.4 kn
+----- stop

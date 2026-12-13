@@ -1,0 +1,4 @@
+----- scenario 2 (max heel 30) started, wind override +5.0 B
+----- measuring, wind 5.00 B
+ERROR AttributeError("module 'unreal' has no attribute 'SubsystemBlueprintLibrary'")
+----- stop

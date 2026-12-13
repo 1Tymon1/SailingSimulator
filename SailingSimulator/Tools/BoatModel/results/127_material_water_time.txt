@@ -1,0 +1,6 @@
+STATUS OK (6.0 s)
+before: final waves Time input = MaterialExpressionTime_1
+connect GetWaterTime -> final waves Time: True
+unused Time node removed
+after: final waves Time input = MaterialExpressionMaterialFunctionCall_12 | Use Depth Attenuation = False
+saved. ALL DONE

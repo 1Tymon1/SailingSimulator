@@ -1,0 +1,17 @@
+STATUS OK (0.1 s)
+level boat pontoons (z, r): [(327.6, 500.0), (327.6, 500.0), (327.6, 500.0), (327.6, 500.0)] coef 0.05000000074505806
+generator amplitude 1.84..36.70 cm; wave list Hs before 8.72 m
+wave list Hs after 2.00 m
+  wavelength 9000 cm  amplitude 36.7 cm
+  wavelength 7706 cm  amplitude 32.4 cm
+  wavelength 6525 cm  amplitude 28.4 cm
+  wavelength 5456 cm  amplitude 24.5 cm
+  wavelength 4500 cm  amplitude 20.8 cm
+  wavelength 3656 cm  amplitude 17.4 cm
+  wavelength 2925 cm  amplitude 14.2 cm
+  wavelength 2306 cm  amplitude 11.2 cm
+  wavelength 1800 cm  amplitude 8.5 cm
+  wavelength 1406 cm  amplitude 6.2 cm
+  wavelength 1125 cm  amplitude 4.2 cm
+  wavelength 956 cm  amplitude 2.7 cm
+level saved. ALL DONE

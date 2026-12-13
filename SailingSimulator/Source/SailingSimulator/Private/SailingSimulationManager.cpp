@@ -325,7 +325,7 @@ void ASailingSimulationManager::UpdateWaves(bool bForce)
 
 	if (bScaleWavesWithWind)
 	{
-		const float WantedScale = FMath::Clamp(CurrentBeaufort / FMath::Max(WavesFullAtBeaufort, 0.5f), MinWaveScale, 1.0f);
+		const float WantedScale = FMath::Clamp(FMath::Pow(FMath::Clamp(CurrentBeaufort / FMath::Max(WavesFullAtBeaufort, 0.5f), 0.0f, 1.0f), FMath::Max(WaveScaleExponent, 0.5f)), MinWaveScale, 1.0f);
 		if (AppliedWaveScale < 0.0f || FMath::Abs(WantedScale - AppliedWaveScale) > 0.03f || (bForce && !FMath::IsNearlyEqual(WantedScale, AppliedWaveScale)))
 		{
 			AppliedWaveScale = WantedScale;
