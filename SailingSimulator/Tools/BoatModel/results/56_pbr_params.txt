@@ -1,0 +1,19 @@
+STATUS OK (0.0 s)
+/InterchangeAssets/Materials/PBRSurfaceMaterial_MR.PBRSurfaceMaterial_MR Material two sided False blend <BlendMode.BLEND_OPAQUE: 0>
+get_vector_parameter_names ['BaseColor', 'EmissiveColor']
+get_scalar_parameter_names ['Metallic', 'Specular', 'Roughness', 'BaseColorMapWeight', 'EmissiveColorMapWeight', 'AmbientOcclusionMapWeight', 'NormalMapWeight', 'MetallicMapWeight', 'SpecularMapWeight', 'RoughnessMapWeight']
+get_texture_parameter_names ['BaseColorMap', 'EmissiveColorMap', 'AmbientOcclusionMap', 'NormalMap', 'MetallicMap', 'SpecularMap', 'RoughnessMap']
+get_static_switch_parameter_names ['bHasBump']
+  scalar default Metallic 0.0
+  scalar default Specular 0.5
+  scalar default Roughness 0.5
+  scalar default BaseColorMapWeight 0.0
+  scalar default EmissiveColorMapWeight 0.0
+  scalar default AmbientOcclusionMapWeight 0.0
+  scalar default NormalMapWeight 0.0
+  scalar default MetallicMapWeight 0.0
+  scalar default SpecularMapWeight 0.0
+  scalar default RoughnessMapWeight 0.0
+  vector default BaseColor <Struct 'LinearColor' (0x0000027744128CA0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>
+  vector default EmissiveColor <Struct 'LinearColor' (0x0000027744128CA0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>
+  switch default bHasBump False

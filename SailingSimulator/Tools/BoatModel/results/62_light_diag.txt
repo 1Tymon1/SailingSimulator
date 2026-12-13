@@ -1,0 +1,94 @@
+STATUS OK (0.0 s)
+== MP_AMBIENT_OCCLUSION
+MaterialExpressionBreakMaterialAttributes
+  MaterialExpressionMaterialFunctionCall
+    MaterialExpressionVectorParameter parameter_name=BaseColor
+    MaterialExpressionTextureObjectParameter parameter_name=BaseColorMap texture=DefaultTexture
+    MaterialExpressionScalarParameter parameter_name=BaseColorMapWeight
+    MaterialExpressionScalarParameter parameter_name=Metallic
+    MaterialExpressionTextureObjectParameter parameter_name=MetallicMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=MetallicMapWeight
+    MaterialExpressionScalarParameter parameter_name=Specular
+    MaterialExpressionTextureObjectParameter parameter_name=SpecularMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=SpecularMapWeight
+    MaterialExpressionScalarParameter parameter_name=Roughness
+    MaterialExpressionTextureObjectParameter parameter_name=RoughnessMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=RoughnessMapWeight
+    MaterialExpressionVectorParameter parameter_name=EmissiveColor
+    MaterialExpressionTextureObjectParameter parameter_name=EmissiveColorMap texture=DefaultTexture
+    MaterialExpressionScalarParameter parameter_name=EmissiveColorMapWeight
+    MaterialExpressionTextureObjectParameter parameter_name=NormalMap texture=DefaultNormal
+    MaterialExpressionScalarParameter parameter_name=NormalMapWeight
+    MaterialExpressionTextureObjectParameter parameter_name=AmbientOcclusionMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=AmbientOcclusionMapWeight
+== MP_BASE_COLOR
+MaterialExpressionBreakMaterialAttributes
+  MaterialExpressionMaterialFunctionCall
+    MaterialExpressionVectorParameter parameter_name=BaseColor
+    MaterialExpressionTextureObjectParameter parameter_name=BaseColorMap texture=DefaultTexture
+    MaterialExpressionScalarParameter parameter_name=BaseColorMapWeight
+    MaterialExpressionScalarParameter parameter_name=Metallic
+    MaterialExpressionTextureObjectParameter parameter_name=MetallicMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=MetallicMapWeight
+    MaterialExpressionScalarParameter parameter_name=Specular
+    MaterialExpressionTextureObjectParameter parameter_name=SpecularMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=SpecularMapWeight
+    MaterialExpressionScalarParameter parameter_name=Roughness
+    MaterialExpressionTextureObjectParameter parameter_name=RoughnessMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=RoughnessMapWeight
+    MaterialExpressionVectorParameter parameter_name=EmissiveColor
+    MaterialExpressionTextureObjectParameter parameter_name=EmissiveColorMap texture=DefaultTexture
+    MaterialExpressionScalarParameter parameter_name=EmissiveColorMapWeight
+    MaterialExpressionTextureObjectParameter parameter_name=NormalMap texture=DefaultNormal
+    MaterialExpressionScalarParameter parameter_name=NormalMapWeight
+    MaterialExpressionTextureObjectParameter parameter_name=AmbientOcclusionMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=AmbientOcclusionMapWeight
+== MP_METALLIC
+MaterialExpressionBreakMaterialAttributes
+  MaterialExpressionMaterialFunctionCall
+    MaterialExpressionVectorParameter parameter_name=BaseColor
+    MaterialExpressionTextureObjectParameter parameter_name=BaseColorMap texture=DefaultTexture
+    MaterialExpressionScalarParameter parameter_name=BaseColorMapWeight
+    MaterialExpressionScalarParameter parameter_name=Metallic
+    MaterialExpressionTextureObjectParameter parameter_name=MetallicMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=MetallicMapWeight
+    MaterialExpressionScalarParameter parameter_name=Specular
+    MaterialExpressionTextureObjectParameter parameter_name=SpecularMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=SpecularMapWeight
+    MaterialExpressionScalarParameter parameter_name=Roughness
+    MaterialExpressionTextureObjectParameter parameter_name=RoughnessMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=RoughnessMapWeight
+    MaterialExpressionVectorParameter parameter_name=EmissiveColor
+    MaterialExpressionTextureObjectParameter parameter_name=EmissiveColorMap texture=DefaultTexture
+    MaterialExpressionScalarParameter parameter_name=EmissiveColorMapWeight
+    MaterialExpressionTextureObjectParameter parameter_name=NormalMap texture=DefaultNormal
+    MaterialExpressionScalarParameter parameter_name=NormalMapWeight
+    MaterialExpressionTextureObjectParameter parameter_name=AmbientOcclusionMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=AmbientOcclusionMapWeight
+== MP_ROUGHNESS
+MaterialExpressionBreakMaterialAttributes
+  MaterialExpressionMaterialFunctionCall
+    MaterialExpressionVectorParameter parameter_name=BaseColor
+    MaterialExpressionTextureObjectParameter parameter_name=BaseColorMap texture=DefaultTexture
+    MaterialExpressionScalarParameter parameter_name=BaseColorMapWeight
+    MaterialExpressionScalarParameter parameter_name=Metallic
+    MaterialExpressionTextureObjectParameter parameter_name=MetallicMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=MetallicMapWeight
+    MaterialExpressionScalarParameter parameter_name=Specular
+    MaterialExpressionTextureObjectParameter parameter_name=SpecularMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=SpecularMapWeight
+    MaterialExpressionScalarParameter parameter_name=Roughness
+    MaterialExpressionTextureObjectParameter parameter_name=RoughnessMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=RoughnessMapWeight
+    MaterialExpressionVectorParameter parameter_name=EmissiveColor
+    MaterialExpressionTextureObjectParameter parameter_name=EmissiveColorMap texture=DefaultTexture
+    MaterialExpressionScalarParameter parameter_name=EmissiveColorMapWeight
+    MaterialExpressionTextureObjectParameter parameter_name=NormalMap texture=DefaultNormal
+    MaterialExpressionScalarParameter parameter_name=NormalMapWeight
+    MaterialExpressionTextureObjectParameter parameter_name=AmbientOcclusionMap texture=BaseFlattenLinearColor
+    MaterialExpressionScalarParameter parameter_name=AmbientOcclusionMapWeight
+material attributes used: False
+actor BP_Sky_Sphere_C SkySpherePC2
+Sun: intensity 2.00 rotation <Struct 'Rotator' (0x000002B84802F7B0) {pitch: -38.324188, yaw: 35.872898, roll: -49.948246}> atmosphere sun True
+SkyLight: intensity 1.00 source <SkyLightSourceType.SLS_CAPTURED_SCENE: 0> real-time capture False cubemap None lower hemisphere black True visible True
+actor SkyLight SkyLightPC2

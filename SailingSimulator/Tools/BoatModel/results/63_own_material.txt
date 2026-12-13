@@ -1,0 +1,4 @@
+STATUS OK (3.1 s)
+connections: [True, True, True, True]
+M_BoatSurface created; parameters: ['BaseColor', 'Metallic', 'Specular', 'Roughness']
+15 materials now use M_BoatSurface. DONE

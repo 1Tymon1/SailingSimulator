@@ -1,0 +1,22 @@
+STATUS OK (2.1 s)
+SM_Boom: polygon 864 corners [432, 444, 455] -> [455, 444, 432]
+SM_Boom: 643 triangles turned round, normals recomputed, saved
+SM_Wheel: polygon 508 corners [259, 256, 261] -> [261, 256, 259]
+SM_Wheel: 2692 triangles turned round, normals recomputed, saved
+Material_026  hull and deck: white gelcoat             colour (0.700 0.710 0.700) metallic 0.0 roughness 0.30
+Material_027  cockpit seats: teak                      colour (0.300 0.150 0.060) metallic 0.0 roughness 0.65
+Material_028  windows, hatch: smoked acrylic           colour (0.015 0.018 0.022) metallic 0.0 roughness 0.08
+Material_029  keel: dark antifouling                   colour (0.025 0.025 0.030) metallic 0.0 roughness 0.70
+Material_030  lifelines and rudder: light grey         colour (0.600 0.600 0.600) metallic 0.0 roughness 0.40
+Material_031  bowsprit: dark grey                      colour (0.030 0.030 0.035) metallic 0.0 roughness 0.40
+Material_032  wheel pedestal: stainless steel          colour (0.780 0.780 0.780) metallic 1.0 roughness 0.22
+Material_033  fitting on the cabin top: dark grey      colour (0.030 0.030 0.030) metallic 0.0 roughness 0.50
+Material_034  pulpits and stanchions: stainless        colour (0.780 0.780 0.780) metallic 1.0 roughness 0.22
+Material_035  jib: sailcloth                           colour (0.720 0.700 0.640) metallic 0.0 roughness 0.85  two-sided
+Material_036  wheel hub: stainless steel               colour (0.780 0.780 0.780) metallic 1.0 roughness 0.22
+Material_037  wheel spokes: stainless steel            colour (0.780 0.780 0.780) metallic 1.0 roughness 0.22
+Material_038  wheel rim: black leather                 colour (0.020 0.018 0.015) metallic 0.0 roughness 0.60
+Material_039  mast, boom, vang: aluminium              colour (0.850 0.860 0.880) metallic 1.0 roughness 0.35
+Material_040  mainsail: sailcloth                      colour (0.720 0.700 0.640) metallic 0.0 roughness 0.85  two-sided
+lights / sky in the level: ['BP_Sky_Sphere_C', 'DirectionalLight', 'SkyLight']
+ALL DONE
