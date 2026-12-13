@@ -13,6 +13,9 @@
 #include "WaterWaves.h"
 #include "GerstnerWaterWaves.h"
 
+#include "Components/AudioComponent.h"
+#include "Sound/SoundBase.h"
+
 ASailingSimulationManager::ASailingSimulationManager()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -83,6 +86,7 @@ void ASailingSimulationManager::BeginPlay()
 	CacheWaterWaves();
 	InitWindDirection();
 	UpdateWaves(true);
+	InitAmbientAudio();
 
 	if (!bSettling)
 	{
@@ -205,6 +209,7 @@ void ASailingSimulationManager::AdjustVolume(float Delta)
 {
 	Volume = FMath::Clamp(Volume + Delta, 0.0f, 1.0f);
 	FApp::SetVolumeMultiplier(Volume);
+	UpdateAmbientAudio(0.0f);
 }
 
 void ASailingSimulationManager::Tick(float DeltaTime)
@@ -246,6 +251,7 @@ void ASailingSimulationManager::Tick(float DeltaTime)
 	CurrentBeaufort = FMath::FInterpTo(CurrentBeaufort, TargetBeaufort, DeltaTime, WindInterpSpeed);
 
 	UpdateWaves(false);
+	UpdateAmbientAudio(DeltaTime);
 }
 
 void ASailingSimulationManager::InitWindDirection()
@@ -376,4 +382,76 @@ FString ASailingSimulationManager::GetStatusText() const
 		WindFromYawDeg,
 		GetMaxHeelDeg(),
 		FMath::RoundToInt(Volume * 100.0f));
+}
+
+void ASailingSimulationManager::InitAmbientAudio()
+{
+	if (SmallWavesSound)
+	{
+		SmallWavesAudioComp = UGameplayStatics::SpawnSound2D(this, SmallWavesSound, 0.35f, 1.0f, 0.0f, nullptr, false, false);
+		if (SmallWavesAudioComp)
+		{
+			SmallWavesAudioComp->bIsUISound = false;
+			SmallWavesAudioComp->Play();
+		}
+	}
+
+	if (LargeWavesSound)
+	{
+		LargeWavesAudioComp = UGameplayStatics::SpawnSound2D(this, LargeWavesSound, 0.01f, 0.9f, 0.0f, nullptr, false, false);
+		if (LargeWavesAudioComp)
+		{
+			LargeWavesAudioComp->bIsUISound = false;
+			LargeWavesAudioComp->Play();
+		}
+	}
+
+	NextHullCreakTimer = FMath::FRandRange(3.0f, 6.0f);
+	UpdateAmbientAudio(0.0f);
+}
+
+void ASailingSimulationManager::UpdateAmbientAudio(float DeltaTime)
+{
+	// The Beaufort scale is 0..5 in this project, so the alpha is 0..1.
+	const float WindAlpha = FMath::Clamp(CurrentBeaufort / 5.0f, 0.0f, 1.0f);
+
+	// 1. Small waves / water sloshing
+	if (SmallWavesAudioComp)
+	{
+		const float BaseSmallVol = LargeWavesSound
+			? FMath::Lerp(0.35f, 0.15f, WindAlpha)
+			: FMath::Lerp(0.25f, 1.0f, WindAlpha);
+		const float SmallPitch = FMath::Lerp(1.05f, 0.82f, WindAlpha);
+
+		SmallWavesAudioComp->SetVolumeMultiplier(BaseSmallVol * Volume);
+		SmallWavesAudioComp->SetPitchMultiplier(SmallPitch);
+	}
+
+	// 2. Large waves / wind noise
+	if (LargeWavesAudioComp)
+	{
+		const float BaseLargeVol = FMath::SmoothStep(0.15f, 1.0f, WindAlpha);
+		const float LargePitch = FMath::Lerp(0.85f, 1.08f, WindAlpha);
+
+		LargeWavesAudioComp->SetVolumeMultiplier(BaseLargeVol * Volume);
+		LargeWavesAudioComp->SetPitchMultiplier(LargePitch);
+	}
+
+	// 3. Hull creaking, played when the boat heels. The frequency and volume increase with the wind.
+	if (HullCreakSound && State == ESailingSimState::Running && CurrentBeaufort >= HullCreakMinBeaufort)
+	{
+		NextHullCreakTimer -= DeltaTime;
+		if (NextHullCreakTimer <= 0.0f)
+		{
+			const float CreakAlpha = FMath::Clamp((CurrentBeaufort - HullCreakMinBeaufort) / FMath::Max(5.0f - HullCreakMinBeaufort, 0.5f), 0.0f, 1.0f);
+			const float CreakVolume = FMath::Lerp(0.25f, 0.85f, CreakAlpha) * Volume;
+			const float CreakPitch = FMath::FRandRange(0.88f, 1.12f);
+
+			UGameplayStatics::PlaySound2D(this, HullCreakSound, CreakVolume, CreakPitch);
+
+			const float MinInterval = FMath::Lerp(7.0f, 2.5f, CreakAlpha);
+			const float MaxInterval = FMath::Lerp(11.0f, 4.5f, CreakAlpha);
+			NextHullCreakTimer = FMath::FRandRange(MinInterval, MaxInterval);
+		}
+	}
 }

@@ -10,6 +10,8 @@
 class ASailingBoat_v2;
 class UGerstnerWaterWaves;
 class UGerstnerWaterWaveGeneratorSimple;
+class USoundBase;
+class UAduioComponent;
 
 /**
  * Owns the research session: the three scenarios, the wind that starts at zero and builds up,
@@ -68,6 +70,22 @@ public:
 	/** Rotate the waves so that they travel with the wind. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sailing|Waves")
 	bool bAlignWavesWithWind = true;
+
+	/** Sound of small waves, played when the wind is calm. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sailing|Audio")
+	TObjectPtr<USoundBase> SmallWavesSound = nullptr;
+
+	/** Sound of large waves, played when the wind is strong. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sailing|Audio")
+	TObjectPtr<USoundBase> LargeWavesSound = nullptr;
+
+	/** Sound of the hull creaking, played when the boat heels. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sailing|Audio")
+	TObjectPtr<USoundBase> HullCreakSound = nullptr;
+
+	/** Wind force (Beaufort) at which the hull creaking starts. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sailing|Audio", meta = (ClampMin = "0.0", ClampMax = "5.0"))
+	float HullCreakMinBeaufort = 1.5f;
 
 	// ---------------------------------------------------------------- session control
 
@@ -188,4 +206,15 @@ private:
 	float AppliedWaveScale = -1.0f;
 	float AppliedWaveAngleDeg = 0.0f;
 	bool bWaveAngleDirty = false;
+
+	void InitAmbientAudio();
+	void UpdateAmbientAudio(float DeltaTime);
+
+	UPROPERTY(Transient)
+	TObjectPtr<UAudioComponent> SmallWavesAudioComp = nullptr;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UAudioComponent> LargeWavesAudioComp = nullptr;
+
+	float NextHullCreakTimer = 4.0f;
 };
