@@ -1,0 +1,10 @@
+STATUS OK (1.9 s)
+renamed 15 materials
+redirectors left by the rename: 0
+SM_Hull      slots: ['Material_026', 'Material_027', 'Material_028', 'Material_029', 'Material_030', 'Material_031', 'Material_032', 'Material_033', 'Material_034', 'Material_035']
+SM_Wheel     slots: ['Material_036', 'Material_037', 'Material_038']
+SM_MastOnly  slots: ['Material_039', 'Material_040']
+SM_Boom      slots: ['Material_039', 'Material_040']
+SM_MainSail  slots: ['Material_039', 'Material_040']
+SM_Mast      slots: ['Material_039', 'Material_040']
+all meshes keep the same material on every section; saved. DONE
